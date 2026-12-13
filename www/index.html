@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zigzaletras</title>
+<meta name="claude:search" content="Zigzaletras es un juego de palabras en español: una cuadrícula de letras en la que unes letras vecinas para formar palabras; las letras usadas desaparecen y las de arriba caen como lluvia, así que el tablero cambia en cada jugada. Tiene niveles con objetivo de puntos y un reto diario igual para todos con resultado para compartir. Estilo cielo azul cobalto, gotas blancas y doradas.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--sky:#1f4fd1;--sky2:#0f2f8f;--terra:#d9623b;--terra2:#a8431f;--gold:#ffd23f;--ink:#0d1b4a}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:radial-gradient(120% 70% at 50% 0%,var(--bg2,#14215e),var(--bg,#070d2e));background-attachment:fixed;color:#fff;font:600 16px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip;min-height:100dvh}
+.wrap{max-width:520px;margin:0 auto;padding:12px 14px 24px}
+:root{--pink:#ff4fa3;--pink2:#c2186f;--tsz:46px;--depth:6;--tdep:4px;--rad:40%}
+header{text-align:center;padding-top:4px;position:relative}
+body.menu header{padding-top:46px}
+.gear{position:absolute;right:0;top:0;min-height:36px;padding:4px 10px;font-size:13px;background:rgba(255,255,255,.12);color:#fff;box-shadow:none;border-radius:999px}
+body:not(.menu) .gear{display:none}
+body.menu #langPanel:not(.hidden){position:fixed;inset:0;z-index:20;border-radius:0;background:var(--bg)}
+h1{font:400 min(var(--tsz),calc(140vw / var(--chars,11)))/1 "Lilita One",sans-serif;margin:0;text-transform:uppercase;letter-spacing:var(--tsp,-1px);color:#fff;text-shadow:var(--relief)}
+h1 span{color:var(--pink)}
+.hud{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px;margin:12px 0 10px}
+.hud .side{background:rgba(255,255,255,.08);border-radius:14px;padding:6px 8px;text-align:center;font-size:12px;line-height:1.2;justify-self:stretch}
+.hud .side b{color:var(--gold);display:block;font:400 22px/1.2 "Lilita One",sans-serif}
+.hud .mid{display:flex;flex-direction:column;align-items:center;gap:4px;min-width:130px}
+.score{font-size:12px;text-align:center;line-height:1}.score b{display:block;font:400 42px/1 "Lilita One",sans-serif;color:var(--gold);text-shadow:0 3px 0 #b8901a,0 6px 10px rgba(0,0,0,.35)}
+#hTimeBox{background:var(--pink);color:#fff;border-radius:999px;padding:2px 16px;box-shadow:0 3px 0 var(--pink2)}
+#hTimeBox b{font:400 20px/1.3 "Lilita One",sans-serif}
+#hTimeBox.low{background:var(--terra);box-shadow:0 3px 0 var(--terra2)}#hTimeBox.plus b{color:var(--gold)}
+#bar{height:8px;background:rgba(255,255,255,.15);border-radius:9px;overflow:hidden;margin-bottom:10px}
+#bar i{display:block;height:100%;width:0;background:var(--pink);transition:width .4s}
+#word{height:52px;display:flex;align-items:center;justify-content:center;gap:10px;font:400 32px "Lilita One",sans-serif;letter-spacing:2px}
+#word.ok{color:var(--pink)}
+#word small{font:800 14px Nunito,sans-serif;letter-spacing:0;background:var(--gold);color:var(--ink);border-radius:9px;padding:2px 8px}
+#word.bad{animation:shake .25s;color:#ffb39b}
+@keyframes shake{25%{translate:-4px}75%{translate:4px}}
+#board{position:relative;width:100%;aspect-ratio:7/8;border-radius:20px;background:linear-gradient(var(--b1,#2c55d8),var(--b2,#1a3aa8));box-shadow:0 12px 36px rgba(0,0,0,.35);touch-action:none;user-select:none;-webkit-user-select:none;overflow:hidden}
+#rain{position:absolute;inset:0;opacity:.2;pointer-events:none;background:repeating-linear-gradient(100deg,transparent 0 22px,rgba(255,255,255,.6) 22px 23px,transparent 23px 47px);background-size:200px 200px;animation:rain .6s linear infinite}
+@keyframes rain{to{background-position:-30px 200px}}
+#fx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:4}
+#svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2}
+.t{position:absolute;width:calc(100%/7);height:12.5%;padding:4px;transition:top var(--fall,.6s) cubic-bezier(.4,0,.2,1),left .3s ease;z-index:1}
+.t.pin span{animation:pin var(--pin,.5s) cubic-bezier(.3,.7,.4,1) var(--pd,0s) both}
+[data-ap=gota] .t.pin span{animation-name:gota;animation-timing-function:ease-out}
+@keyframes gota{0%{transform:translateY(-120%) scale(.7,1.3);opacity:0}40%{transform:translateY(0) scale(1.18,.82);opacity:1}62%{transform:translateY(-8%) scale(.94,1.06)}80%{transform:scale(1.03,.97)}100%{transform:none}}
+[data-ap=giro] .t.pin span{animation-name:giro}
+@keyframes giro{0%{transform:perspective(300px) rotateY(95deg) scale(.7);opacity:0}55%{transform:perspective(300px) rotateY(-14deg) scale(1.04);opacity:1}80%{transform:perspective(300px) rotateY(5deg)}100%{transform:none}}
+[data-ap=globo] .t.pin span{animation-name:globo;animation-timing-function:linear}
+@keyframes globo{0%{transform:scale(0) rotate(-25deg);opacity:0}35%{transform:scale(1.18) rotate(8deg);opacity:1}55%{transform:scale(.92) rotate(-4deg)}72%{transform:scale(1.05) rotate(2deg)}86%{transform:scale(.98) rotate(-1deg)}100%{transform:none}}
+[data-ap=sube] .t.pin span{animation-name:sube;animation-timing-function:cubic-bezier(.2,.8,.3,1)}
+@keyframes sube{0%{transform:translateY(70%) scale(.6);opacity:0}55%{transform:translateY(-10%) scale(1.04);opacity:1}78%{transform:translateY(3%)}100%{transform:none}}
+@keyframes pin{0%{transform:scale(0);opacity:0}45%{transform:scale(1.07);opacity:1}70%{transform:scale(.97)}88%{transform:scale(1.01)}100%{transform:none}}
+.t.land span{animation:land var(--bdur,.7s) cubic-bezier(.4,0,.2,1)}
+@keyframes land{0%{transform:scale(calc(1 + var(--sq,.05)),calc(1 - var(--sq,.05)))}35%{transform:translateY(calc(var(--bo,7) * -1%)) scale(calc(1 - var(--sq,.05)/2),calc(1 + var(--sq,.05)/2))}65%{transform:translateY(0) scale(1)}82%{transform:translateY(calc(var(--bo,7) * -.3%))}100%{transform:none}}
+.t span{display:grid;place-items:center;width:100%;height:100%;border-radius:var(--rad) var(--rad) calc(var(--rad) + 6%) calc(var(--rad) + 6%);background:#fff;color:var(--ink);font:400 clamp(20px,6.4vw,30px)/1 "Lilita One",sans-serif;box-shadow:0 var(--tdep) 0 rgba(13,27,74,.35);position:relative;transition:transform .2s ease,background .2s ease}
+.t sub{position:absolute;right:16%;bottom:10%;font:800 10px Nunito,sans-serif;opacity:.6}
+.t.g span{background:var(--gold)}
+.t.g span::after{content:"×2";position:absolute;left:12%;top:8%;font:800 10px Nunito,sans-serif}
+.t.s span{background:var(--pink);color:#fff;transform:scale(1.04)}
+.t.hint span{animation:hint 1s ease-in-out infinite}
+@keyframes hint{0%,100%{box-shadow:0 var(--tdep) 0 rgba(13,27,74,.35),0 0 0 0 rgba(255,210,63,.0)}50%{box-shadow:0 var(--tdep) 0 rgba(13,27,74,.35),0 0 0 6px rgba(255,210,63,.95),0 0 22px 8px rgba(255,210,63,.6);transform:scale(1.08)}}
+.t.out span{animation:out var(--odur,.4s) cubic-bezier(.4,0,.2,1) forwards}
+@keyframes out{30%{transform:scale(1.08)}to{transform:scale(.5);opacity:0}}
+.smoke{position:absolute;width:0;height:0;z-index:4;pointer-events:none}
+.smoke i{position:absolute;left:0;top:0;width:var(--s);height:var(--s);margin:calc(var(--s)/-2);border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff,#d6deea 55%,#9aa7bd);opacity:0;filter:blur(1.5px);animation:puff var(--pdur,3.5s) cubic-bezier(.2,.6,.3,1) var(--d) forwards}
+@keyframes puff{0%{opacity:0;transform:translate(0,0) scale(.4)}10%{opacity:var(--pop,.7)}55%{opacity:calc(var(--pop,.7)*.75)}100%{opacity:0;transform:translate(var(--x),var(--y)) scale(1.3)}}
+.smoke b{position:absolute;left:-30px;top:-30px;width:60px;height:60px;border-radius:50%;background:radial-gradient(#fff8d0,rgba(255,210,63,0) 70%);animation:flash .5s ease-out forwards;opacity:.6}
+@keyframes flash{from{transform:scale(.4);opacity:.6}to{transform:scale(1.4);opacity:0}}
+#hTimeBox.minus{animation:shake .45s ease-in-out}
+.penalty{position:absolute;z-index:5;font:400 26px 'Lilita One',sans-serif;color:#ffb39b;pointer-events:none;animation:rise 1.2s cubic-bezier(.2,.6,.3,1) forwards}
+@keyframes rise{to{transform:translateY(-40px);opacity:0}}
+.ctrl{display:grid;grid-template-columns:1fr 1.4fr;gap:8px;margin-top:12px}.ctrl button{white-space:nowrap;padding-inline:8px}
+button{font:800 17px Nunito,sans-serif;border:0;border-radius:14px;padding:10px 14px;min-height:48px;cursor:pointer;background:var(--pink);color:#fff;box-shadow:0 4px 0 var(--pink2)}
+button.gold{background:var(--gold);color:var(--ink);box-shadow:0 4px 0 #b8901a}
+button.alt{color:var(--ink);background:#fff;box-shadow:0 4px 0 #9db3e8}
+button:disabled{opacity:.45;cursor:default}
+button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+button:active:not(:disabled){translate:0 2px;box-shadow:0 2px 0 var(--pink2)}
+#lab{margin-top:18px;background:rgba(255,255,255,.08);border-radius:14px;padding:10px 14px}
+#lab summary{cursor:pointer;font-weight:800;min-height:32px}
+#lab .note{font-size:14px;opacity:.85;margin:6px 0 10px}
+.sl{display:grid;grid-template-columns:9em 1fr 3.5em;gap:8px;align-items:center;font-size:14px;margin:4px 0}
+.sl input{width:100%;accent-color:var(--gold);height:28px}
+.sl output{text-align:right;font-weight:800}
+.labb{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+#packs,#aps,#themes{display:flex;flex-wrap:wrap;gap:6px;grid-column:span 2}#packs button,#aps button,#themes button{color:var(--ink);min-height:36px;padding:4px 10px;font-size:14px;background:#fff;box-shadow:0 2px 0 #9db3e8}#packs button.on,#aps button.on,#themes button.on{background:var(--pink);color:#fff;box-shadow:0 2px 0 var(--pink2)}
+#lab h3{font:400 20px 'Lilita One',sans-serif;margin:14px 0 4px}
+#aOut{width:100%;margin-top:8px;font:13px monospace;border-radius:9px;padding:6px}
+#used{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px;min-height:30px}
+#used span{background:rgba(255,255,255,.14);border-radius:9px;padding:2px 9px;font-size:14px}
+#used b{color:var(--pink);margin-left:4px}
+#toast{transition:opacity .35s ease!important;position:absolute;left:50%;top:12px;translate:-50% 0;background:var(--ink);color:#fff;padding:6px 14px;border-radius:12px;font-weight:800;opacity:0;transition:opacity .2s;white-space:nowrap;z-index:5;pointer-events:none}
+#toast.on{opacity:1}
+.panel{position:absolute;inset:0;display:grid;place-items:center;background:color-mix(in srgb,var(--bg,#070d2e) 88%,transparent);z-index:6;padding:18px;overflow:auto;border-radius:20px}
+.panel>div{text-align:center;max-width:420px}
+.panel h2{font:400 30px/1.1 "Lilita One",sans-serif;margin:0 0 10px}
+.panel ul{text-align:left;margin:0 0 14px;padding-left:20px;font-size:15px}
+.panel p{margin:0 0 10px}
+.big{font:400 48px "Lilita One",sans-serif;color:var(--pink)}
+.btns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+#share{background:rgba(255,255,255,.12);border-radius:12px;padding:10px;white-space:pre-wrap;text-align:left;font-size:15px;margin:10px 0}
+.hidden{display:none!important}
+.langs{display:flex;justify-content:center;gap:8px;margin:0 0 16px;flex-wrap:wrap}.langs button{min-height:40px;padding:6px 16px;font-size:15px;background:rgba(255,255,255,.12);color:#fff;box-shadow:none}.langs button.on{background:var(--gold);color:var(--ink)}
+body.menu .hud,body.menu #bar,body.menu #word,body.menu .ctrl,body.menu #used,body.menu #lab,body.menu #tiles,body.menu #rain,body.menu #svg,body.menu #fx{display:none}
+body.menu .wrap{min-height:100dvh;display:flex;flex-direction:column;justify-content:center;gap:22px}
+body.menu h1{font-size:min(calc(var(--tsz) * 1.15),calc(150vw / var(--chars,11)))}
+body.menu #board{aspect-ratio:auto;background:none;box-shadow:none;overflow:visible}
+body.menu #start{position:static;background:none;padding:0}
+body.menu #start>div{background:rgba(255,255,255,.07);border-radius:26px;padding:26px 22px;max-width:440px;margin:0 auto;box-shadow:0 18px 40px rgba(0,0,0,.35)}
+body.menu #start .btns{flex-direction:column;align-items:stretch;gap:12px}
+body.menu #start .btns button{font-size:20px;min-height:58px}
+@media(prefers-reduced-motion:reduce){#rain{animation:none}.t{transition:none}.t.pin span,.t.out span,.t.land span,.smoke i,.smoke b{animation-duration:.01s}}
+@media(max-width:400px){.panel ul{font-size:13px}.panel h2{font-size:24px}}
+#lab{display:none!important}
+</style>
+</head>
+<body class="menu">
+<div class="wrap">
+  <header><h1>Zigza<span id="tail">letras</span></h1><button id="bLang" class="gear" type="button" aria-label="Idioma"></button></header>
+  <div class="hud">
+    <div class="side" id="hLvlBox"><span data-i="level">Nivel</span><b id="hLvl">1</b></div>
+    <div class="mid"><div class="score"><span data-i="points">Puntos</span><b id="hScore">0</b></div><div id="hTimeBox"><b id="hTime">2:00</b></div></div>
+    <div class="side" id="hTgtBox"><span data-i="target">Objetivo</span><b id="hTarget">–</b></div>
+  </div>
+  <div id="bar"><i></i></div>
+  <div id="word">&nbsp;</div>
+  <div id="board">
+    <div id="rain"></div>
+    <svg id="svg"><polyline id="line" fill="none" stroke="#c2186f" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" opacity=".55"/></svg>
+    <div id="tiles"></div>
+    <div class="panel hidden" id="langPanel"><div><h2 data-i="settings">Idioma</h2><div id="langs" class="langs"></div><div class="btns"><button id="bLangOk" type="button">OK</button></div></div></div>
+    <div id="toast"></div>
+    <div class="panel" id="start"><div>
+            <h2 data-i="how">¿Cómo se juega?</h2>
+      <ul data-i="rules"></ul>
+      <p id="loading">Cargando diccionario…</p>
+      <div class="btns">
+        <button id="bLevels" disabled data-i="playLevels">Jugar por niveles</button>
+        <button id="bDaily" class="alt" disabled data-i="daily">Reto del día</button>
+      </div>
+      <p id="dailyInfo" style="margin-top:12px;font-size:14px;opacity:.85"></p>
+    </div></div>
+    <div class="panel hidden" id="over"><div>
+      <h2 id="oTitle">Fin</h2>
+      <div class="big" id="oScore">0</div>
+      <p id="oDetail"></p>
+      <div id="share" class="hidden"></div>
+      <div class="btns">
+                <button id="bCopy" class="hidden" data-i="copyResult">Copiar resultado</button>
+        <button id="bAgain" data-i="again">Otra vez</button>
+        <button id="bMenu" class="alt" data-i="menu">Menú</button>
+      </div>
+    </div></div>
+  </div>
+  <div class="ctrl">
+    <button id="bShuffle" class="gold">Mezclar</button>
+    <button id="bSend" data-i="send">Enviar</button>
+  </div>
+  <div id="used"></div>
+  <details id="lab">
+    <summary>Ajustar diseño, animaciones y sonido</summary>
+    <h3>Diseño</h3>
+    <div class="sl"><span>Tema</span><div id="themes"></div><span></span></div>
+    <div id="dsliders"></div>
+    <h3>Animaciones y sonido</h3>
+    <p class="note">Mueve los deslizadores y pulsa <b>Probar</b> para ver el efecto en el tablero. Cuando te guste, pulsa <b>Copiar ajustes</b> y pégamelos en el chat.</p>
+    <div class="sl"><span>Sonido</span><div id="packs" class="packs"></div><span></span></div>
+    <label class="sl"><span>Volumen</span><input type="range" id="vol" min="0" max="1.5" step=".1"><output id="volO"></output></label>
+    <div class="sl"><span>Aparición</span><div id="aps" class="packs"></div><span></span></div>
+    <div id="sliders"></div>
+    <div class="labb"><button id="bTry">Probar</button><button id="bReset" class="alt">Restablecer</button><button id="bCopyA" class="alt">Copiar ajustes</button></div>
+    <textarea id="aOut" readonly rows="3" class="hidden"></textarea>
+  </details>
+</div>
+<script>
+{
+const COLS=7,ROWS=8,$=id=>document.getElementById(id);
+const board=$('board'),tilesEl=$('tiles'),wordEl=$('word'),toast=$('toast');
+const mulberry=a=>()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const hash=s=>{let h=2166136261;for(const c of s)h=Math.imul(h^c.charCodeAt(0),16777619);return h>>>0};
+const store={get(k){try{return JSON.parse(localStorage.getItem('aguacero2:'+k))}catch(e){return null}},set(k,v){try{localStorage.setItem('aguacero2:'+k,JSON.stringify(v))}catch(e){}}};
+// ===== idiomas =====
+const LANGS={
+ es:{name:'Español',file:'words.txt',locale:'es',
+  val:{a:1,e:1,o:1,i:1,s:1,n:1,l:1,r:1,u:1,t:1,d:2,g:2,c:3,b:3,m:3,p:3,h:4,f:4,v:4,y:4,q:5,j:8,ñ:8,x:8,z:10,k:10,w:10},
+  freq:{a:12,e:13,o:9,i:7,u:4,s:7,n:6,r:7,l:5,d:5,t:5,c:5,m:3,p:3,b:2,g:2,v:1.2,y:1,q:.8,h:1,f:1,z:.6,j:.6,ñ:.7,x:.25,k:.1,w:.05},
+  t:{tail:'letras',settings:'Idioma',level:'Nivel',points:'Puntos',target:'Objetivo',how:'¿Cómo se juega?',playLevels:'Jugar por niveles',daily:'Reto del día',copyResult:'Copiar resultado',again:'Otra vez',menu:'Menú',send:'Enviar',shuffle:'Mezclar',
+   rules:['Arrastra el dedo (o toca una a una) por letras que se toquen, también en diagonal, para formar palabras de 3 letras o más.','Las letras usadas desaparecen y las de arriba caen: el tablero cambia en cada jugada.','Empiezas con <b>2 minutos</b> y cada palabra suma tantos segundos como letras tenga.','Al llegar al objetivo subes de nivel y ganas <b>20 segundos</b>.','Cada palabra que no exista te quita <b>3 segundos</b>.','Las palabras largas y las letras raras como <b>Ñ</b>, J o Z dan más puntos. Una <b style="color:var(--gold)">ficha dorada</b> duplica la palabra.'],
+   loading:'Cargando diccionario…',ready:n=>`${n} palabras listas.`,loadFail:'No se pudo cargar el diccionario. Recarga la página.',
+   lvl:n=>'Nivel '+n,min3:'Mínimo 3 letras',usedW:'Ya la usaste',notWord:'No está en el diccionario',great:'¡Palabrón! ',lvlUp:(n,b)=>`¡Nivel ${n}! +${b} s`,
+   timeUp:'¡Se acabó el tiempo!',best:(w,p)=>`Mejor palabra: ${w} (${p}) · `,words:n=>`${n} palabras · `,todayRec:n=>`récord de hoy ${n}`,lvlRec:(l,n)=>`nivel ${l} · récord ${n}`,
+   share:(d,s,w)=>`Zigza${L.t.tail} · reto ${d}\n${s} pts · mejor: ${w}`,copied:'¡Copiado!',copyHand:'Selecciona y copia el texto',
+   dailyInfo:'Reto del día: las mismas letras para todo el mundo. ¿Cuántos puntos haces antes de que se acabe el reloj?',todayBest:n=>` Tu mejor hoy: ${n}.`}},
+ en:{name:'English',file:'words-en.txt',locale:'en',
+  val:{a:1,b:3,c:3,d:2,e:1,f:4,g:2,h:4,i:1,j:8,k:5,l:1,m:3,n:1,o:1,p:3,q:10,r:1,s:1,t:1,u:1,v:4,w:4,x:8,y:4,z:10},
+  freq:{e:12.7,t:9.1,a:8.2,o:7.5,i:7,n:6.7,s:6.3,h:6.1,r:6,d:4.3,l:4,c:2.8,u:2.8,m:2.4,w:2.4,f:2.2,g:2,y:2,p:1.9,b:1.5,v:1,k:.8,j:.15,x:.15,q:.1,z:.1},
+  t:{tail:'words',settings:'Language',level:'Level',points:'Points',target:'Target',how:'How to play',playLevels:'Play levels',daily:'Daily challenge',copyResult:'Copy result',again:'Play again',menu:'Menu',send:'Submit',shuffle:'Shuffle',
+   rules:['Drag your finger (or tap one by one) across touching letters, diagonals included, to make words of 3 letters or more.','Used letters vanish and the ones above drop down: the board changes with every move.','You start with <b>2 minutes</b> and each word adds as many seconds as it has letters.','Reach the target to level up and earn <b>20 seconds</b>.','Every word that doesn’t exist costs you <b>3 seconds</b>.','Long words and rare letters like Q, J or Z score more. A <b style="color:var(--gold)">golden tile</b> doubles the word.'],
+   loading:'Loading dictionary…',ready:n=>`${n} words ready.`,loadFail:'Couldn’t load the dictionary. Please reload.',
+   lvl:n=>'Level '+n,min3:'At least 3 letters',usedW:'Already used',notWord:'Not in the dictionary',great:'Superb! ',lvlUp:(n,b)=>`Level ${n}! +${b} s`,
+   timeUp:'Time’s up!',best:(w,p)=>`Best word: ${w} (${p}) · `,words:n=>`${n} words · `,todayRec:n=>`today’s best ${n}`,lvlRec:(l,n)=>`level ${l} · best ${n}`,
+   share:(d,s,w)=>`Zigza${L.t.tail} · challenge ${d}\n${s} pts · best: ${w}`,copied:'Copied!',copyHand:'Select and copy the text',
+   dailyInfo:'Daily challenge: the same letters for everyone. How many points can you score before the clock runs out?',todayBest:n=>` Your best today: ${n}.`}},
+ pt:{name:'Português',file:'words-pt.txt',locale:'pt',val:{a:1,e:1,o:1,i:1,r:1,s:1,n:2,t:2,c:2,d:2,l:2,u:2,m:2,p:3,g:4,h:4,v:4,b:4,f:4,z:5,k:8,y:8,x:8,j:8,q:8,w:10},freq:{a:14.2,e:10.3,o:9.1,i:8.5,r:8.0,s:7.1,n:5.6,t:5.0,c:4.1,d:4.0,l:3.9,u:3.8,m:3.8,p:2.2,g:1.9,h:1.6,v:1.6,b:1.5,f:1.2,z:0.6,k:0.5,y:0.24,x:0.24,j:0.24,q:0.18,w:0.12},
+  t:{tail:'letras',settings:'Idioma',level:'Nível',points:'Pontos',target:'Objetivo',how:'Como jogar',playLevels:'Jogar por níveis',daily:'Desafio do dia',copyResult:'Copiar resultado',again:'Jogar de novo',menu:'Menu',send:'Enviar',shuffle:'Misturar',
+   rules:['Arraste o dedo (ou toque uma a uma) por letras que se tocam, também na diagonal, para formar palavras de 3 letras ou mais.','As letras usadas desaparecem e as de cima caem: o tabuleiro muda a cada jogada.','Começa com <b>2 minutos</b> e cada palavra soma tantos segundos quanto letras tiver.','Ao chegar ao objetivo sobe de nível e ganha <b>20 segundos</b>.','Cada palavra que não existe tira <b>3 segundos</b>.','Palavras longas e letras raras como K, J ou Q valem mais. Uma <b style="color:var(--gold)">peça dourada</b> duplica a palavra.'],
+   loading:'A carregar o dicionário…',ready:n=>`${n} palavras prontas.`,loadFail:'Não foi possível carregar o dicionário. Recarregue a página.',
+   lvl:n=>'Nível '+n,min3:'Mínimo 3 letras',usedW:'Já usou essa',notWord:'Não está no dicionário',great:'Palavrão! ',lvlUp:(n,b)=>`Nível ${n}! +${b} s`,
+   timeUp:'Acabou o tempo!',best:(w,p)=>`Melhor palavra: ${w} (${p}) · `,words:n=>`${n} palavras · `,todayRec:n=>`recorde de hoje ${n}`,lvlRec:(l,n)=>`nível ${l} · recorde ${n}`,
+   share:(d,s,w)=>`Zigza${L.t.tail} · desafio ${d}\n${s} pts · melhor: ${w}`,copied:'Copiado!',copyHand:'Selecione e copie o texto',
+   dailyInfo:'Desafio do dia: as mesmas letras para todos. Quantos pontos consegue antes que o tempo acabe?',todayBest:n=>` O seu melhor hoje: ${n}.`}},
+ fr:{name:'Français',file:'words-fr.txt',locale:'fr',val:{e:1,a:1,s:1,i:1,r:1,t:1,n:1,o:2,u:2,l:2,c:2,m:3,p:3,d:3,g:4,b:4,f:4,v:4,z:4,h:4,q:8,y:8,x:8,j:8,k:10,w:10},freq:{e:15.4,a:10.7,s:8.9,i:8.5,r:8.5,t:6.7,n:6.0,o:5.4,u:4.3,l:4.2,c:3.5,m:2.6,p:2.5,d:2.4,g:1.9,b:1.7,f:1.6,v:1.2,z:1.2,h:1.2,q:0.5,y:0.24,x:0.18,j:0.18,k:0.06,w:0.03},
+  t:{tail:'mots',settings:'Langue',level:'Niveau',points:'Points',target:'Objectif',how:'Comment jouer',playLevels:'Jouer par niveaux',daily:'Défi du jour',copyResult:'Copier le résultat',again:'Rejouer',menu:'Menu',send:'Valider',shuffle:'Mélanger',
+   rules:['Glissez le doigt (ou touchez une à une) sur des lettres voisines, en diagonale aussi, pour former des mots de 3 lettres ou plus.','Les lettres utilisées disparaissent et celles du dessus tombent : la grille change à chaque coup.','Vous commencez avec <b>2 minutes</b> et chaque mot ajoute autant de secondes que de lettres.','Atteignez l’objectif pour passer au niveau suivant et gagner <b>20 secondes</b>.','Chaque mot inexistant vous coûte <b>3 secondes</b>.','Les mots longs et les lettres rares comme K, W ou X rapportent plus. Une <b style="color:var(--gold)">tuile dorée</b> double le mot.'],
+   loading:'Chargement du dictionnaire…',ready:n=>`${n} mots prêts.`,loadFail:'Impossible de charger le dictionnaire. Rechargez la page.',
+   lvl:n=>'Niveau '+n,min3:'3 lettres minimum',usedW:'Déjà utilisé',notWord:'Pas dans le dictionnaire',great:'Superbe ! ',lvlUp:(n,b)=>`Niveau ${n} ! +${b} s`,
+   timeUp:'Temps écoulé !',best:(w,p)=>`Meilleur mot : ${w} (${p}) · `,words:n=>`${n} mots · `,todayRec:n=>`record du jour ${n}`,lvlRec:(l,n)=>`niveau ${l} · record ${n}`,
+   share:(d,s,w)=>`Zigza${L.t.tail} · défi ${d}\n${s} pts · meilleur : ${w}`,copied:'Copié !',copyHand:'Sélectionnez et copiez le texte',
+   dailyInfo:'Défi du jour : les mêmes lettres pour tout le monde. Combien de points ferez-vous avant la fin du chrono ?',todayBest:n=>` Votre meilleur score aujourd’hui : ${n}.`}},
+ it:{name:'Italiano',file:'words-it.txt',locale:'it',val:{a:1,i:1,e:1,o:1,r:1,t:1,n:1,s:2,l:2,c:2,m:3,u:3,d:3,p:3,g:3,v:4,b:4,f:4,h:5,z:5,k:8,y:8,w:10,q:10,x:10,j:10},freq:{a:12.2,i:11.6,e:9.9,o:9.0,r:7.9,t:7.4,n:6.6,s:5.5,l:4.6,c:4.5,m:2.8,u:2.8,d:2.7,p:2.5,g:2.3,v:1.9,b:1.4,f:1.3,h:1.0,z:0.9,k:0.24,y:0.18,w:0.12,q:0.06,x:0.06,j:0.06},
+  t:{tail:'parole',settings:'Lingua',level:'Livello',points:'Punti',target:'Obiettivo',how:'Come si gioca',playLevels:'Gioca a livelli',daily:'Sfida del giorno',copyResult:'Copia risultato',again:'Gioca ancora',menu:'Menu',send:'Invia',shuffle:'Mescola',
+   rules:['Trascina il dito (o tocca una alla volta) su lettere vicine, anche in diagonale, per formare parole di 3 lettere o più.','Le lettere usate spariscono e quelle sopra cadono: la griglia cambia a ogni mossa.','Parti con <b>2 minuti</b> e ogni parola aggiunge tanti secondi quante sono le sue lettere.','Raggiungi l’obiettivo per salire di livello e guadagnare <b>20 secondi</b>.','Ogni parola che non esiste ti toglie <b>3 secondi</b>.','Le parole lunghe e le lettere rare come Z, Q o H valgono di più. Una <b style="color:var(--gold)">tessera dorata</b> raddoppia la parola.'],
+   loading:'Caricamento del dizionario…',ready:n=>`${n} parole pronte.`,loadFail:'Impossibile caricare il dizionario. Ricarica la pagina.',
+   lvl:n=>'Livello '+n,min3:'Minimo 3 lettere',usedW:'Già usata',notWord:'Non è nel dizionario',great:'Parolone! ',lvlUp:(n,b)=>`Livello ${n}! +${b} s`,
+   timeUp:'Tempo scaduto!',best:(w,p)=>`Parola migliore: ${w} (${p}) · `,words:n=>`${n} parole · `,todayRec:n=>`record di oggi ${n}`,lvlRec:(l,n)=>`livello ${l} · record ${n}`,
+   share:(d,s,w)=>`Zigza${L.t.tail} · sfida ${d}\n${s} pt · migliore: ${w}`,copied:'Copiato!',copyHand:'Seleziona e copia il testo',
+   dailyInfo:'Sfida del giorno: le stesse lettere per tutti. Quanti punti fai prima che scada il tempo?',todayBest:n=>` Il tuo migliore oggi: ${n}.`}},
+ de:{name:'Deutsch',file:'words-de.txt',locale:'de',val:{e:1,n:1,r:1,t:1,a:1,i:1,s:1,l:2,u:2,o:2,h:2,g:3,c:3,m:3,d:3,b:3,k:3,f:4,p:4,z:5,w:5,v:5,y:8,x:10,j:10,q:10},freq:{e:16.0,n:8.8,r:7.9,t:7.6,a:7.4,i:6.6,s:6.3,l:5.1,u:4.3,o:4.2,h:3.8,g:3.4,c:2.7,m:2.4,d:2.4,b:2.2,k:2.0,f:1.9,p:1.5,z:1.1,w:1.0,v:0.7,y:0.24,x:0.12,j:0.06,q:0.06},
+  t:{tail:'wörter',settings:'Sprache',level:'Level',points:'Punkte',target:'Ziel',how:'So wird gespielt',playLevels:'Level spielen',daily:'Tages-Challenge',copyResult:'Ergebnis kopieren',again:'Nochmal',menu:'Menü',send:'Senden',shuffle:'Mischen',
+   rules:['Zieh den Finger (oder tippe einzeln) über benachbarte Buchstaben, auch diagonal, um Wörter mit 3 oder mehr Buchstaben zu bilden.','Benutzte Buchstaben verschwinden und die darüber fallen nach: Das Feld ändert sich bei jedem Zug.','Du startest mit <b>2 Minuten</b> und jedes Wort bringt so viele Sekunden, wie es Buchstaben hat.','Erreichst du das Ziel, steigst du ein Level auf und bekommst <b>20 Sekunden</b>.','Jedes Wort, das es nicht gibt, kostet dich <b>3 Sekunden</b>.','Lange Wörter und seltene Buchstaben wie Q, X oder J bringen mehr Punkte. Ein <b style="color:var(--gold)">goldener Stein</b> verdoppelt das Wort. Umlaute schreibst du ohne Punkte (ä = a), ß als ss.'],
+   loading:'Wörterbuch wird geladen…',ready:n=>`${n} Wörter bereit.`,loadFail:'Wörterbuch konnte nicht geladen werden. Bitte neu laden.',
+   lvl:n=>'Level '+n,min3:'Mindestens 3 Buchstaben',usedW:'Schon benutzt',notWord:'Nicht im Wörterbuch',great:'Klasse! ',lvlUp:(n,b)=>`Level ${n}! +${b} s`,
+   timeUp:'Zeit abgelaufen!',best:(w,p)=>`Bestes Wort: ${w} (${p}) · `,words:n=>`${n} Wörter · `,todayRec:n=>`Tagesrekord ${n}`,lvlRec:(l,n)=>`Level ${l} · Rekord ${n}`,
+   share:(d,s,w)=>`Zigza${L.t.tail} · Challenge ${d}\n${s} Pkt · bestes: ${w}`,copied:'Kopiert!',copyHand:'Text markieren und kopieren',
+   dailyInfo:'Tages-Challenge: dieselben Buchstaben für alle. Wie viele Punkte schaffst du, bevor die Zeit abläuft?',todayBest:n=>` Dein Bestwert heute: ${n}.`}}
+
+};
+let LANG=store.get('lang')||(/^es\b/i.test(navigator.language||'es')?'es':(LANGS[(navigator.language||'').slice(0,2)]?(navigator.language||'').slice(0,2):'en'));
+let L=LANGS[LANG],VAL=L.val,FREQ=L.freq,LETTERS=Object.keys(FREQ),TOT=LETTERS.reduce((s,k)=>s+FREQ[k],0);
+const VOW='aeiou',T=k=>L.t[k];
+function applyLangUI(){
+  document.documentElement.lang=LANG;$('tail').textContent=L.t.tail;document.documentElement.style.setProperty('--chars',5+L.t.tail.length);document.title='Zigza'+L.t.tail;$('bLang').textContent=LANG.toUpperCase();$('bLang').setAttribute('aria-label',L.t.settings);
+  document.querySelectorAll('[data-i]').forEach(el=>{const v=L.t[el.dataset.i];if(Array.isArray(v))el.innerHTML=v.map(x=>`<li>${x}</li>`).join('');else if(typeof v==='string')el.textContent=v});
+  $('langs').innerHTML=Object.entries(LANGS).map(([k,l])=>`<button type="button" data-l="${k}" class="${k===LANG?'on':''}">${l.name}</button>`).join('');
+  const db=store.get('daily:'+LANG+':'+today());$('dailyInfo').textContent=T('dailyInfo')+(db?T('todayBest')(db):'');
+}
+function setLang(k){if(!LANGS[k]||k===LANG&&DICT)return;LANG=k;store.set('lang',k);L=LANGS[k];VAL=L.val;FREQ=L.freq;LETTERS=Object.keys(FREQ);TOT=LETTERS.reduce((s,k)=>s+FREQ[k],0);applyLangUI();loadDict()}
+const BONUS=[0,0,0,1,1.5,2,3,4,5,6,7];
+const HINT_T=10,START_T=120,LEVEL_BONUS=20;
+let DICT=null,G=null,uid=0;
+
+
+async function loadDict(){
+  DICT=null;$('bLevels').disabled=$('bDaily').disabled=true;const want=LANG;
+  try{
+    const r=await fetch(L.file);if(!r.ok)throw 0;
+    const rd=r.body.getReader();let got=0,parts=[];
+    for(;;){const {done,value}=await rd.read();if(done)break;parts.push(value);got+=value.length;$('loading').textContent=`${T('loading')} ${(got/1048576).toFixed(1)} MB`}
+    const txt=new TextDecoder().decode(await new Blob(parts).arrayBuffer());
+    if(want!==LANG)return;DICT=new Set(txt.split('\n'));
+    $('loading').textContent=T('ready')(DICT.size.toLocaleString(L.locale));
+    $('bLevels').disabled=$('bDaily').disabled=false;
+  }catch(e){$('loading').textContent=T('loadFail')}
+}
+
+function pickLetter(){
+  const all=G.cols.flat().filter(Boolean);
+  const v=all.filter(t=>VOW.includes(t.ch)).length;
+  if(all.length>10&&v/all.length<.36)return VOW[Math.floor(G.rng()*5)];
+  if(all.length>10&&v/all.length>.55){let k;do{k=pick()}while(VOW.includes(k));return k}
+  return pick();
+  function pick(){let x=G.rng()*TOT;for(const k of LETTERS){x-=FREQ[k];if(x<=0)return k}return 'e'}
+}
+function paintTile(t){t.el.className='t'+(t.gold?' g':'');t.el.innerHTML=`<span>${t.ch.toUpperCase()}<sub>${VAL[t.ch]}</sub></span>`}
+function newTile(c,r){
+  const t={id:++uid,ch:pickLetter(),gold:G.rng()<.08,c,r};
+  t.el=document.createElement('div');paintTile(t);tilesEl.appendChild(t.el);return t;
+}
+function place(t){
+  const top=(t.r*100/ROWS)+'%';if(t.el.style.top===top)return;
+  t.el.style.left=(t.c*100/COLS)+'%';t.el.style.top=top;
+  t.el.addEventListener('transitionend',e=>{if(e.propertyName!=='top')return;t.el.classList.remove('land');void t.el.offsetWidth;t.el.classList.add('land')},{once:true});
+}
+// explosión de humo con partículas en canvas
+const fx=document.createElement('canvas');fx.id='fx';board.appendChild(fx);
+const fxc=fx.getContext('2d');let parts=[],fxRaf=0,fxLast=0;
+const puffImg=(()=>{const c=document.createElement('canvas');c.width=c.height=128;const g=c.getContext('2d');
+  g.fillStyle='#b9c7e0';g.beginPath();g.arc(64,64,60,0,6.283);g.fill();
+  g.fillStyle='#e6edf8';g.beginPath();g.arc(58,56,52,0,6.283);g.fill();
+  g.fillStyle='#ffffff';g.beginPath();g.arc(50,46,34,0,6.283);g.fill();return c})();
+function fxSize(){const d=devicePixelRatio||1;fx.width=board.clientWidth*d;fx.height=board.clientHeight*d;fxc.setTransform(d,0,0,d,0,0)}
+// ayuda: tras 10 s sin acertar, parpadea la primera letra de una palabra posible
+function findWord(){
+  const cells=G.cols.flat(),found=[];
+  const dfs=(path,w)=>{
+    if(w.length>=4&&DICT.has(w)&&!G.used.has(w))found.push(path.slice());
+    if(w.length>=5||found.length>40)return;
+    const l=path[path.length-1];
+    for(const t of cells)if(!path.includes(t)&&adj(l,t)){path.push(t);dfs(path,w+t.ch);path.pop()}
+  };
+  for(const t of cells){dfs([t],t.ch);if(found.length>40)break}
+  if(!found.length)for(const t of cells){ // si no hay de 4-5, vale de 3
+    for(const a of cells)if(adj(t,a))for(const b of cells)if(b!==t&&adj(a,b)){const w=t.ch+a.ch+b.ch;if(DICT.has(w)&&!G.used.has(w))return [t,a,b]}}
+  return found.length?found[Math.floor(Math.random()*found.length)]:null;
+}
+function showHint(){
+  const p=findWord();G.hint=p||[];if(!p)return;
+  p[0].el.classList.add('hint');sfx('sel',1);
+}
+function clearHint(){if(G&&G.hint)G.hint.forEach(t=>t.el.classList.remove('hint'));if(G){G.hint=null;G.idle=0}}
+function popIn(t,delay){t.el.classList.add('pin');t.el.style.setProperty('--pd',delay+'s');t.el.addEventListener('animationend',()=>t.el.classList.remove('pin'),{once:true})}
+function smoke(t){
+  if(fx.width!==Math.round(board.clientWidth*(devicePixelRatio||1)))fxSize();
+  const W=board.clientWidth/COLS,H=board.clientHeight/ROWS,cx=(t.c+.5)*W,cy=(t.r+.5)*H;
+  for(let i=0;i<A.puffs;i++){
+    const a=Math.random()*6.283,sp=W*(1.2+Math.random()*2.8)*A.spread*2;
+    parts.push({x:cx+Math.cos(a)*W*.15,y:cy+Math.sin(a)*W*.15,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,
+      r:W*(.055+Math.random()*.075),age:-Math.random()*.06,life:A.pdur*(.6+Math.random()*.5),spin:Math.random()*6});
+  }
+  if(!fxRaf){fxLast=performance.now();fxRaf=requestAnimationFrame(fxTick)}
+}
+function fxTick(now){
+  const dt=Math.min(.05,(now-fxLast)/1000);fxLast=now;
+  fxc.clearRect(0,0,fx.width,fx.height);
+  parts=parts.filter(p=>(p.age+=dt)<p.life);
+  for(const p of parts){
+    if(p.age<0)continue;
+    const k=Math.exp(-4*dt);p.vx*=k;p.vy*=k;p.vy-=board.clientHeight*.035*dt;p.x+=p.vx*dt;p.y+=p.vy*dt;
+    const u=p.age/p.life,grow=Math.min(1,u/.18),size=p.r*(.4+1.5*(1-Math.pow(1-grow,3)))*(u<.45?1:Math.max(0,1-Math.pow((u-.45)/.55,1.6)));
+    fxc.globalAlpha=A.pop;
+    fxc.drawImage(puffImg,p.x-size,p.y-size,size*2,size*2);
+  }
+  fxc.globalAlpha=1;
+  fxRaf=parts.length?requestAnimationFrame(fxTick):0;
+}
+
+function newGame(mode,next){
+  tilesEl.innerHTML='';
+  const lvl=1,score=0;
+  G={mode,level:lvl,score,levelStart:score,cols:[],path:[],used:new Map(),best:{w:'',p:0},results:[],shuffles:1,
+     rng:mode==='daily'?mulberry(hash('aguacero-sopa'+(LANG==='es'?'':LANG)+today())):Math.random};
+  G.time=START_T;G.speed=1;G.target=mode==='daily'?null:100;G.prevTarget=0;G.over=false;
+  last=performance.now();cancelAnimationFrame(raf);raf=requestAnimationFrame(tick);
+  for(let c=0;c<COLS;c++)G.cols[c]=[];
+  for(let r=ROWS-1;r>=0;r--)for(let c=0;c<COLS;c++){const t=newTile(c,r);G.cols[c][r]=t;t.el.style.left=(c*100/COLS)+'%';if(AP==='caer'){t.el.style.top=(-(ROWS-r)*100/ROWS)+'%'}else{t.el.style.top=(r*100/ROWS)+'%';popIn(t,(c+r)*.035)}}
+  void tilesEl.offsetWidth;
+  requestAnimationFrame(()=>G.cols.flat().forEach(place));
+  ['start','over'].forEach(p=>$(p).classList.add('hidden'));document.body.classList.remove('menu');
+  $('hLvlBox').style.visibility=$('hTgtBox').style.visibility=mode==='daily'?'hidden':'visible';
+  hud();drawPath();show(mode==='daily'?T('daily'):T('lvl')(lvl));
+}
+let raf=0,last=0;
+function tick(now){
+  const dt=Math.min(.1,(now-last)/1000);last=now;
+  if(G.over)return;
+  if(!document.hidden){G.time-=dt*G.speed;if(!G.busy&&!drag){G.idle=(G.idle||0)+dt;if(G.idle>=HINT_T&&!G.hint)showHint()}}
+  if(G.time<=0){G.time=0;hudTime();if(G.busy){raf=requestAnimationFrame(tick);return}return end(G.mode==='daily'?'daily':'lose')}
+  hudTime();raf=requestAnimationFrame(tick);
+}
+function hudTime(){
+  const t=Math.ceil(G.time),el=$('hTimeBox');
+  $('hTime').textContent=Math.floor(t/60)+':'+String(t%60).padStart(2,'0');
+  el.classList.toggle('low',G.time<15);
+  $('bar').firstElementChild.style.width=Math.min(100,G.time/START_T*100)+'%';
+}
+const adj=(a,b)=>a!==b&&Math.abs(a.c-b.c)<=1&&Math.abs(a.r-b.r)<=1;
+const word=()=>G.path.map(t=>t.ch).join('');
+function scoreOf(p){let s=p.reduce((a,t)=>a+VAL[t.ch],0)*BONUS[Math.min(p.length,10)];if(p.some(t=>t.gold))s*=2;return Math.round(s)}
+function drawPath(){
+  const w=word(),valid=w.length>=3&&DICT&&DICT.has(w)&&!G.used.has(w);
+  wordEl.className=valid?'ok':'';
+  wordEl.innerHTML=w?w.toUpperCase()+(valid?` <small>+${scoreOf(G.path)}</small>`:''):'&nbsp;';
+  G.cols.flat().forEach(t=>t.el.classList.toggle('s',G.path.includes(t)));
+  const W=board.clientWidth,H=board.clientHeight;
+  $('svg').setAttribute('viewBox',`0 0 ${W} ${H}`);
+  $('line').setAttribute('points',G.path.map(t=>`${(t.c+.5)*W/COLS},${(t.r+.5)*H/ROWS}`).join(' '));
+}
+function tileAt(e,strict){
+  const b=board.getBoundingClientRect(),cw=b.width/COLS,ch=b.height/ROWS;
+  const x=e.clientX-b.left,y=e.clientY-b.top,c=Math.floor(x/cw),r=Math.floor(y/ch);
+  if(c<0||c>=COLS||r<0||r>=ROWS)return null;
+  if(strict&&Math.hypot(x-(c+.5)*cw,y-(r+.5)*ch)>cw*.42)return null;
+  return G.cols[c][r];
+}
+let drag=false,moved=false,tapSubmit=false;
+board.addEventListener('pointerdown',e=>{
+  if(!G||G.busy||G.over||!$('over').classList.contains('hidden')||!$('start').classList.contains('hidden'))return;
+  const t=tileAt(e);if(!t)return;
+  try{board.setPointerCapture(e.pointerId)}catch(_){}
+  drag=true;moved=false;tapSubmit=false;
+  const p=G.path,last=p[p.length-1],i=p.indexOf(t);
+  if(t===last&&p.length>=3)tapSubmit=true;
+  else if(i>=0)p.length=i+1;
+  else if(last&&adj(last,t))p.push(t);
+  else G.path=[t];
+  sfx('sel',G.path.length);
+  drawPath();
+});
+board.addEventListener('pointermove',e=>{
+  if(!drag)return;const t=tileAt(e,true),p=G.path,last=p[p.length-1];
+  if(!t||t===last)return;
+  if(t===p[p.length-2]){p.pop();moved=true}
+  else if(!p.includes(t)&&last&&adj(last,t)){p.push(t);moved=true;sfx('sel',p.length)}
+  else return;
+  drawPath();
+});
+board.addEventListener('pointerup',()=>{
+  if(!drag)return;drag=false;
+  if((moved||tapSubmit)&&G.path.length>=3)submit();
+  else if(moved){G.path=[];drawPath()}
+});
+board.addEventListener('pointercancel',()=>{drag=false});
+function submit(){
+  const w=word();
+  if(w.length<3)return fail(T('min3'));
+  if(G.used.has(w))return fail(T('usedW'));
+  if(!DICT.has(w))return fail(T('notWord'));
+  const pts=scoreOf(G.path);
+  clearHint();G.score+=pts;G.time+=w.length;G.used.set(w,pts);G.results.push(w.length);
+  if(pts>G.best.p)G.best={w,p:pts};
+  sfx('ok',w.length);
+  show((w.length>=6?T('great'):'')+`+${pts} · +${w.length} s`);const tb=$('hTimeBox');tb.classList.remove('plus');void tb.offsetWidth;tb.classList.add('plus');setTimeout(()=>tb.classList.remove('plus'),600);
+  const gone=new Set(G.path);G.path=[];G.busy=true;
+  [...gone].forEach((t,i)=>setTimeout(()=>{t.el.classList.add('out');smoke(t)},i*A.stagger));
+  drawPath();hud();
+  setTimeout(()=>{gone.forEach(t=>t.el.remove());gravity(gone);G.busy=false;drawPath();check()},A.out*900+(gone.size-1)*A.stagger);
+}
+function gravity(gone){
+  for(let c=0;c<COLS;c++){
+    const keep=G.cols[c].filter(t=>!gone.has(t)),n=ROWS-keep.length,col=[];
+    for(let k=0;k<n;k++){const t=newTile(c,k);t.el.style.left=(c*100/COLS)+'%';if(AP==='caer'){t.el.style.top=((k-n-1)*100/ROWS)+'%'}else{t.el.style.top=(k*100/ROWS)+'%';popIn(t,A.fall*.55+(n-1-k)*.06+c*.02)}col.push(t)}
+    G.cols[c]=col.concat(keep);G.cols[c].forEach((t,i)=>t.r=i);
+  }
+  void tilesEl.offsetWidth;
+  requestAnimationFrame(()=>G.cols.flat().forEach(place));
+}
+const PENALTY=3;
+function fail(msg){
+  if(G&&!G.over&&G.path.length>=3){
+    G.time=Math.max(0,G.time-PENALTY);msg+=` · −${PENALTY} s`;
+    const tb=$('hTimeBox');tb.classList.remove('minus');void tb.offsetWidth;tb.classList.add('minus');
+    const pe=document.createElement('div');pe.className='penalty';pe.textContent=`−${PENALTY} s`;
+    const b=tb.getBoundingClientRect(),bb=board.getBoundingClientRect();
+    pe.style.left='45%';pe.style.top='40%';board.appendChild(pe);setTimeout(()=>pe.remove(),950);
+    hudTime();
+  }
+  show(msg);sfx('fail');
+  wordEl.classList.remove('bad');void wordEl.offsetWidth;wordEl.classList.add('bad');
+  setTimeout(()=>{G.path=[];drawPath()},350);
+}
+function check(){
+  if(G.mode==='levels'&&G.score>=G.target){
+    G.level++;G.prevTarget=G.target;G.target+=100+G.level*50;G.speed=1+(G.level-1)*.15;G.shuffles++;G.time+=LEVEL_BONUS;
+    show(T('lvlUp')(G.level,LEVEL_BONUS),1800);sfx('level');hud();
+  }
+}
+function end(kind){
+  const d=kind==='daily';G.over=true;G.path=[];drawPath();
+  $('oTitle').textContent=T('timeUp');
+  $('oScore').textContent=G.score+' pts';
+  const key=d?'daily:'+LANG+':'+today():'best:'+LANG,prev=store.get(key)||0;if(G.score>prev)store.set(key,G.score);
+  $('oDetail').textContent=(G.best.w?T('best')(G.best.w.toUpperCase(),G.best.p):'')+T('words')(G.used.size)+(d?T('todayRec')(Math.max(prev,G.score)):T('lvlRec')(G.level,Math.max(prev,G.score)));
+    const sh=$('share');sh.classList.toggle('hidden',!d);$('bCopy').classList.toggle('hidden',!d);
+  if(d){const sq=G.results.map(n=>n>=6?'🟨':n>=5?'🟧':n>=4?'🟦':'⬜').join('');
+    sh.textContent=T('share')(today(),G.score,G.best.w.toUpperCase())+'\n'+sq}
+  $('over').classList.remove('hidden');
+}
+function hud(){
+  $('hScore').textContent=G.score;$('hLvl').textContent=G.level;
+  $('hTarget').textContent=G.target??'—';hudTime();
+  $('bShuffle').disabled=G.shuffles<=0;$('bShuffle').textContent=`${T('shuffle')} ×${G.shuffles}`;
+  $('used').innerHTML=[...G.used].reverse().map(([w,p])=>`<span>${w.toUpperCase()}<b>${p}</b></span>`).join('');
+}
+function show(html,ms=1100){toast.innerHTML=html;toast.classList.add('on');clearTimeout(toast._t);toast._t=setTimeout(()=>toast.classList.remove('on'),ms)}
+let ac=null;
+// sonidos sintetizados (sin archivos)
+const PENTA=[0,2,4,7,9,12,14,16,19,21,24,26,28];
+const nt=(base,i)=>base*Math.pow(2,PENTA[Math.min(i,PENTA.length-1)]/12);
+function ctx(){ac=ac||new (window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume();return ac}
+function tone({f=440,to=null,d=.15,type='sine',v=.08,at=.005,delay=0,q=null}){
+  const a=ctx(),t=a.currentTime+delay,o=a.createOscillator(),g=a.createGain();
+  o.type=type;o.frequency.setValueAtTime(f,t);if(to)o.frequency.exponentialRampToValueAtTime(to,t+d*.8);
+  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v*VOL,t+at);g.gain.exponentialRampToValueAtTime(.0001,t+d);
+  o.connect(g).connect(a.destination);o.start(t);o.stop(t+d+.05);
+}
+function noise({d=.3,v=.05,f=1200,delay=0}){
+  const a=ctx(),t=a.currentTime+delay,n=a.sampleRate*d,b=a.createBuffer(1,n,a.sampleRate),c=b.getChannelData(0);
+  for(let i=0;i<n;i++)c[i]=(Math.random()*2-1)*(1-i/n);
+  const s=a.createBufferSource(),bp=a.createBiquadFilter(),g=a.createGain();
+  s.buffer=b;bp.type='bandpass';bp.frequency.value=f;bp.Q.value=.8;g.gain.value=v*VOL;
+  s.connect(bp).connect(g).connect(a.destination);s.start(t);
+}
+const bell=(f,delay=0,v=.06)=>{tone({f,d:1.2,v,delay});tone({f:f*2.76,d:.5,v:v*.35,delay});tone({f:f*5.4,d:.25,v:v*.15,delay})};
+const PACKS={
+  gotas:{name:'Gotas',
+    sel:n=>tone({f:nt(700,n),to:nt(700,n)*.55,d:.09,v:.07}),
+    ok:L=>{for(let i=0;i<Math.min(L,6);i++)tone({f:1400-i*120+Math.random()*200,to:500,d:.12,v:.06,delay:i*.06});noise({d:.5,v:.03,f:900,delay:.05})},
+    fail:()=>tone({f:220,to:110,d:.3,v:.09}),
+    level:()=>[0,3,5,7].forEach((i,k)=>tone({f:nt(600,i),to:nt(600,i)*.6,d:.15,v:.07,delay:k*.09}))},
+  burbujas:{name:'Burbujas',
+    sel:n=>tone({f:nt(260,n),to:nt(260,n)*2.2,d:.07,v:.08}),
+    ok:L=>{for(let i=0;i<Math.min(L,7);i++)tone({f:300+Math.random()*500,to:1400+Math.random()*600,d:.07,v:.07,delay:i*.05})},
+    fail:()=>tone({f:140,to:70,d:.25,type:'triangle',v:.12}),
+    level:()=>{for(let i=0;i<10;i++)tone({f:250+i*90,to:900+i*120,d:.07,v:.06,delay:i*.04})}},
+  campanas:{name:'Campanitas',
+    sel:n=>bell(nt(880,n),0,.035),
+    ok:L=>[0,2,4].slice(0,L>=5?3:2).forEach((i,k)=>bell(nt(660,i),k*.08)),
+    fail:()=>{bell(330,0,.05);bell(349,.0,.04)},
+    level:()=>[0,2,4,5,7].forEach((i,k)=>bell(nt(660,i),k*.1))},
+  marimba:{name:'Marimba',
+    sel:n=>{const f=nt(392,n);tone({f,d:.35,type:'triangle',v:.09,at:.002});tone({f:f*4,d:.06,v:.03})},
+    ok:L=>[0,2,4,5].slice(0,Math.min(4,L-1)).forEach((i,k)=>tone({f:nt(523,i),d:.4,type:'triangle',v:.09,at:.002,delay:k*.07})),
+    fail:()=>[0,1].forEach(k=>tone({f:196-k*20,d:.3,type:'triangle',v:.1,delay:k*.12})),
+    level:()=>[0,2,4,5,7,9].forEach((i,k)=>tone({f:nt(523,i),d:.4,type:'triangle',v:.09,delay:k*.07}))},
+  arcade:{name:'Arcade',
+    sel:n=>tone({f:nt(440,n),d:.05,type:'square',v:.04}),
+    ok:L=>tone({f:500,to:1500,d:.18,type:'square',v:.05}),
+    fail:()=>tone({f:300,to:80,d:.3,type:'sawtooth',v:.05}),
+    level:()=>[0,4,7,12].forEach((i,k)=>tone({f:523*Math.pow(2,i/12),d:.12,type:'square',v:.05,delay:k*.08}))}
+};
+let SND=store.get('snd')||'campanas',VOL=store.get('vol')??1.5;
+function sfx(ev,n=1){if(!VOL)return;try{PACKS[SND][ev](n)}catch(e){}}
+$('bSend').onclick=()=>{if(G&&!G.busy)G.path.length>=3?submit():fail(T('min3'))};
+$('bShuffle').onclick=()=>{
+  if(!G||G.shuffles<=0||G.busy)return;G.shuffles--;clearHint();
+  const all=G.cols.flat(),chs=all.map(t=>[t.ch,t.gold]);
+  for(let i=chs.length-1;i>0;i--){const j=Math.floor(G.rng()*(i+1));[chs[i],chs[j]]=[chs[j],chs[i]]}
+  all.forEach((t,i)=>{[t.ch,t.gold]=chs[i];paintTile(t)});
+  G.path=[];drawPath();hud();
+};
+$('bLevels').onclick=()=>newGame('levels');
+$('bDaily').onclick=()=>newGame('daily');
+$('bAgain').onclick=()=>newGame(G.mode);
+$('bMenu').onclick=()=>{if(G){G.over=true;clearHint()}$('over').classList.add('hidden');$('start').classList.remove('hidden');document.body.classList.add('menu');scrollTo(0,0)};
+$('bCopy').onclick=async()=>{try{await navigator.clipboard.writeText($('share').textContent);$('bCopy').textContent=T('copied')}catch(e){$('bCopy').textContent=T('copyHand')}};
+// taller de animaciones
+const DEF={fall:1.2,bo:5,sq:.25,pin:.55,bdur:1.1,out:.4,puffs:10,pdur:.75,pop:1,spread:.65,stagger:75};
+const SL=[['fall','Caída (s)',.15,1.5,.05],['bo','Altura rebote',0,30,1],['sq','Aplastado',0,.3,.01],['bdur','Duración rebote (s)',.2,1.5,.05],
+  ['pin','Aparecer (s)',.15,1.2,.05],['out','Desaparecer (s)',.1,1,.05],['puffs','Bolitas de humo',0,40,1],['pdur','Duración humo (s)',.3,8,.1],['pop','Opacidad humo',0,1,.05],['spread','Expansión humo',.05,1,.05],['stagger','Escalonado (ms)',0,200,5]];
+// diseño en vivo
+const THEMES={noche:{n:'Noche rosa',bgH:230,hue:330,b1:'#2c55d8',b2:'#1a3aa8',dark:8},
+  chicle:{n:'Chicle',bgH:285,hue:195,b1:'#ff6fae',b2:'#d63c86',dark:10},
+  neon:{n:'Neón',bgH:250,hue:315,b1:'#1d1458',b2:'#0d0a30',dark:4},
+  oceano:{n:'Océano',bgH:222,hue:340,b1:'#3b6cf0',b2:'#1f4fd1',dark:20}};
+const DDEF={tema:'chicle',relieve:4,espacio:-2,titulo:64,rosa:195,fondo:10,fichas:6,redondez:35};
+const DSL=[['relieve','Relieve título',0,16,1],['espacio','Espacio letras título',-6,6,.5],['titulo','Tamaño título',30,68,1],['rosa','Tono del rosa',0,360,1],['fondo','Luz del fondo',1,30,1],['fichas','Relieve fichas',0,10,1],['redondez','Redondez fichas',8,50,1]];
+let D=Object.assign({},DDEF,store.get('design2')||{});
+function applyD(){
+  const th=THEMES[D.tema]||THEMES.noche,r=document.documentElement.style,h=D.rosa;
+  r.setProperty('--pink',`hsl(${h} 100% 64%)`);r.setProperty('--pink2',`hsl(${h} 75% 40%)`);
+  r.setProperty('--bg',`hsl(${th.bgH} 72% ${D.fondo}%)`);r.setProperty('--bg2',`hsl(${th.bgH} 62% ${D.fondo+11}%)`);
+  r.setProperty('--b1',th.b1);r.setProperty('--b2',th.b2);
+  r.setProperty('--tsz',D.titulo+'px');r.setProperty('--tsp',D.espacio+'px');r.setProperty('--tdep',D.fichas+'px');r.setProperty('--rad',D.redondez+'%');
+  const sh=[];for(let i=1;i<=D.relieve;i++)sh.push(`0 ${i}px 0 hsl(${h} 70% ${32-i}%)`);
+  sh.push(`0 ${D.relieve+4}px 14px rgba(0,0,0,.45)`);r.setProperty('--relief',sh.join(','));
+  document.querySelector('meta[name=theme-color]')?.setAttribute('content',`hsl(${th.bgH} 72% ${D.fondo}%)`);
+  store.set('design2',D);
+}
+function drawD(){
+  $('themes').innerHTML=Object.entries(THEMES).map(([k,t])=>`<button type="button" data-t="${k}" class="${k===D.tema?'on':''}">${t.n}</button>`).join('');
+  $('dsliders').innerHTML=DSL.map(([k,l,mi,ma,st])=>`<label class="sl"><span>${l}</span><input type="range" id="d_${k}" min="${mi}" max="${ma}" step="${st}" value="${D[k]}"><output>${D[k]}</output></label>`).join('');
+}
+drawD();applyD();
+$('themes').addEventListener('click',e=>{const k=e.target.dataset.t;if(!k)return;const th=THEMES[k];D.tema=k;D.rosa=th.hue;D.fondo=th.dark;drawD();applyD()});
+$('dsliders').addEventListener('input',e=>{const k=e.target.id.slice(2);D[k]=+e.target.value;e.target.nextElementSibling.textContent=D[k];applyD()});
+const APS={gota:'Gota',globo:'Globo',giro:'Giro',sube:'Burbuja',zoom:'Zoom',caer:'Caída'};
+let AP=store.get('ap')||'zoom';board.dataset.ap=AP;
+function drawAps(){$('aps').innerHTML=Object.entries(APS).map(([k,n])=>`<button type="button" data-a="${k}" class="${k===AP?'on':''}">${n}</button>`).join('')}
+let A=Object.assign({},DEF,store.get('anim8')||{});
+function applyA(){const r=document.documentElement.style;
+  r.setProperty('--fall',A.fall+'s');r.setProperty('--bo',A.bo);r.setProperty('--sq',A.sq);r.setProperty('--bdur',A.bdur+'s');
+  r.setProperty('--odur',A.out+'s');r.setProperty('--pin',A.pin+'s');r.setProperty('--pdur',A.pdur+'s');r.setProperty('--pop',A.pop);store.set('anim8',A)}
+function drawSliders(){$('sliders').innerHTML=SL.map(([k,l,mi,ma,st])=>`<label class="sl"><span>${l}</span><input type="range" id="a_${k}" min="${mi}" max="${ma}" step="${st}" value="${A[k]}"><output>${A[k]}</output></label>`).join('')}
+drawSliders();applyA();drawAps();
+$('aps').addEventListener('click',e=>{const k=e.target.dataset.a;if(!k)return;AP=k;board.dataset.ap=k;store.set('ap',k);drawAps();$('bTry').click()});
+$('sliders').addEventListener('input',e=>{const k=e.target.id.slice(2);A[k]=+e.target.value;e.target.nextElementSibling.textContent=A[k];applyA()});
+function drawPacks(){$('packs').innerHTML=Object.entries(PACKS).map(([k,p])=>`<button type="button" data-p="${k}" class="${k===SND?'on':''}">${p.name}</button>`).join('');$('vol').value=VOL;$('volO').textContent=VOL?Math.round(VOL*100)+'%':'off'}
+drawPacks();
+$('packs').addEventListener('click',e=>{const k=e.target.dataset.p;if(!k)return;SND=k;store.set('snd',k);drawPacks();
+  [1,2,3].forEach(i=>setTimeout(()=>sfx('sel',i),i*110));setTimeout(()=>sfx('ok',5),450)});
+$('vol').addEventListener('input',e=>{VOL=+e.target.value;store.set('vol',VOL);$('volO').textContent=VOL?Math.round(VOL*100)+'%':'off'});
+$('vol').addEventListener('change',()=>sfx('ok',4));
+$('bReset').onclick=()=>{A=Object.assign({},DEF);D=Object.assign({},DDEF);drawSliders();applyA();drawD();applyD()};
+$('bCopyA').onclick=async()=>{const t='Ajustes Zigzaletras: '+JSON.stringify(Object.assign({sonido:SND,volumen:VOL,aparicion:AP},A,{diseño:D}));const o=$('aOut');o.value=t;o.classList.remove('hidden');
+  try{await navigator.clipboard.writeText(t);$('bCopyA').textContent='¡Copiado!'}catch(e){o.select();$('bCopyA').textContent='Copia el texto'}setTimeout(()=>$('bCopyA').textContent='Copiar ajustes',1500)};
+$('bTry').onclick=()=>{
+  if(!G||G.over){demoBoard();return}
+  if(G.busy)return;
+  const c=Math.floor(Math.random()*(COLS-1)),r=Math.floor(Math.random()*(ROWS-1));
+  const gone=new Set([G.cols[c][r],G.cols[c+1][r],G.cols[c][r+1],G.cols[c+1][r+1]]);G.busy=true;G.path=[];drawPath();
+  [...gone].forEach((t,i)=>setTimeout(()=>{t.el.classList.add('out');smoke(t)},i*A.stagger));
+  setTimeout(()=>{gone.forEach(t=>t.el.remove());gravity(gone);G.busy=false;drawPath()},A.out*900+(gone.size-1)*A.stagger);
+  board.scrollIntoView({behavior:'smooth',block:'center'});
+};
+function demoBoard(){newGame('levels');G.over=true;cancelAnimationFrame(raf);$('start').classList.add('hidden')}
+const ro=new ResizeObserver(()=>{fxSize();if(G)drawPath()});ro.observe(board);
+applyLangUI();loadDict();
+$('langs').addEventListener('click',e=>{const k=e.target.dataset.l;if(k)setLang(k)});
+$('bLang').onclick=()=>$('langPanel').classList.remove('hidden');
+$('bLangOk').onclick=()=>$('langPanel').classList.add('hidden');
+}
+</script>
+</body>
+</html>
