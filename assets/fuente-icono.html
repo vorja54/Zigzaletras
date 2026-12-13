@@ -1,0 +1,25 @@
+<!DOCTYPE html><html><head>
+<link href="/tmp/fonts/fonts/fonts.css" rel="stylesheet">
+<style>
+body{margin:0;background:transparent}
+.bg{background:radial-gradient(120% 90% at 50% 0%,hsl(285 62% 24%),hsl(285 72% 10%))}
+.ic{width:1024px;height:1024px;position:relative;overflow:hidden}
+.t{position:absolute;display:grid;place-items:center;background:#fff;color:#0d1b4a;font:400 1px/1 "Lilita One";border-radius:22% 22% 26% 26%;box-shadow:0 var(--d) 0 rgba(13,27,74,.45)}
+.t sub{position:absolute;right:14%;bottom:9%;font:800 1px Nunito;opacity:.6}
+.board{position:absolute;background:#ff6fae;box-shadow:0 30px 0 #d63c86;border-radius:110px}
+.dot{position:absolute;border-radius:50%}
+.g{position:absolute;left:0;top:0;width:1024px;height:1024px;transform-origin:50% 50%}
+</style></head><body>
+<template id="art">
+ <div class="board" style="left:150px;top:140px;width:724px;height:724px"></div>
+ <div class="t" style="--d:36px;left:232px;top:200px;width:560px;height:560px;font-size:470px">Z<sub style="font-size:70px">10</sub></div>
+ <div class="dot" style="left:120px;top:110px;width:90px;height:90px;background:#ffd23f"></div>
+ <div class="dot" style="left:830px;top:770px;width:70px;height:70px;background:hsl(195 90% 60%)"></div>
+ <div class="dot" style="left:860px;top:130px;width:46px;height:46px;background:#fff;opacity:.85"></div>
+</template>
+<div class="ic bg" id="full"><div class="g"></div></div>
+<div class="ic" id="fg"><div class="g" style="transform:scale(.62)"></div></div>
+<div class="ic bg" id="bgonly"></div>
+<div class="bg" id="splash" style="width:2732px;height:2732px;position:relative;overflow:hidden"><div class="g" style="left:854px;top:854px"></div></div>
+<script>document.querySelectorAll('.g').forEach(g=>g.innerHTML=document.getElementById('art').innerHTML)</script>
+</body></html>

@@ -21,8 +21,14 @@ npx cap open android
 npx cap open ios
 ```
 
+## Icono y pantalla de carga
+Las imágenes de origen están en `assets/` (`fuente-icono.html` es el diseño). Para regenerar todos los tamaños:
+```
+npx @capacitor/assets generate --iconBackgroundColor '#3d104c' --splashBackgroundColor '#3d104c'
+```
+Las fuentes (Lilita One y Nunito, licencia OFL) van incluidas en `www/fonts/`, así que el juego funciona sin conexión.
+
 ## Pendiente antes de publicar
-- Icono y pantalla de inicio (`npx @capacitor/assets generate`).
 - Fichas de tienda en 6 idiomas, capturas, política de privacidad.
 - Revisar la procedencia de los diccionarios PT, IT y DE.
 - Comprobar la marca en la EUIPO.
