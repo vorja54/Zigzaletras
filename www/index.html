@@ -56,7 +56,7 @@ h1 span{color:var(--pink)}
 @keyframes globo{0%{transform:scale(0) rotate(-25deg);opacity:0}35%{transform:scale(1.18) rotate(8deg);opacity:1}55%{transform:scale(.92) rotate(-4deg)}72%{transform:scale(1.05) rotate(2deg)}86%{transform:scale(.98) rotate(-1deg)}100%{transform:none}}
 [data-ap=sube] .t.pin span{animation-name:sube;animation-timing-function:cubic-bezier(.2,.8,.3,1)}
 @keyframes sube{0%{transform:translateY(70%) scale(.6);opacity:0}55%{transform:translateY(-10%) scale(1.04);opacity:1}78%{transform:translateY(3%)}100%{transform:none}}
-@keyframes pin{0%{transform:scale(0);opacity:0}60%{opacity:1}100%{transform:none;opacity:1}}
+@keyframes pin{0%{transform:scale(0);opacity:0}60%{transform:scale(1.04);opacity:1}100%{transform:none;opacity:1}}
 .t.land span{animation:land var(--bdur,.7s) cubic-bezier(.4,0,.2,1)}
 @keyframes land{0%{transform:scale(calc(1 + var(--sq,.05)),calc(1 - var(--sq,.05)))}35%{transform:translateY(calc(var(--bo,7) * -1%)) scale(calc(1 - var(--sq,.05)/2),calc(1 + var(--sq,.05)/2))}65%{transform:translateY(0) scale(1)}82%{transform:translateY(calc(var(--bo,7) * -.3%))}100%{transform:none}}
 .t span{display:grid;place-items:center;width:100%;height:100%;border-radius:var(--rad) var(--rad) calc(var(--rad) + 6%) calc(var(--rad) + 6%);background:#fff;color:var(--ink);font:400 clamp(20px,6.4vw,30px)/1 "Lilita One",sans-serif;box-shadow:0 var(--tdep) 0 rgba(13,27,74,.35);position:relative;transition:transform .2s ease,background .2s ease}
@@ -286,7 +286,7 @@ function newTile(c,r){
 function place(t){
   const top=(t.r*100/ROWS)+'%';if(t.el.style.top===top)return;
   t.el.style.left=(t.c*100/COLS)+'%';t.el.style.top=top;
-  /* sin rebote al aterrizar (pedido de Borja, 14-dic) */
+  t.el.addEventListener('transitionend',e=>{if(e.propertyName!=='top')return;t.el.classList.remove('land');void t.el.offsetWidth;t.el.classList.add('land')},{once:true});
 }
 // explosión de humo con partículas en canvas
 const fx=document.createElement('canvas');fx.id='fx';board.appendChild(fx);
@@ -551,7 +551,7 @@ $('bAgain').onclick=()=>newGame(G.mode);
 $('bMenu').onclick=openPause;
 $('bCopy').onclick=async()=>{try{await navigator.clipboard.writeText($('share').textContent);$('bCopy').textContent=T('copied')}catch(e){$('bCopy').textContent=T('copyHand')}};
 // taller de animaciones
-const DEF={fall:1.2,bo:0,sq:0,pin:.55,bdur:1.1,out:.4,puffs:10,pdur:.75,pop:1,spread:.65,stagger:75};
+const DEF={fall:.5,bo:3,sq:.06,pin:.32,bdur:.45,out:.3,puffs:10,pdur:.55,pop:1,spread:.65,stagger:45};
 const SL=[['fall','Caída (s)',.15,1.5,.05],['bo','Altura rebote',0,30,1],['sq','Aplastado',0,.3,.01],['bdur','Duración rebote (s)',.2,1.5,.05],
   ['pin','Aparecer (s)',.15,1.2,.05],['out','Desaparecer (s)',.1,1,.05],['puffs','Bolitas de humo',0,40,1],['pdur','Duración humo (s)',.3,8,.1],['pop','Opacidad humo',0,1,.05],['spread','Expansión humo',.05,1,.05],['stagger','Escalonado (ms)',0,200,5]];
 // diseño en vivo
@@ -583,10 +583,10 @@ $('dsliders').addEventListener('input',e=>{const k=e.target.id.slice(2);D[k]=+e.
 const APS={gota:'Gota',globo:'Globo',giro:'Giro',sube:'Burbuja',zoom:'Zoom',caer:'Caída'};
 let AP=store.get('ap')||'zoom';board.dataset.ap=AP;
 function drawAps(){$('aps').innerHTML=Object.entries(APS).map(([k,n])=>`<button type="button" data-a="${k}" class="${k===AP?'on':''}">${n}</button>`).join('')}
-let A=Object.assign({},DEF,store.get('anim8')||{});
+let A=Object.assign({},DEF,store.get('anim9')||{});
 function applyA(){const r=document.documentElement.style;
   r.setProperty('--fall',A.fall+'s');r.setProperty('--bo',A.bo);r.setProperty('--sq',A.sq);r.setProperty('--bdur',A.bdur+'s');
-  r.setProperty('--odur',A.out+'s');r.setProperty('--pin',A.pin+'s');r.setProperty('--pdur',A.pdur+'s');r.setProperty('--pop',A.pop);store.set('anim8',A)}
+  r.setProperty('--odur',A.out+'s');r.setProperty('--pin',A.pin+'s');r.setProperty('--pdur',A.pdur+'s');r.setProperty('--pop',A.pop);store.set('anim9',A)}
 function drawSliders(){$('sliders').innerHTML=SL.map(([k,l,mi,ma,st])=>`<label class="sl"><span>${l}</span><input type="range" id="a_${k}" min="${mi}" max="${ma}" step="${st}" value="${A[k]}"><output>${A[k]}</output></label>`).join('')}
 drawSliders();applyA();drawAps();
 $('aps').addEventListener('click',e=>{const k=e.target.dataset.a;if(!k)return;AP=k;board.dataset.ap=k;store.set('ap',k);drawAps();$('bTry').click()});
