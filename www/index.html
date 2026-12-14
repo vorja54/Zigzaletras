@@ -14,7 +14,7 @@
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:radial-gradient(120% 70% at 50% 0%,var(--bg2,#14215e),var(--bg,#070d2e));background-attachment:fixed;color:#fff;font:600 16px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip;min-height:100dvh}
 .wrap{max-width:520px;margin:0 auto;padding:12px 14px 24px}
-:root{--pink:#ff4fa3;--pink2:#c2186f;--tsz:46px;--depth:6;--tdep:4px;--rad:40%}
+:root{--ic-clock:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2213%22%20r%3D%228.5%22%20fill%3D%22%23fff%22%20stroke%3D%22%230d1b4a%22%20stroke-width%3D%222.6%22/%3E%3Crect%20x%3D%229.5%22%20y%3D%221.5%22%20width%3D%225%22%20height%3D%223%22%20rx%3D%221.2%22%20fill%3D%22%230d1b4a%22/%3E%3Cpath%20d%3D%22M12%2013V8.6M12%2013l3%202%22%20stroke%3D%22%230d1b4a%22%20stroke-width%3D%222.4%22%20stroke-linecap%3D%22round%22/%3E%3C/svg%3E");--ic-bomb:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Ccircle%20cx%3D%2210.5%22%20cy%3D%2214%22%20r%3D%227.5%22%20fill%3D%22%230d1b4a%22/%3E%3Ccircle%20cx%3D%228%22%20cy%3D%2211.5%22%20r%3D%222%22%20fill%3D%22%23fff%22%20opacity%3D%22.55%22/%3E%3Cpath%20d%3D%22M15%208.5l2.5-2.5%22%20stroke%3D%22%230d1b4a%22%20stroke-width%3D%223%22%20stroke-linecap%3D%22round%22/%3E%3Cpath%20d%3D%22M18.5%205c.5-1.5%202-2%203-1.5%22%20stroke%3D%22%230d1b4a%22%20stroke-width%3D%221.6%22%20fill%3D%22none%22%20stroke-linecap%3D%22round%22/%3E%3Ccircle%20cx%3D%2221.5%22%20cy%3D%223%22%20r%3D%221.6%22%20fill%3D%22%23ff7a1a%22/%3E%3C/svg%3E");--ic-star:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M12%202.5l2.9%206%206.6.8-4.9%204.5%201.3%206.5L12%2017.1l-5.9%203.2%201.3-6.5L2.5%209.3l6.6-.8z%22%20fill%3D%22%230d1b4a%22%20stroke%3D%22%230d1b4a%22%20stroke-width%3D%221.5%22%20stroke-linejoin%3D%22round%22/%3E%3C/svg%3E");--c-clock:#c6f36b;--c-bomb:#ffae4a;--c-wild:#e0b3ff;--pink:#ff4fa3;--pink2:#c2186f;--tsz:46px;--depth:6;--tdep:4px;--rad:40%}
 header{text-align:center;padding-top:4px;position:relative}
 .gear{position:absolute;right:0;top:0;min-height:36px;padding:4px 10px;font-size:13px;background:rgba(255,255,255,.12);color:#fff;box-shadow:none;border-radius:999px}
 .gear.l{right:auto;left:0;font-size:18px;padding:2px 12px}
@@ -63,13 +63,14 @@ h1 span{color:var(--pink)}
 .t sub{position:absolute;right:16%;bottom:10%;font:800 10px Nunito,sans-serif;opacity:.6}
 .t.g span{background:var(--gold)}
 .t.g span::after{content:"×2";position:absolute;left:12%;top:8%;font:800 10px Nunito,sans-serif}
-.t.clock span{background:#4fc9f0;color:#fff}
-.t.clock span::before{content:"⏱";position:absolute;left:8%;top:4%;font-size:11px;line-height:1}
-.t.bomb span{background:#2b2350;color:#fff}
-.t.bomb span::before{content:"💣";position:absolute;left:6%;top:2%;font-size:12px;line-height:1}
-.t.wild span{background:linear-gradient(135deg,#b46bff,#ff6fae);color:#fff;font-size:clamp(24px,7.4vw,34px)}
+.t.clock span{background:var(--c-clock)}
+.t.bomb span{background:var(--c-bomb)}
+.t.wild span{background:var(--c-wild)}
+.t.clock span::before,.t.bomb span::before{content:"";position:absolute;left:5%;top:3%;width:36%;height:36%;background:no-repeat center/contain}
+.t.clock span::before{background-image:var(--ic-clock)}.t.bomb span::before{background-image:var(--ic-bomb)}
+.t.wild span::before{content:"";position:absolute;inset:24%;background:var(--ic-star) no-repeat center/contain}
 .t.wild sub{display:none}
-.t.s.clock span,.t.s.bomb span,.t.s.wild span{filter:brightness(1.15);outline:3px solid #fff;outline-offset:-3px}
+.t.s.clock span,.t.s.bomb span,.t.s.wild span,.t.s.g span{background:var(--pink);color:#fff}
 #combo{font:400 18px/1 "Lilita One",sans-serif;color:var(--ink);background:var(--gold);border-radius:999px;padding:4px 12px;box-shadow:0 3px 0 #b8901a;opacity:0;transform:scale(.6);transition:opacity .2s,transform .25s cubic-bezier(.3,1.5,.5,1);position:absolute;right:4px;top:-40px;pointer-events:none}
 #combo.on{opacity:1;transform:scale(1)}
 #word{position:relative}
@@ -306,15 +307,16 @@ function pickLetter(){
   return pick();
   function pick(){let x=G.rng()*TOT;for(const k of LETTERS){x-=FREQ[k];if(x<=0)return k}return 'e'}
 }
-function paintTile(t){t.el.className='t'+(t.gold?' g':'')+(t.sp?' '+t.sp:'');t.el.innerHTML=t.sp==='wild'?'<span>★</span>':`<span>${t.ch.toUpperCase()}<sub>${VAL[t.ch]}</sub></span>`}
+function paintTile(t){t.el.className='t'+(t.gold?' g':'')+(t.sp?' '+t.sp:'');t.el.innerHTML=t.sp==='wild'?'<span></span>':`<span>${t.ch.toUpperCase()}<sub>${VAL[t.ch]}</sub></span>`}
 function newTile(c,r){
   const t={id:++uid,ch:pickLetter(),gold:false,sp:null,c,r};
   const on=G.cols.flat().filter(Boolean),cnt=k=>on.filter(x=>x.sp===k).length,u=unlocked(),x=G.rng();
+  const ini=G.init,gold=on.filter(x=>x.gold).length;
   if(G.forceClock>0){G.forceClock--;t.sp='clock'}
-  else if(x<.085)t.sp='clock';
-  else if(u.includes('bomb')&&x<.12&&cnt('bomb')<3)t.sp='bomb';
-  else if(u.includes('wild')&&x<.145&&cnt('wild')<2){t.sp='wild';t.ch='*'}
-  else if(x<.225)t.gold=true;
+  else if(x<.07&&cnt('clock')<(ini?1:3))t.sp='clock';
+  else if(u.includes('bomb')&&x<.10&&cnt('bomb')<(ini?1:2))t.sp='bomb';
+  else if(u.includes('wild')&&x<.12&&cnt('wild')<(ini?0:1)){t.sp='wild';t.ch='*'}
+  else if(x<.18&&gold<(ini?2:4))t.gold=true;
   t.el=document.createElement('div');paintTile(t);tilesEl.appendChild(t.el);return t;
 }
 function place(t){
@@ -397,9 +399,9 @@ function newGame(mode,next){
      rng:mode==='daily'?mulberry(hash('aguacero-sopa'+(LANG==='es'?'':LANG)+today())):Math.random};
   G.time=START_T;G.speed=1;G.target=mode==='daily'?null:100;G.prevTarget=0;G.over=false;G.started=false;G.paused=false;G.combo=0;G.lastOk=0;G.forceClock=0;
   last=performance.now();cancelAnimationFrame(raf);raf=requestAnimationFrame(tick);
-  for(let c=0;c<COLS;c++)G.cols[c]=[];
+  for(let c=0;c<COLS;c++)G.cols[c]=[];G.init=true;
   for(let r=ROWS-1;r>=0;r--)for(let c=0;c<COLS;c++){const t=newTile(c,r);G.cols[c][r]=t;t.el.style.left=(c*100/COLS)+'%';if(AP==='caer'){t.el.style.top=(-(ROWS-r)*100/ROWS)+'%'}else{t.el.style.top=(r*100/ROWS)+'%';popIn(t,(c+r)*.035)}}
-  void tilesEl.offsetWidth;
+  G.init=false;void tilesEl.offsetWidth;
   requestAnimationFrame(()=>G.cols.flat().forEach(place));
   ['over','pause'].forEach(p=>$(p).classList.add('hidden'));
   $('hLvlBox').style.visibility=$('hTgtBox').style.visibility=mode==='daily'?'hidden':'visible';
