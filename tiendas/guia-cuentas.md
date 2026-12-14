@@ -30,6 +30,6 @@ Antes de publicar, la app tiene que pasar **14 días seguidos en prueba cerrada 
 
 ## 5. Pendiente
 - **URL pública** para la política de privacidad, que las dos tiendas exigen. Saldrá al publicar la web en Vercel (o en el dominio cuando se compre).
-- **Email de contacto** para la política y las fichas.
+- **Email de contacto: hola@zigza.app (reenvío pendiente de configurar)** para la política y las fichas.
 - **Capturas** de pantalla: las genero yo cuando me digas el tamaño final.
 - **Compilar iOS**: hace falta un Mac con Xcode o un servicio en la nube, como Codemagic, que tiene plan gratuito.
