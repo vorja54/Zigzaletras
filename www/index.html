@@ -152,10 +152,13 @@ button:active:not(:disabled){translate:0 2px;box-shadow:0 2px 0 var(--pink2)}
 #bSend{background:#ff4fa3;color:#fff;box-shadow:0 4px 0 #c2186f}#bSend:active:not(:disabled){box-shadow:0 2px 0 #c2186f}
 #over>div{position:relative;overflow:hidden;max-height:calc(100dvh - 24px);overflow-y:auto}
 #over h2{margin-bottom:4px}
-#oStars{display:flex;justify-content:center;gap:6px;margin:2px 0 0}
-#oStars i{display:block;width:44px;height:44px;background:var(--ic-star) center/contain no-repeat;filter:grayscale(1) brightness(.55);transform:scale(.4);opacity:0;animation:starin .5s cubic-bezier(.3,1.6,.5,1) forwards}
-#oStars i.on{filter:drop-shadow(0 3px 0 rgba(0,0,0,.25))}
-#oStars i:nth-child(2){width:56px;height:56px;margin-top:-8px}
+#oHero{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:8px 0 10px}
+#oHero.solo{grid-template-columns:1fr}
+#oHero>div{border-radius:18px;padding:10px 6px 8px;font:800 14px/1.2 Nunito,sans-serif}
+#oHero b{display:block;font:400 58px/1 "Lilita One",sans-serif;margin-top:4px}
+#oLv{background:var(--gold);color:var(--ink);box-shadow:0 4px 0 #b8901a;animation:starin .55s cubic-bezier(.3,1.6,.5,1) both .1s;transform:scale(.4);opacity:0}
+#oPts{background:rgba(255,255,255,.1)}
+#oPts b{color:var(--pink)}
 @keyframes starin{to{transform:none;opacity:1}}
 #over .big{font-size:60px;line-height:1.05;margin:2px 0}
 #oRecord{display:inline-block;background:var(--gold);color:var(--ink);font:400 18px/1 "Lilita One",sans-serif;padding:7px 14px;border-radius:999px;box-shadow:0 3px 0 #b8901a;margin:2px 0 10px;animation:recin .7s cubic-bezier(.3,1.6,.5,1) both .5s}
@@ -210,8 +213,7 @@ button:active:not(:disabled){translate:0 2px;box-shadow:0 2px 0 var(--pink2)}
     </div></div>
     <div class="panel modal hidden" id="over"><div>
       <h2 id="oTitle">Fin</h2>
-      <div id="oStars"></div>
-      <div class="big" id="oScore">0</div>
+      <div id="oHero"><div id="oLv"><span id="oLvL"></span><b id="oLvN"></b></div><div id="oPts"><span id="oPtsL"></span><b id="oScore">0</b></div></div>
       <div id="oRecord" class="hidden"></div>
       <div id="oStats"></div>
       <div id="oBest"></div>
@@ -276,7 +278,7 @@ const LANGS={
    timeUp:'Time’s up!',best:(w,p)=>`Best word: ${w} (${p}) · `,words:n=>`${n} words · `,todayRec:n=>`today’s best ${n}`,lvlRec:(l,n)=>`level ${l} · best ${n}`,
    share:(d,s,w)=>`Zigza${L.t.tail} · challenge ${d}\n${s} points · best: ${w}`,copied:'Copied!',copyHand:'Select and copy the text',
    dailyInfo:'Daily challenge: the same letters for everyone. How many points can you score before the clock runs out?',todayBest:n=>` Your best today: ${n}.`}},
- pt:{name:'Português',file:'words-pt.txt',locale:'pt',val:{a:1,e:1,o:1,i:1,r:1,s:1,n:2,t:2,c:2,d:2,l:2,u:2,m:2,p:3,g:4,h:4,v:4,b:4,f:4,z:5,k:8,y:8,x:8,j:8,q:8,w:10},freq:{a:14.2,e:10.3,o:9.1,i:8.5,r:8.0,s:7.1,n:5.6,t:5.0,c:4.1,d:4.0,l:3.9,u:3.8,m:3.8,p:2.2,g:1.9,h:1.6,v:1.6,b:1.5,f:1.2,z:0.6,k:0.5,y:0.24,x:0.24,j:0.24,q:0.18,w:0.12},
+ pt:{name:'Português',file:'words-pt.txt',locale:'pt',val:{a:1,e:1,o:1,i:1,r:1,s:1,n:2,t:2,c:2,d:2,l:2,u:2,m:2,p:3,g:4,h:4,v:4,b:4,f:4,z:5,k:8,y:8,x:8,j:8,q:8,w:10},freq:{a:14.2,e:10.3,o:9.1,i:8.5,r:8.0,s:7.1,n:5.6,t:5.0,c:4.1,d:4.0,l:3.9,u:3.8,m:3.8,p:2.2,g:1.9,h:1.6,v:1.6,b:1.5,f:1.2,z:0.6,j:0.5,x:0.4,q:0.3,k:0.03,y:0.03,w:0.03},
   t:{newRecord:'Novo recorde!',wordsL:'Palavras',comboMax:'Combo máx.',bestWord:'Melhor palavra',yourBest:'O teu recorde',shareBtn:'Partilhar',nextDaily:(h,m)=>`Próximo desafio em ${h} h ${m} min`,newTile:'Nova peça!',tile_clock:'⏱ Relógio',tile_bomb:'💣 Bomba',tile_wild:'★ Curinga',combo:'Combo',dec:',',dontShow:'Não voltar a mostrar',play:'Jogar!',resume:'Continuar',newGame:'Novo jogo (níveis)',tapStart:'Une letras para começar',tail:'letras',settings:'Idioma',level:'Nível',points:'Pontos',target:'Objetivo',how:'Como jogar',playLevels:'Jogar por níveis',daily:'Desafio do dia',copyResult:'Copiar resultado',again:'Jogar de novo',menu:'Menu',send:'Enviar',shuffle:'Misturar',
    rules:['Arraste o dedo (ou toque uma a uma) por letras que se tocam, também na diagonal, para formar palavras de 3 letras ou mais.','As letras usadas desaparecem e as de cima caem: o tabuleiro muda a cada jogada.','Começas com <b>2 minutos</b>. Só ganhas tempo com as peças <b>⏱ relógio</b> (+5 s) e ao subir de nível (+20 s). Uma palavra de 6 letras ou mais faz aparecer um relógio.','Ao chegar ao objetivo sobe de nível e ganha <b>20 segundos</b>.','A partir do nível 2 aparecem <b>💣 bombas</b> (ao usá-las explodem também as peças à volta) e a partir do 3, <b>★ curingas</b> que valem por qualquer letra.','Cada palavra que não existe tira <b>3 segundos</b>.','Palavras longas e letras raras como K, J ou Q valem mais. Uma <b style="color:var(--gold)">peça dourada</b> duplica a palavra.','Encadeia palavras com menos de 4 segundos de intervalo para fazer <b>combos</b>: ×1,5, ×2 e ×3.'],
    loading:'A carregar o dicionário…',ready:n=>`${n} palavras prontas.`,loadFail:'Não foi possível carregar o dicionário. Recarregue a página.',
@@ -292,7 +294,7 @@ const LANGS={
    timeUp:'Temps écoulé !',best:(w,p)=>`Meilleur mot : ${w} (${p}) · `,words:n=>`${n} mots · `,todayRec:n=>`record du jour ${n}`,lvlRec:(l,n)=>`niveau ${l} · record ${n}`,
    share:(d,s,w)=>`Zigza${L.t.tail} · défi ${d}\n${s} points · meilleur : ${w}`,copied:'Copié !',copyHand:'Sélectionnez et copiez le texte',
    dailyInfo:'Défi du jour : les mêmes lettres pour tout le monde. Combien de points ferez-vous avant la fin du chrono ?',todayBest:n=>` Votre meilleur score aujourd’hui : ${n}.`}},
- it:{name:'Italiano',file:'words-it.txt',locale:'it',val:{a:1,i:1,e:1,o:1,r:1,t:1,n:1,s:2,l:2,c:2,m:3,u:3,d:3,p:3,g:3,v:4,b:4,f:4,h:5,z:5,k:8,y:8,w:10,q:10,x:10,j:10},freq:{a:12.2,i:11.6,e:9.9,o:9.0,r:7.9,t:7.4,n:6.6,s:5.5,l:4.6,c:4.5,m:2.8,u:2.8,d:2.7,p:2.5,g:2.3,v:1.9,b:1.4,f:1.3,h:1.0,z:0.9,k:0.24,y:0.18,w:0.12,q:0.06,x:0.06,j:0.06},
+ it:{name:'Italiano',file:'words-it.txt',locale:'it',val:{a:1,i:1,e:1,o:1,r:1,t:1,n:1,s:2,l:2,c:2,m:3,u:3,d:3,p:3,g:3,v:4,b:4,f:4,h:5,z:5,k:8,y:8,w:10,q:10,x:10,j:10},freq:{a:12.2,i:11.6,e:9.9,o:9.0,r:7.9,t:7.4,n:6.6,s:5.5,l:4.6,c:4.5,m:2.8,u:2.8,d:2.7,p:2.5,g:2.3,v:1.9,b:1.4,f:1.3,h:0.5,z:0.9,x:0.1,q:0.06,k:0.03,y:0.03,w:0.03,j:0.03},
   t:{newRecord:'Nuovo record!',wordsL:'Parole',comboMax:'Combo max',bestWord:'Parola migliore',yourBest:'Il tuo record',shareBtn:'Condividi',nextDaily:(h,m)=>`Prossima sfida tra ${h} h ${m} min`,newTile:'Nuova tessera!',tile_clock:'⏱ Orologio',tile_bomb:'💣 Bomba',tile_wild:'★ Jolly',combo:'Combo',dec:',',dontShow:'Non mostrare più',play:'Giochiamo!',resume:'Riprendi',newGame:'Nuova partita (livelli)',tapStart:'Unisci lettere per iniziare',tail:'parole',settings:'Lingua',level:'Livello',points:'Punti',target:'Obiettivo',how:'Come si gioca',playLevels:'Gioca a livelli',daily:'Sfida del giorno',copyResult:'Copia risultato',again:'Gioca ancora',menu:'Menu',send:'Invia',shuffle:'Mescola',
    rules:['Trascina il dito (o tocca una alla volta) su lettere vicine, anche in diagonale, per formare parole di 3 lettere o più.','Le lettere usate spariscono e quelle sopra cadono: la griglia cambia a ogni mossa.','Parti con <b>2 minuti</b>. Guadagni tempo solo con le tessere <b>⏱ orologio</b> (+5 s) e salendo di livello (+20 s). Una parola di 6 lettere o più fa comparire un orologio.','Raggiungi l’obiettivo per salire di livello e guadagnare <b>20 secondi</b>.','Dal livello 2 arrivano le <b>💣 bombe</b> (fanno esplodere anche le tessere intorno) e dal 3 i <b>★ jolly</b>, che valgono qualsiasi lettera.','Ogni parola che non esiste ti toglie <b>3 secondi</b>.','Le parole lunghe e le lettere rare come Z, Q o H valgono di più. Una <b style="color:var(--gold)">tessera dorata</b> raddoppia la parola.','Concatena parole a meno di 4 secondi l’una dall’altra per fare <b>combo</b>: ×1,5, ×2 e ×3.'],
    loading:'Caricamento del dizionario…',ready:n=>`${n} parole pronte.`,loadFail:'Impossibile caricare il dizionario. Ricarica la pagina.',
@@ -596,13 +598,13 @@ function end(kind){
   const d=kind==='daily';G.over=true;G.path=[];drawPath();
   $('oTitle').textContent=T('timeUp');
   const key=d?'daily:'+LANG+':'+today():'best:'+LANG,prev=store.get(key)||0,rec=G.score>prev&&G.score>0;if(rec)store.set(key,G.score);
-  const stars=d?(G.score>=500?3:G.score>=300?2:G.score>=150?1:0):(G.level>=6?3:G.level>=4?2:G.level>=2?1:0);
-  $('oStars').innerHTML=[0,1,2].map(i=>`<i class="${i<stars?'on':''}" style="animation-delay:${.15+i*.15}s"></i>`).join('');
-  const sc=$('oScore'),lbl=` <small style="font-size:.38em">${T('points').toLowerCase()}</small>`,t0=performance.now();
+  $('oHero').classList.toggle('solo',d);$('oLv').classList.toggle('hidden',d);
+  $('oLvL').textContent=T('level');$('oLvN').textContent=G.level;$('oPtsL').textContent=T('points');
+  const sc=$('oScore'),lbl='',t0=performance.now();
   const step=now=>{const k=Math.min(1,(now-t0)/900);sc.innerHTML=Math.round(G.score*(1-Math.pow(1-k,3)))+lbl;if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step);
   const rb=$('oRecord');rb.classList.toggle('hidden',!rec);rb.textContent='🏆 '+T('newRecord');
   const cm=G.maxCombo?'×'+String(COMBO_M[G.maxCombo]).replace('.',T('dec')):'—';
-  const cards=d?[[T('wordsL'),G.used.size],[T('comboMax'),cm],[T('yourBest'),Math.max(prev,G.score)]]:[[T('level'),G.level],[T('wordsL'),G.used.size],[T('comboMax'),cm]];
+  const cards=d?[[T('wordsL'),G.used.size],[T('comboMax'),cm],[T('yourBest'),Math.max(prev,G.score)]]:[[T('wordsL'),G.used.size],[T('comboMax'),cm],[T('yourBest'),Math.max(prev,G.score)]];
   $('oStats').innerHTML=cards.map(([l,v])=>`<div>${l}<b>${v}</b></div>`).join('');
   $('oBest').innerHTML=G.best.w?`${T('bestWord')}<b>${G.best.w.toUpperCase()}<small>+${G.best.p}</small></b>`:'';$('oBest').classList.toggle('hidden',!G.best.w);
   $('oWords').innerHTML=[...G.used].filter(([w])=>w!==G.best.w).sort((a,b)=>b[1]-a[1]).map(([w,p])=>`<span>${w.toUpperCase()}<b>${p}</b></span>`).join('');
@@ -612,7 +614,7 @@ function end(kind){
   const nx=$('oNext');nx.classList.toggle('hidden',!d);clearInterval(nx._t);
   if(d){const upd=()=>{const n=new Date(),m=new Date(n.getFullYear(),n.getMonth(),n.getDate()+1)-n,h=Math.floor(m/3600000),mi=Math.floor(m%3600000/60000);nx.textContent=T('nextDaily')(h,mi)};upd();nx._t=setInterval(upd,30000)}
   const cf=$('oConf');cf.innerHTML='';
-  if(rec||stars===3)sfx('level')
+  if(rec)sfx('level')
   $('over').classList.remove('hidden');$('over').firstElementChild.scrollTop=0;
 }
 function hud(){

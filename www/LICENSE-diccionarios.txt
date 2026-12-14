@@ -1,0 +1,19 @@
+Listas de palabras de Zigzaletras / Zigza word lists
+====================================================
+
+words-pt.txt  Generada a partir de los diccionarios Hunspell de portugués
+              (pt-BR de VERO/LibreOffice, licencia LGPL-3.0 o MPL-2.0; pt-PT
+              de Natura/LibreOffice, licencia GPL-2.0, LGPL-2.1 o MPL-1.1).
+              Usada bajo MPL. Fuente: https://github.com/wooorm/dictionaries
+words-it.txt  Generada a partir del diccionario Hunspell it_IT
+              (LibreOffice), licencia GPL-3.0.
+              Fuente: https://github.com/wooorm/dictionaries/tree/main/dictionaries/it
+words-de.txt  Generada a partir del diccionario Hunspell de_DE (igerman98,
+              Björn Jacke), licencia GPL-2.0 o GPL-3.0.
+              Fuente: https://github.com/wooorm/dictionaries/tree/main/dictionaries/de
+
+Proceso: expansión de afijos, minúsculas, sin acentos (ß -> ss, ç -> c),
+solo palabras de 3 a 9 letras. En portugués, las formas de pt-BR se limitan
+a 7 letras. Estas listas son archivos de datos independientes y se
+distribuyen bajo las licencias de sus fuentes; el resto del juego no.
+Avisos de licencia de cada fuente: carpeta licencias/.
