@@ -109,7 +109,7 @@ button:active:not(:disabled){translate:0 2px;box-shadow:0 2px 0 var(--pink2)}
 #lab h3{font:400 20px 'Lilita One',sans-serif;margin:14px 0 4px}
 #aOut{width:100%;margin-top:8px;font:13px monospace;border-radius:9px;padding:6px}
 #used{display:none}
-#oWords{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin:4px 0 14px;max-height:96px;overflow:auto}#oWords span{background:rgba(255,255,255,.14);border-radius:9px;padding:2px 9px;font-size:13px}#oWords b{color:var(--gold);margin-left:4px}
+#oWords{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin:4px 0 14px;}#oWords i{font-style:normal;font-size:13px;opacity:.7;padding:2px 4px}#oWords span{background:rgba(255,255,255,.14);border-radius:9px;padding:2px 9px;font-size:13px}#oWords b{color:var(--gold);margin-left:4px}
 #used span{background:rgba(255,255,255,.14);border-radius:9px;padding:2px 9px;font-size:14px}
 #used b{color:var(--pink);margin-left:4px}
 #toast{transition:opacity .35s ease!important;position:absolute;left:50%;top:12px;translate:-50% 0;background:var(--ink);color:#fff;padding:6px 14px;border-radius:12px;font-weight:800;opacity:0;transition:opacity .2s;white-space:nowrap;z-index:5;pointer-events:none}
@@ -160,6 +160,7 @@ body:has(#over:not(.hidden)) .gear.l{z-index:31;background:rgba(255,255,255,.22)
 #oLv{background:var(--gold);color:var(--ink);box-shadow:0 4px 0 #b8901a;animation:starin .55s cubic-bezier(.3,1.6,.5,1) both .1s;transform:scale(.4);opacity:0}
 #oPts{background:rgba(255,255,255,.1)}
 #oPts b{color:var(--pink)}
+#oRecord{background:#ff4fa3!important;color:#fff!important;box-shadow:0 3px 0 #c2186f!important}
 #bCopy{background:#ff4fa3;box-shadow:0 4px 0 #c2186f}
 @keyframes starin{to{transform:none;opacity:1}}
 #over .big{font-size:60px;line-height:1.05;margin:2px 0}
@@ -267,7 +268,7 @@ const LANGS={
    loading:'Cargando diccionario…',ready:n=>`${n} palabras listas.`,loadFail:'No se pudo cargar el diccionario. Recarga la página.',
    lvl:n=>'Nivel '+n,min3:'Mínimo 3 letras',usedW:'Ya la usaste',notWord:'No está en el diccionario',great:'¡Palabrón! ',lvlUp:(n,b)=>`¡Nivel ${n}! +${b} s`,
    timeUp:'¡Se acabó el tiempo!',best:(w,p)=>`Mejor palabra: ${w} (${p}) · `,words:n=>`${n} palabras · `,todayRec:n=>`récord de hoy ${n}`,lvlRec:(l,n)=>`nivel ${l} · récord ${n}`,
-   share:(d,s,w)=>`Zigza${L.t.tail} · reto ${d}\n${s} puntos · mejor: ${w}`,copied:'¡Copiado!',copyHand:'Selecciona y copia el texto',
+   shareLv:(n,s,w)=>`Zigza${L.t.tail} · nivel ${n}\n${s} puntos · mejor: ${w}`,more:n=>`+${n} más`,share:(d,s,w)=>`Zigza${L.t.tail} · reto ${d}\n${s} puntos · mejor: ${w}`,copied:'¡Copiado!',copyHand:'Selecciona y copia el texto',
    dailyInfo:'Reto del día: las mismas letras para todo el mundo. ¿Cuántos puntos haces antes de que se acabe el reloj?',todayBest:n=>` Tu mejor hoy: ${n}.`}},
  en:{name:'English',file:'words-en.txt',locale:'en',
   val:{a:1,b:3,c:3,d:2,e:1,f:4,g:2,h:4,i:1,j:8,k:5,l:1,m:3,n:1,o:1,p:3,q:10,r:1,s:1,t:1,u:1,v:4,w:4,x:8,y:4,z:10},
@@ -277,7 +278,7 @@ const LANGS={
    loading:'Loading dictionary…',ready:n=>`${n} words ready.`,loadFail:'Couldn’t load the dictionary. Please reload.',
    lvl:n=>'Level '+n,min3:'At least 3 letters',usedW:'Already used',notWord:'Not in the dictionary',great:'Superb! ',lvlUp:(n,b)=>`Level ${n}! +${b} s`,
    timeUp:'Time’s up!',best:(w,p)=>`Best word: ${w} (${p}) · `,words:n=>`${n} words · `,todayRec:n=>`today’s best ${n}`,lvlRec:(l,n)=>`level ${l} · best ${n}`,
-   share:(d,s,w)=>`Zigza${L.t.tail} · challenge ${d}\n${s} points · best: ${w}`,copied:'Copied!',copyHand:'Select and copy the text',
+   shareLv:(n,s,w)=>`Zigza${L.t.tail} · level ${n}\n${s} points · best: ${w}`,more:n=>`+${n} more`,share:(d,s,w)=>`Zigza${L.t.tail} · challenge ${d}\n${s} points · best: ${w}`,copied:'Copied!',copyHand:'Select and copy the text',
    dailyInfo:'Daily challenge: the same letters for everyone. How many points can you score before the clock runs out?',todayBest:n=>` Your best today: ${n}.`}},
  pt:{name:'Português',file:'words-pt.txt',locale:'pt',val:{a:1,e:1,o:1,i:1,r:1,s:1,n:2,t:2,c:2,d:2,l:2,u:2,m:2,p:3,g:4,h:4,v:4,b:4,f:4,z:5,k:8,y:8,x:8,j:8,q:8,w:10},freq:{a:14.2,e:10.3,o:9.1,i:8.5,r:8.0,s:7.1,n:5.6,t:5.0,c:4.1,d:4.0,l:3.9,u:3.8,m:3.8,p:2.2,g:1.9,h:1.6,v:1.6,b:1.5,f:1.2,z:0.6,j:0.5,x:0.4,q:0.3,k:0.03,y:0.03,w:0.03},
   t:{dailyDone:n=>`Desafio de hoje feito: ${n} pontos`,newRecord:'Novo recorde!',wordsL:'Palavras',comboMax:'Combo máx.',bestWord:'Melhor palavra',yourBest:'O teu recorde',shareBtn:'Partilhar',nextDaily:(h,m)=>`Próximo desafio em ${h} h ${m} min`,newTile:'Nova peça!',tile_clock:'⏱ Relógio',tile_bomb:'💣 Bomba',tile_wild:'★ Curinga',combo:'Combo',dec:',',dontShow:'Não voltar a mostrar',play:'Jogar!',resume:'Continuar',newGame:'Novo jogo (níveis)',tapStart:'Une letras para começar',tail:'letras',settings:'Idioma',level:'Nível',points:'Pontos',target:'Objetivo',how:'Como jogar',playLevels:'Jogar por níveis',daily:'Desafio do dia',copyResult:'Copiar resultado',again:'Jogar de novo',menu:'Menu',send:'Enviar',shuffle:'Misturar',
@@ -285,7 +286,7 @@ const LANGS={
    loading:'A carregar o dicionário…',ready:n=>`${n} palavras prontas.`,loadFail:'Não foi possível carregar o dicionário. Recarregue a página.',
    lvl:n=>'Nível '+n,min3:'Mínimo 3 letras',usedW:'Já usou essa',notWord:'Não está no dicionário',great:'Palavrão! ',lvlUp:(n,b)=>`Nível ${n}! +${b} s`,
    timeUp:'Acabou o tempo!',best:(w,p)=>`Melhor palavra: ${w} (${p}) · `,words:n=>`${n} palavras · `,todayRec:n=>`recorde de hoje ${n}`,lvlRec:(l,n)=>`nível ${l} · recorde ${n}`,
-   share:(d,s,w)=>`Zigza${L.t.tail} · desafio ${d}\n${s} pontos · melhor: ${w}`,copied:'Copiado!',copyHand:'Selecione e copie o texto',
+   shareLv:(n,s,w)=>`Zigza${L.t.tail} · nível ${n}\n${s} pontos · melhor: ${w}`,more:n=>`+${n} mais`,share:(d,s,w)=>`Zigza${L.t.tail} · desafio ${d}\n${s} pontos · melhor: ${w}`,copied:'Copiado!',copyHand:'Selecione e copie o texto',
    dailyInfo:'Desafio do dia: as mesmas letras para todos. Quantos pontos consegue antes que o tempo acabe?',todayBest:n=>` O seu melhor hoje: ${n}.`}},
  fr:{name:'Français',file:'words-fr.txt',locale:'fr',val:{e:1,a:1,s:1,i:1,r:1,t:1,n:1,o:2,u:2,l:2,c:2,m:3,p:3,d:3,g:4,b:4,f:4,v:4,z:4,h:4,q:8,y:8,x:8,j:8,k:10,w:10},freq:{e:15.4,a:10.7,s:8.9,i:8.5,r:8.5,t:6.7,n:6.0,o:5.4,u:4.3,l:4.2,c:3.5,m:2.6,p:2.5,d:2.4,g:1.9,b:1.7,f:1.6,v:1.2,z:1.2,h:1.2,q:0.5,y:0.24,x:0.18,j:0.18,k:0.06,w:0.03},
   t:{dailyDone:n=>`Défi du jour terminé : ${n} points`,newRecord:'Nouveau record !',wordsL:'Mots',comboMax:'Combo max',bestWord:'Meilleur mot',yourBest:'Votre record',shareBtn:'Partager',nextDaily:(h,m)=>`Prochain défi dans ${h} h ${m} min`,newTile:'Nouvelle tuile !',tile_clock:'⏱ Horloge',tile_bomb:'💣 Bombe',tile_wild:'★ Joker',combo:'Combo',dec:',',dontShow:'Ne plus afficher',play:'C’est parti !',resume:'Reprendre',newGame:'Nouvelle partie (niveaux)',tapStart:'Reliez des lettres pour commencer',tail:'mots',settings:'Langue',level:'Niveau',points:'Points',target:'Objectif',how:'Comment jouer',playLevels:'Jouer par niveaux',daily:'Défi du jour',copyResult:'Copier le résultat',again:'Rejouer',menu:'Menu',send:'Valider',shuffle:'Mélanger',
@@ -293,7 +294,7 @@ const LANGS={
    loading:'Chargement du dictionnaire…',ready:n=>`${n} mots prêts.`,loadFail:'Impossible de charger le dictionnaire. Rechargez la page.',
    lvl:n=>'Niveau '+n,min3:'3 lettres minimum',usedW:'Déjà utilisé',notWord:'Pas dans le dictionnaire',great:'Superbe ! ',lvlUp:(n,b)=>`Niveau ${n} ! +${b} s`,
    timeUp:'Temps écoulé !',best:(w,p)=>`Meilleur mot : ${w} (${p}) · `,words:n=>`${n} mots · `,todayRec:n=>`record du jour ${n}`,lvlRec:(l,n)=>`niveau ${l} · record ${n}`,
-   share:(d,s,w)=>`Zigza${L.t.tail} · défi ${d}\n${s} points · meilleur : ${w}`,copied:'Copié !',copyHand:'Sélectionnez et copiez le texte',
+   shareLv:(n,s,w)=>`Zigza${L.t.tail} · niveau ${n}\n${s} points · meilleur : ${w}`,more:n=>`+${n} de plus`,share:(d,s,w)=>`Zigza${L.t.tail} · défi ${d}\n${s} points · meilleur : ${w}`,copied:'Copié !',copyHand:'Sélectionnez et copiez le texte',
    dailyInfo:'Défi du jour : les mêmes lettres pour tout le monde. Combien de points ferez-vous avant la fin du chrono ?',todayBest:n=>` Votre meilleur score aujourd’hui : ${n}.`}},
  it:{name:'Italiano',file:'words-it.txt',locale:'it',val:{a:1,i:1,e:1,o:1,r:1,t:1,n:1,s:2,l:2,c:2,m:3,u:3,d:3,p:3,g:3,v:4,b:4,f:4,h:5,z:5,k:8,y:8,w:10,q:10,x:10,j:10},freq:{a:12.2,i:11.6,e:9.9,o:9.0,r:7.9,t:7.4,n:6.6,s:5.5,l:4.6,c:4.5,m:2.8,u:2.8,d:2.7,p:2.5,g:2.3,v:1.9,b:1.4,f:1.3,h:0.5,z:0.9,x:0.1,q:0.06,k:0.03,y:0.03,w:0.03,j:0.03},
   t:{dailyDone:n=>`Sfida di oggi fatta: ${n} punti`,newRecord:'Nuovo record!',wordsL:'Parole',comboMax:'Combo max',bestWord:'Parola migliore',yourBest:'Il tuo record',shareBtn:'Condividi',nextDaily:(h,m)=>`Prossima sfida tra ${h} h ${m} min`,newTile:'Nuova tessera!',tile_clock:'⏱ Orologio',tile_bomb:'💣 Bomba',tile_wild:'★ Jolly',combo:'Combo',dec:',',dontShow:'Non mostrare più',play:'Giochiamo!',resume:'Riprendi',newGame:'Nuova partita (livelli)',tapStart:'Unisci lettere per iniziare',tail:'parole',settings:'Lingua',level:'Livello',points:'Punti',target:'Obiettivo',how:'Come si gioca',playLevels:'Gioca a livelli',daily:'Sfida del giorno',copyResult:'Copia risultato',again:'Gioca ancora',menu:'Menu',send:'Invia',shuffle:'Mescola',
@@ -301,7 +302,7 @@ const LANGS={
    loading:'Caricamento del dizionario…',ready:n=>`${n} parole pronte.`,loadFail:'Impossibile caricare il dizionario. Ricarica la pagina.',
    lvl:n=>'Livello '+n,min3:'Minimo 3 lettere',usedW:'Già usata',notWord:'Non è nel dizionario',great:'Parolone! ',lvlUp:(n,b)=>`Livello ${n}! +${b} s`,
    timeUp:'Tempo scaduto!',best:(w,p)=>`Parola migliore: ${w} (${p}) · `,words:n=>`${n} parole · `,todayRec:n=>`record di oggi ${n}`,lvlRec:(l,n)=>`livello ${l} · record ${n}`,
-   share:(d,s,w)=>`Zigza${L.t.tail} · sfida ${d}\n${s} pt · migliore: ${w}`,copied:'Copiato!',copyHand:'Seleziona e copia il testo',
+   shareLv:(n,s,w)=>`Zigza${L.t.tail} · livello ${n}\n${s} pt · migliore: ${w}`,more:n=>`+${n} altre`,share:(d,s,w)=>`Zigza${L.t.tail} · sfida ${d}\n${s} pt · migliore: ${w}`,copied:'Copiato!',copyHand:'Seleziona e copia il testo',
    dailyInfo:'Sfida del giorno: le stesse lettere per tutti. Quanti punti fai prima che scada il tempo?',todayBest:n=>` Il tuo migliore oggi: ${n}.`}},
  de:{name:'Deutsch',file:'words-de.txt',locale:'de',val:{e:1,n:1,r:1,t:1,a:1,i:1,s:1,l:2,u:2,o:2,h:2,g:3,c:3,m:3,d:3,b:3,k:3,f:4,p:4,z:5,w:5,v:5,y:8,x:10,j:10,q:10},freq:{e:16.0,n:8.8,r:7.9,t:7.6,a:7.4,i:6.6,s:6.3,l:5.1,u:4.3,o:4.2,h:3.8,g:3.4,c:2.7,m:2.4,d:2.4,b:2.2,k:2.0,f:1.9,p:1.5,z:1.1,w:1.0,v:0.7,y:0.24,x:0.12,j:0.06,q:0.06},
   t:{dailyDone:n=>`Heutige Challenge erledigt: ${n} Punkte`,newRecord:'Neuer Rekord!',wordsL:'Wörter',comboMax:'Max. Combo',bestWord:'Bestes Wort',yourBest:'Dein Rekord',shareBtn:'Teilen',nextDaily:(h,m)=>`Nächste Challenge in ${h} h ${m} min`,newTile:'Neuer Stein!',tile_clock:'⏱ Uhr',tile_bomb:'💣 Bombe',tile_wild:'★ Joker',combo:'Combo',dec:',',dontShow:'Nicht mehr anzeigen',play:'Los geht’s!',resume:'Weiterspielen',newGame:'Neues Spiel (Level)',tapStart:'Verbinde Buchstaben, um zu starten',tail:'wörter',settings:'Sprache',level:'Level',points:'Punkte',target:'Ziel',how:'So wird gespielt',playLevels:'Level spielen',daily:'Tages-Challenge',copyResult:'Ergebnis kopieren',again:'Nochmal',menu:'Menü',send:'Senden',shuffle:'Mischen',
@@ -309,7 +310,7 @@ const LANGS={
    loading:'Wörterbuch wird geladen…',ready:n=>`${n} Wörter bereit.`,loadFail:'Wörterbuch konnte nicht geladen werden. Bitte neu laden.',
    lvl:n=>'Level '+n,min3:'Mindestens 3 Buchstaben',usedW:'Schon benutzt',notWord:'Nicht im Wörterbuch',great:'Klasse! ',lvlUp:(n,b)=>`Level ${n}! +${b} s`,
    timeUp:'Zeit abgelaufen!',best:(w,p)=>`Bestes Wort: ${w} (${p}) · `,words:n=>`${n} Wörter · `,todayRec:n=>`Tagesrekord ${n}`,lvlRec:(l,n)=>`Level ${l} · Rekord ${n}`,
-   share:(d,s,w)=>`Zigza${L.t.tail} · Challenge ${d}\n${s} Punkte · bestes: ${w}`,copied:'Kopiert!',copyHand:'Text markieren und kopieren',
+   shareLv:(n,s,w)=>`Zigza${L.t.tail} · Level ${n}\n${s} Punkte · bestes: ${w}`,more:n=>`+${n} weitere`,share:(d,s,w)=>`Zigza${L.t.tail} · Challenge ${d}\n${s} Punkte · bestes: ${w}`,copied:'Kopiert!',copyHand:'Text markieren und kopieren',
    dailyInfo:'Tages-Challenge: dieselben Buchstaben für alle. Wie viele Punkte schaffst du, bevor die Zeit abläuft?',todayBest:n=>` Dein Bestwert heute: ${n}.`}}
 
 };
@@ -616,10 +617,12 @@ function end(kind){
   $('oStats').style.gridTemplateColumns=`repeat(${cards.length},1fr)`;$('bAgain').textContent=d?T('playLevels'):T('again');updDaily();
   $('oStats').innerHTML=cards.map(([l,v])=>`<div>${l}<b>${v}</b></div>`).join('');
   $('oBest').innerHTML=G.best.w?`${T('bestWord')}<b>${G.best.w.toUpperCase()}<small>+${G.best.p}</small></b>`:'';$('oBest').classList.toggle('hidden',!G.best.w);
-  $('oWords').innerHTML=[...G.used].filter(([w])=>w!==G.best.w).sort((a,b)=>b[1]-a[1]).map(([w,p])=>`<span>${w.toUpperCase()}<b>${p}</b></span>`).join('');
-  const sh=$('share');sh.classList.add('hidden');$('bCopy').classList.toggle('hidden',!d);$('bCopy').textContent=T('shareBtn');
+  const ws=[...G.used].filter(([w])=>w!==G.best.w).sort((a,b)=>b[1]-a[1]),MAXW=8;
+  $('oWords').innerHTML=ws.slice(0,MAXW).map(([w,p])=>`<span>${w.toUpperCase()}<b>${p}</b></span>`).join('')+(ws.length>MAXW?`<i>${T('more')(ws.length-MAXW)}</i>`:'');
+  const sh=$('share');sh.classList.add('hidden');$('bCopy').classList.remove('hidden');$('bCopy').textContent=T('shareBtn');
   if(d){const sq=G.results.map(n=>n>=6?'🟨':n>=5?'🟧':n>=4?'🟦':'⬜').join('');
     sh.textContent=T('share')(today(),G.score,G.best.w.toUpperCase())+'\n'+sq+'\nhttps://zigza.app'}
+  else sh.textContent=T('shareLv')(G.level,G.score,(G.best.w||'—').toUpperCase())+'\nhttps://zigza.app';
   const nx=$('oNext');nx.classList.toggle('hidden',!d);clearInterval(nx._t);
   if(d){const upd=()=>{const n=new Date(),m=new Date(n.getFullYear(),n.getMonth(),n.getDate()+1)-n,h=Math.floor(m/3600000),mi=Math.floor(m%3600000/60000);nx.textContent=T('nextDaily')(h,mi)};upd();nx._t=setInterval(upd,30000)}
   const cf=$('oConf');cf.innerHTML='';
