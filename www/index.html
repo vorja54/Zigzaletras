@@ -41,7 +41,7 @@ h1 span{color:var(--pink)}
 #word small{font:800 14px Nunito,sans-serif;letter-spacing:0;background:var(--gold);color:var(--ink);border-radius:9px;padding:2px 8px}
 #word.bad{animation:shake .25s;color:#ffb39b}
 @keyframes shake{25%{translate:-4px}75%{translate:4px}}
-#board{position:relative;width:100%;aspect-ratio:7/8;border-radius:20px;background:linear-gradient(var(--b1,#2c55d8),var(--b2,#1a3aa8));box-shadow:0 12px 36px rgba(0,0,0,.35);touch-action:none;user-select:none;-webkit-user-select:none;overflow:hidden}
+#board{position:relative;width:min(100%,calc((100dvh - 310px) * .875));margin:0 auto;aspect-ratio:7/8;border-radius:20px;background:linear-gradient(var(--b1,#2c55d8),var(--b2,#1a3aa8));box-shadow:0 12px 36px rgba(0,0,0,.35);touch-action:none;user-select:none;-webkit-user-select:none;overflow:hidden}
 #rain{position:absolute;inset:0;opacity:.2;pointer-events:none;background:repeating-linear-gradient(100deg,transparent 0 22px,rgba(255,255,255,.6) 22px 23px,transparent 23px 47px);background-size:200px 200px;animation:rain .6s linear infinite}
 @keyframes rain{to{background-position:-30px 200px}}
 #fx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:4}
@@ -108,7 +108,8 @@ button:active:not(:disabled){translate:0 2px;box-shadow:0 2px 0 var(--pink2)}
 #packs,#aps,#themes{display:flex;flex-wrap:wrap;gap:6px;grid-column:span 2}#packs button,#aps button,#themes button{color:var(--ink);min-height:36px;padding:4px 10px;font-size:14px;background:#fff;box-shadow:0 2px 0 #9db3e8}#packs button.on,#aps button.on,#themes button.on{background:var(--pink);color:#fff;box-shadow:0 2px 0 var(--pink2)}
 #lab h3{font:400 20px 'Lilita One',sans-serif;margin:14px 0 4px}
 #aOut{width:100%;margin-top:8px;font:13px monospace;border-radius:9px;padding:6px}
-#used{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px;min-height:30px}
+#used{display:none}
+#oWords{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin:4px 0 14px;max-height:96px;overflow:auto}#oWords span{background:rgba(255,255,255,.14);border-radius:9px;padding:2px 9px;font-size:13px}#oWords b{color:var(--gold);margin-left:4px}
 #used span{background:rgba(255,255,255,.14);border-radius:9px;padding:2px 9px;font-size:14px}
 #used b{color:var(--pink);margin-left:4px}
 #toast{transition:opacity .35s ease!important;position:absolute;left:50%;top:12px;translate:-50% 0;background:var(--ink);color:#fff;padding:6px 14px;border-radius:12px;font-weight:800;opacity:0;transition:opacity .2s;white-space:nowrap;z-index:5;pointer-events:none}
@@ -189,6 +190,7 @@ button:active:not(:disabled){translate:0 2px;box-shadow:0 2px 0 var(--pink2)}
       <h2 id="oTitle">Fin</h2>
       <div class="big" id="oScore">0</div>
       <p id="oDetail"></p>
+      <div id="oWords"></div>
       <div id="share" class="hidden"></div>
       <div class="btns">
                 <button id="bCopy" class="hidden" data-i="copyResult">Copiar resultado</button>
@@ -572,6 +574,7 @@ function end(kind){
     const sh=$('share');sh.classList.toggle('hidden',!d);$('bCopy').classList.toggle('hidden',!d);
   if(d){const sq=G.results.map(n=>n>=6?'🟨':n>=5?'🟧':n>=4?'🟦':'⬜').join('');
     sh.textContent=T('share')(today(),G.score,G.best.w.toUpperCase())+'\n'+sq}
+  $('oWords').innerHTML=[...G.used].sort((a,b)=>b[1]-a[1]).map(([w,p])=>`<span>${w.toUpperCase()}<b>${p}</b></span>`).join('');
   $('over').classList.remove('hidden');
 }
 function hud(){
