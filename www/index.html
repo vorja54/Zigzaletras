@@ -135,6 +135,18 @@ button:active:not(:disabled){translate:0 2px;box-shadow:0 2px 0 var(--pink2)}
 @keyframes bumpb{0%,60%{color:var(--ink)}100%{color:var(--gold)}}
 #board.flash{animation:bflash .6s ease-out}
 @keyframes bflash{0%{box-shadow:0 0 0 0 rgba(255,210,63,.9)}100%{box-shadow:0 0 0 22px rgba(255,210,63,0)}}
+
+.fly{position:fixed;z-index:40;pointer-events:none;font:400 28px/1 "Lilita One",sans-serif;color:var(--gold);text-shadow:0 3px 0 #b8901a,0 6px 12px rgba(0,0,0,.4);will-change:transform,opacity}
+.fly.ic{width:30px;height:30px;background:#fff no-repeat center/80%;border-radius:50%;box-shadow:0 2px 0 rgba(13,27,74,.3)}
+.score b.pop{animation:spop .45s cubic-bezier(.3,1.6,.5,1)}
+@keyframes spop{0%{transform:scale(1)}40%{transform:scale(1.28)}100%{transform:none}}
+#hTimeBox.beat{animation:beat 1s ease-in-out infinite}
+@keyframes beat{0%,100%{transform:scale(1)}12%{transform:scale(1.14)}24%{transform:scale(1)}36%{transform:scale(1.09)}50%{transform:scale(1)}}
+#hTgtBox{position:relative;overflow:hidden}
+#hTgtBox::before{content:"";position:absolute;left:0;bottom:0;height:100%;width:calc(var(--p,0)*100%);background:linear-gradient(90deg,rgba(255,210,63,.10),rgba(255,210,63,.32));transition:width .6s cubic-bezier(.3,.8,.3,1);z-index:0}
+#hTgtBox>*{position:relative;z-index:1}
+#hTgtBox.near{animation:near 1.1s ease-in-out infinite}
+@keyframes near{0%,100%{box-shadow:0 0 0 0 rgba(255,210,63,0)}50%{box-shadow:0 0 0 3px rgba(255,210,63,.55),0 0 16px rgba(255,210,63,.55)}}
 @media(max-width:400px){.panel ul{font-size:13px}.panel h2{font-size:24px}}
 </style>
 </head>
@@ -370,6 +382,18 @@ function confetti(){
     parts.push({x:W/2+(Math.random()-.5)*W*.3,y:H*.55,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,r:W*(.010+Math.random()*.010),age:-Math.random()*.12,life:1.4+Math.random()*.6,rot:Math.random()*6,spin:(Math.random()-.5)*14,c:cols[i%cols.length]})}
   if(!fxRaf){fxLast=performance.now();fxRaf=requestAnimationFrame(fxTick)}
 }
+function flyTo(el,from,to,ms,done){
+  const a=from.getBoundingClientRect(),b=to.getBoundingClientRect();document.body.appendChild(el);
+  const w=el.offsetWidth,h=el.offsetHeight,x0=a.left+a.width/2-w/2,y0=a.top+a.height/2-h/2,x1=b.left+b.width/2-w/2,y1=b.top+b.height/2-h/2;
+  el.style.left=x0+'px';el.style.top=y0+'px';
+  const an=el.animate([{transform:'translate(0,0) scale(.6)',opacity:0},{transform:`translate(${(x1-x0)*.15}px,${(y1-y0)*.15-30}px) scale(1.15)`,opacity:1,offset:.25},{transform:`translate(${x1-x0}px,${y1-y0}px) scale(.7)`,opacity:.9}],{duration:ms,easing:'cubic-bezier(.5,0,.6,1)'});
+  an.onfinish=()=>{el.remove();done&&done()};
+}
+function countUp(from,to){
+  const el=$('hScore'),t0=performance.now(),d=450;
+  const step=now=>{const k=Math.min(1,(now-t0)/d);G.shown=Math.round(from+(to-from)*(1-Math.pow(1-k,3)));el.textContent=G.shown;if(k<1)requestAnimationFrame(step);else{G.shown=null;hud()}};
+  el.classList.remove('pop');void el.offsetWidth;el.classList.add('pop');requestAnimationFrame(step);
+}
 function levelFx(){
   const bn=$('lvlBanner'),nt=UNLOCK[G.level];bn.style.setProperty('--lvld',nt?'3s':'2.2s');bn.innerHTML=`<div>${T('lvl')(G.level).toUpperCase()}<small>+${LEVEL_BONUS} s</small>${nt?`<small style="font-size:20px;margin-top:12px;color:var(--gold)">${T('newTile')} ${T('tile_'+nt)}</small>`:''}</div>`;
   ['hLvlBox','hTgtBox'].forEach(id=>{const e=$(id);e.classList.remove('bump');void e.offsetWidth;e.classList.add('bump');setTimeout(()=>e.classList.remove('bump'),950)});
@@ -420,7 +444,8 @@ function tick(now){
 function hudTime(){
   const t=Math.ceil(G.time),el=$('hTimeBox');
   $('hTime').textContent=Math.floor(t/60)+':'+String(t%60).padStart(2,'0');
-  el.classList.toggle('low',G.time<15);
+  el.classList.toggle('low',G.time<15);el.classList.toggle('beat',G.started&&!G.over&&G.time<=10&&G.time>0);
+  if(G.started&&!G.over&&!G.paused&&G.time<=10&&G.time>0&&t!==G.lastTick){G.lastTick=t;if(VOL)try{tone({f:t%2?1500:1150,d:.06,v:.05,type:'square'})}catch(e){}}
   $('bar').firstElementChild.style.width=Math.min(100,G.time/START_T*100)+'%';
 }
 const adj=(a,b)=>a!==b&&Math.abs(a.c-b.c)<=1&&Math.abs(a.r-b.r)<=1;
@@ -491,11 +516,13 @@ function submit(){
   bombs.forEach(b=>G.cols.flat().forEach(t=>{if(adj(b,t)&&!gone.has(t)){gone.add(t);extra+=tv(t)}}));
   const pts=Math.round((scoreOf(G.path)+extra*2)*mult);
   const clocks=[...gone].filter(t=>t.sp==='clock').length,addT=clocks*CLOCK_T;
-  clearHint();G.score+=pts;G.time+=addT;G.used.set(w,pts);G.results.push(w.length);
+  const old=G.score;G.shown=G.shown??old;clearHint();G.score+=pts;G.time+=addT;G.used.set(w,pts);G.results.push(w.length);
   if(w.length>=6)G.forceClock=(G.forceClock||0)+1;
   if(pts>G.best.p)G.best={w,p:pts};
   sfx('ok',w.length);
   show((w.length>=6?T('great'):'')+`+${pts}`+(addT?` · ⏱ +${addT} s`:''));
+  {const f=document.createElement('div');f.className='fly';f.textContent='+'+pts;flyTo(f,wordEl,$('hScore'),650,()=>{countUp(old,G.score);sfx('sel',3)})}
+  [...gone].filter(t=>t.sp==='clock').forEach((t,i)=>{const f=document.createElement('div');f.className='fly ic';f.style.backgroundImage='url(img/clock.png)';setTimeout(()=>flyTo(f,t.el,$('hTimeBox'),600,()=>{const tb=$('hTimeBox');tb.classList.remove('plus');void tb.offsetWidth;tb.classList.add('plus');setTimeout(()=>tb.classList.remove('plus'),600)}),i*120)});
   if(addT){const tb=$('hTimeBox');tb.classList.remove('plus');void tb.offsetWidth;tb.classList.add('plus');setTimeout(()=>tb.classList.remove('plus'),600);
     const pe=document.createElement('div');pe.className='bonus';pe.textContent=`+${addT} s`;pe.style.left='42%';pe.style.top='30%';board.appendChild(pe);setTimeout(()=>pe.remove(),1250)}
   const cb=$('combo');if(G.combo>0){cb.textContent=`${T('combo')} ×${String(mult).replace('.',T('dec')||'.')}`;cb.classList.remove('on');void cb.offsetWidth;cb.classList.add('on');clearTimeout(cb._t);cb._t=setTimeout(()=>cb.classList.remove('on'),COMBO_WIN)}else cb.classList.remove('on');
@@ -548,7 +575,7 @@ function end(kind){
   $('over').classList.remove('hidden');
 }
 function hud(){
-  $('hScore').textContent=G.score;$('hLvl').textContent=G.level;
+  $('hScore').textContent=G.shown??G.score;{const tb=$('hTgtBox');if(G.target){const p=Math.max(0,Math.min(1,(G.score-G.prevTarget)/(G.target-G.prevTarget)));tb.style.setProperty('--p',p);tb.classList.toggle('near',p>=.8)}else{tb.style.setProperty('--p',0);tb.classList.remove('near')}}$('hLvl').textContent=G.level;
   $('hTarget').textContent=G.target??'—';hudTime();
   $('bShuffle').disabled=G.shuffles<=0;$('bShuffle').textContent=`${T('shuffle')} ×${G.shuffles}`;
   $('used').innerHTML=[...G.used].reverse().map(([w,p])=>`<span>${w.toUpperCase()}<b>${p}</b></span>`).join('');
