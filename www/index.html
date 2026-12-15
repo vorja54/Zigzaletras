@@ -388,14 +388,14 @@ function fxSize(){const d=devicePixelRatio||1;fx.width=board.clientWidth*d;fx.he
 function findWord(){
   const cells=G.cols.flat(),found=[];
   const dfs=(path,w)=>{
-    if(w.length>=4&&DICT.has(w)&&!G.used.has(w))found.push(path.slice());
+    if(w.length>=4&&DICT.has(w))found.push(path.slice());
     if(w.length>=5||found.length>40)return;
     const l=path[path.length-1];
     for(const t of cells)if(!path.includes(t)&&adj(l,t)){path.push(t);dfs(path,w+t.ch);path.pop()}
   };
   for(const t of cells){dfs([t],t.ch);if(found.length>40)break}
   if(!found.length)for(const t of cells){ // si no hay de 4-5, vale de 3
-    for(const a of cells)if(adj(t,a))for(const b of cells)if(b!==t&&adj(a,b)){const w=t.ch+a.ch+b.ch;if(DICT.has(w)&&!G.used.has(w))return [t,a,b]}}
+    for(const a of cells)if(adj(t,a))for(const b of cells)if(b!==t&&adj(a,b)){const w=t.ch+a.ch+b.ch;if(DICT.has(w))return [t,a,b]}}
   return found.length?found[Math.floor(Math.random()*found.length)]:null;
 }
 function showHint(){
@@ -493,14 +493,14 @@ const rawWord=()=>G.path.map(t=>t.ch).join('');
 function resolveWord(p){ // devuelve la palabra real (con comodines resueltos) o null
   const w=p.map(t=>t.ch).join('');if(!w.includes('*'))return w;
   const idx=[...w].map((c,i)=>c==='*'?i:-1).filter(i=>i>=0);let best=null,bs=-1;
-  const go=(arr,k)=>{if(k===idx.length){const cand=arr.join('');if(DICT&&DICT.has(cand)&&!G.used.has(cand)){const sc=cand.split('').reduce((a,c,i)=>a+(w[i]==='*'?0:VAL[c]),0);if(sc>bs){bs=sc;best=cand}}return}
+  const go=(arr,k)=>{if(k===idx.length){const cand=arr.join('');if(DICT&&DICT.has(cand)){const sc=cand.split('').reduce((a,c,i)=>a+(w[i]==='*'?0:VAL[c]),0);if(sc>bs){bs=sc;best=cand}}return}
     for(const L2 of LETTERS){arr[idx[k]]=L2;go(arr,k+1)}};
   go([...w],0);return best||w;
 }
 const word=()=>resolveWord(G.path);
 function scoreOf(p){let s=p.reduce((a,t)=>a+tv(t),0)*BONUS[Math.min(p.length,10)];if(p.some(t=>t.gold))s*=2;return Math.round(s)}
 function drawPath(){
-  const w=word(),valid=w.length>=3&&DICT&&DICT.has(w)&&!G.used.has(w);
+  const w=word(),valid=w.length>=3&&DICT&&DICT.has(w);
   wordEl.className=valid?'ok':(!w&&!G.started?'idle':'');
   wordEl.innerHTML=!w&&!G.started?T('tapStart'):w?w.toUpperCase().replace(/\*/g,'★')+(valid?` <small>+${scoreOf(G.path)}</small>`:''):'&nbsp;';
   G.cols.flat().forEach(t=>t.el.classList.toggle('s',G.path.includes(t)));
@@ -548,7 +548,6 @@ function submit(){
   const w=word();
   if(w.length<3)return fail(T('min3'));
   if(w.includes('*'))return fail(T('notWord'));
-  if(G.used.has(w))return fail(T('usedW'));
   if(!DICT.has(w))return fail(T('notWord'));
   const now=performance.now();G.combo=(G.lastOk&&now-G.lastOk<COMBO_WIN)?Math.min(G.combo+1,COMBO_M.length-1):0;G.lastOk=now;
   const mult=COMBO_M[G.combo];G.maxCombo=Math.max(G.maxCombo||0,G.combo);
@@ -556,7 +555,7 @@ function submit(){
   bombs.forEach(b=>G.cols.flat().forEach(t=>{if(adj(b,t)&&!gone.has(t)){gone.add(t);extra+=tv(t)}}));
   const pts=Math.round((scoreOf(G.path)+extra*2)*mult);
   const clocks=[...gone].filter(t=>t.sp==='clock').length,addT=clocks*CLOCK_T;
-  const old=G.score;G.shown=G.shown??old;clearHint();G.score+=pts;G.time+=addT;G.used.set(w,pts);G.results.push(w.length);
+  const old=G.score;G.shown=G.shown??old;clearHint();G.score+=pts;G.time+=addT;G.used.set(w,Math.max(G.used.get(w)||0,pts));G.results.push(w.length);
   if(w.length>=6)G.forceClock=(G.forceClock||0)+1;
   if(pts>G.best.p)G.best={w,p:pts};
   sfx('ok',w.length);
@@ -613,7 +612,7 @@ function end(kind){
   const step=now=>{const k=Math.min(1,(now-t0)/900);sc.innerHTML=Math.round(G.score*(1-Math.pow(1-k,3)))+lbl;if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step);
   const rb=$('oRecord');rb.classList.toggle('hidden',!rec||d);rb.textContent='🏆 '+T('newRecord');
   const cm=G.maxCombo?'×'+String(COMBO_M[G.maxCombo]).replace('.',T('dec')):'—';
-  const cards=d?[[T('wordsL'),G.used.size],[T('comboMax'),cm]]:[[T('wordsL'),G.used.size],[T('comboMax'),cm],[T('yourBest'),Math.max(prev,G.score)]];
+  const cards=d?[[T('wordsL'),G.results.length],[T('comboMax'),cm]]:[[T('wordsL'),G.results.length],[T('comboMax'),cm],[T('yourBest'),Math.max(prev,G.score)]];
   $('oStats').style.gridTemplateColumns=`repeat(${cards.length},1fr)`;$('bAgain').textContent=d?T('playLevels'):T('again');updDaily();
   $('oStats').innerHTML=cards.map(([l,v])=>`<div>${l}<b>${v}</b></div>`).join('');
   $('oBest').innerHTML=G.best.w?`${T('bestWord')}<b>${G.best.w.toUpperCase()}<small>+${G.best.p}</small></b>`:'';$('oBest').classList.toggle('hidden',!G.best.w);
