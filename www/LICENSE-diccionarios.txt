@@ -1,6 +1,9 @@
 Listas de palabras de Zigzaletras / Zigza word lists
 ====================================================
 
+words.txt     Español: npm an-array-of-spanish-words (MIT), más unas 260
+              palabras de uso común añadidas a mano (zoom, chat, wifi...),
+              lista en tools/extra-es.txt.
 words-pt.txt  Generada a partir de los diccionarios Hunspell de portugués
               (pt-BR de VERO/LibreOffice, licencia LGPL-3.0 o MPL-2.0; pt-PT
               de Natura/LibreOffice, licencia GPL-2.0, LGPL-2.1 o MPL-1.1).
