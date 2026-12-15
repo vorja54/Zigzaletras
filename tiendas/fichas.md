@@ -28,7 +28,7 @@ PUNTÚA A LO GRANDE
 Las palabras largas y las letras difíciles, como la Ñ, la J o la Z, valen más. Busca las fichas doradas: duplican la palabra.
 
 RETO DIARIO
-Cada día, el mismo tablero para todo el mundo. Compara tu resultado con tus amigos.
+Cada día, el mismo tablero para todo el mundo. Una sola partida: compara tu resultado con tus amigos.
 
 ¿TE ATASCAS?
 Si pasas un rato sin acertar, una letra se ilumina para darte una pista.
