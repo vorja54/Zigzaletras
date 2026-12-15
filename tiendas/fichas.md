@@ -101,9 +101,37 @@ Todos os dias, o mesmo tabuleiro para toda a gente. Compara o teu resultado com 
 ENCRAVADO?
 Se passares algum tempo sem acertar, uma letra acende-se para te dar uma pista.
 
-- Mais de 120.000 palavras em português.
+- Mais de 260.000 palavras em português.
 - Joga também em espanhol, inglês, francês, italiano e alemão.
 - Sem registo, sem anúncios e sem internet.
+
+### Variante pt-BR (Google Play, usada en la ficha de Brasil)
+- **Descrição curta:** Ligue letras vizinhas, forme palavras e veja o tabuleiro mudar. Corra!
+
+**Descrição:**
+Zigzaletras é um caça-palavras vivo. Deslize o dedo por letras que se tocam, também na diagonal, e forme palavras de 3 letras ou mais. As letras usadas somem, as de cima caem e surgem novas: o tabuleiro muda a cada jogada.
+
+CONTRA O RELÓGIO
+Você começa com 2 minutos e cada palavra que não existe tira 3 segundos. Só dá para ganhar tempo com as peças relógio e subindo de nível (+20 s): fique de olho em cada letra nova que cai.
+
+PEÇAS ESPECIAIS
+Cada nível desbloqueia uma nova: o relógio dá tempo, a bomba explode as peças em volta e o coringa vale qualquer letra.
+
+COMBOS
+Encadeie palavras com menos de 4 segundos de intervalo e multiplique seus pontos por 1,5, 2 e até 3.
+
+PONTUE ALTO
+Palavras longas e letras difíceis como K, J ou Q valem mais. Procure as peças douradas: elas dobram a palavra.
+
+DESAFIO DIÁRIO
+Todo dia, o mesmo tabuleiro para todo mundo. Compare seu resultado com os amigos.
+
+TRAVOU?
+Se ficar um tempo sem acertar, uma letra acende para dar uma dica.
+
+- Mais de 260.000 palavras em português.
+- Jogue também em espanhol, inglês, francês, italiano e alemão.
+- Sem cadastro, sem anúncios e sem internet.
 
 ---
 
@@ -169,7 +197,7 @@ Ogni giorno, la stessa griglia per tutti. Confronta il tuo risultato con gli ami
 BLOCCATO?
 Se passi un po' di tempo senza trovare parole, una lettera si illumina per darti un indizio.
 
-- Oltre 80.000 parole in italiano.
+- Oltre 240.000 parole in italiano.
 - Gioca anche in spagnolo, inglese, portoghese, francese e tedesco.
 - Nessuna registrazione, nessuna pubblicità, funziona offline.
 
@@ -203,6 +231,6 @@ Jeden Tag dasselbe Feld für alle. Vergleiche dein Ergebnis mit Freunden.
 FESTGEFAHREN?
 Wenn du eine Weile kein Wort findest, leuchtet ein Buchstabe als Tipp auf.
 
-- Über 54.000 deutsche Wörter.
+- Über 75.000 deutsche Wörter.
 - Spiel auch auf Spanisch, Englisch, Portugiesisch, Französisch und Italienisch.
 - Keine Anmeldung, keine Werbung, funktioniert offline.
