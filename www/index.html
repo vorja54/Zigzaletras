@@ -166,7 +166,7 @@ body:has(#over:not(.hidden)) .gear.l{z-index:31;background:rgba(255,255,255,.22)
 #oPts{background:rgba(255,255,255,.1)}
 #oPts b{color:var(--pink)}
 #oRecord{background:#c6f36b!important;color:var(--ink)!important;box-shadow:0 3px 0 #7fae2e!important}
-#bCopy{background:#ff4fa3;box-shadow:0 4px 0 #c2186f}
+#bCopy{background:#ff4fa3;box-shadow:0 4px 0 #c2186f}#bDaily2{background:transparent;color:#fff;box-shadow:inset 0 0 0 3px #ff4fa3}
 @keyframes starin{to{transform:none;opacity:1}}
 #over .big{font-size:60px;line-height:1.05;margin:2px 0}
 #oRecord{display:inline-block;background:var(--gold);color:var(--ink);font:400 18px/1 "Lilita One",sans-serif;padding:7px 14px;border-radius:999px;box-shadow:0 3px 0 #b8901a;margin:2px 0 10px;animation:recin .7s cubic-bezier(.3,1.6,.5,1) both .5s}
@@ -230,6 +230,7 @@ body:has(#over:not(.hidden)) .gear.l{z-index:31;background:rgba(255,255,255,.22)
       <p id="oNext" class="hidden"></p>
       <div class="btns col">
         <button id="bAgain" class="gold" data-i="again">Otra vez</button>
+        <button id="bDaily2" class="hidden" data-i="daily">Reto del día</button>
         <button id="bCopy" class="hidden" data-i="shareBtn">Compartir</button>
       </div>
       <div id="oConf"></div>
@@ -642,7 +643,7 @@ function end(kind){
   const rb=$('oRecord');rb.classList.toggle('hidden',!rec||d);rb.textContent='🏆 '+T('newRecord');
   const cm=G.maxCombo?'×'+String(COMBO_M[G.maxCombo]).replace('.',T('dec')):'—';
   const cards=d?[[T('wordsL'),G.results.length],[T('comboMax'),cm]]:[[T('wordsL'),G.results.length],[T('comboMax'),cm],[T('yourBest'),Math.max(prev,G.score)]];
-  $('oStats').style.gridTemplateColumns=`repeat(${cards.length},1fr)`;$('bAgain').textContent=d?T('playLevels'):T('again');updDaily();
+  $('oStats').style.gridTemplateColumns=`repeat(${cards.length},1fr)`;$('bAgain').textContent=d?T('playLevels'):T('again');updDaily();$('bDaily2').classList.toggle('hidden',d||$('bDaily').disabled);
   $('oStats').innerHTML=cards.map(([l,v])=>`<div>${l}<b>${v}</b></div>`).join('');
   $('oBest').innerHTML=G.best.w?`${T('bestWord')}<b>${G.best.w.toUpperCase()}<small>+${G.best.p}</small></b>`:'';$('oBest').classList.toggle('hidden',!G.best.w);
   const ws=[...G.used].filter(([w])=>w!==G.best.w).sort((a,b)=>b[1]-a[1]),MAXW=8;
@@ -743,7 +744,7 @@ const CapApp=window.Capacitor&&window.Capacitor.Plugins&&window.Capacitor.Plugin
 if(CapApp)CapApp.addListener('backButton',()=>{if(!goBack())CapApp.minimizeApp()});
 $('bLevels').onclick=()=>newGame('levels');
 $('bDaily').onclick=()=>newGame('daily');
-$('bAgain').onclick=()=>newGame('levels');
+$('bAgain').onclick=()=>newGame('levels');$('bDaily2').onclick=()=>newGame('daily');
 $('bCopy').onclick=async()=>{const t=$('share').textContent;if(navigator.share){try{await navigator.share({text:t});return}catch(e){if(e&&e.name==='AbortError')return}}try{await navigator.clipboard.writeText(t);$('bCopy').textContent=T('copied')}catch(e){$('share').classList.remove('hidden');$('bCopy').textContent=T('copyHand')}};
 // taller de animaciones
 const DEF={fall:.5,bo:3,sq:.06,pin:.32,bdur:.45,out:.3,puffs:10,pdur:.55,pop:1,spread:.65,stagger:45};
