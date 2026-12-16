@@ -19,7 +19,7 @@ CONTRARRELOJ
 Empiezas con 2 minutos y cada palabra que no existe te quita 3 segundos. El tiempo solo se gana con las fichas reloj y subiendo de nivel (+20 s): no pierdas de vista las letras nuevas que caen.
 
 FICHAS ESPECIALES
-Cada nivel desbloquea una nueva: el reloj te da tiempo, la bomba hace explotar las fichas de alrededor y el comodín vale por cualquier letra.
+Cada nivel desbloquea una nueva: el reloj te da tiempo, la bomba hace explotar su fila, su columna o las dos y el comodín vale por cualquier letra.
 
 COMBOS
 Encadena palabras en menos de 4 segundos y multiplica tus puntos por 1,5, 2 y hasta 3.
@@ -53,7 +53,7 @@ RACE THE CLOCK
 You start with 2 minutes, and every word that doesn't exist costs you 3 seconds. You only gain time from clock tiles and by levelling up (+20 s), so keep an eye on every new letter that drops.
 
 SPECIAL TILES
-Each level unlocks a new one: the clock gives you time, the bomb blows up the tiles around it and the wildcard stands for any letter.
+Each level unlocks a new one: the clock gives you time, the bomb blasts its row, its column or both and the wildcard stands for any letter.
 
 COMBOS
 Chain words less than 4 seconds apart to multiply your points by 1.5, 2 and up to 3.
@@ -87,7 +87,7 @@ CONTRA O RELÓGIO
 Começas com 2 minutos e cada palavra que não existe tira-te 3 segundos. Só ganhas tempo com as peças relógio e ao subir de nível (+20 s): não percas de vista as letras novas que caem.
 
 PEÇAS ESPECIAIS
-Cada nível desbloqueia uma nova: o relógio dá-te tempo, a bomba faz explodir as peças à volta e o curinga vale por qualquer letra.
+Cada nível desbloqueia uma nova: o relógio dá-te tempo, a bomba rebenta a linha, a coluna ou as duas e o curinga vale por qualquer letra.
 
 COMBOS
 Encadeia palavras com menos de 4 segundos de intervalo e multiplica os teus pontos por 1,5, 2 e até 3.
@@ -115,7 +115,7 @@ CONTRA O RELÓGIO
 Você começa com 2 minutos e cada palavra que não existe tira 3 segundos. Só dá para ganhar tempo com as peças relógio e subindo de nível (+20 s): fique de olho em cada letra nova que cai.
 
 PEÇAS ESPECIAIS
-Cada nível desbloqueia uma nova: o relógio dá tempo, a bomba explode as peças em volta e o coringa vale qualquer letra.
+Cada nível desbloqueia uma nova: o relógio dá tempo, a bomba explode a linha, a coluna ou as duas e o coringa vale qualquer letra.
 
 COMBOS
 Encadeie palavras com menos de 4 segundos de intervalo e multiplique seus pontos por 1,5, 2 e até 3.
@@ -149,7 +149,7 @@ CONTRE LA MONTRE
 Vous commencez avec 2 minutes et chaque mot inexistant vous coûte 3 secondes. Le temps ne se gagne qu'avec les tuiles horloge et en passant un niveau (+20 s) : surveillez chaque nouvelle lettre qui tombe.
 
 TUILES SPÉCIALES
-Chaque niveau en débloque une nouvelle : l'horloge vous donne du temps, la bombe fait exploser les tuiles autour et le joker remplace n'importe quelle lettre.
+Chaque niveau en débloque une nouvelle : l'horloge vous donne du temps, la bombe fait sauter sa ligne, sa colonne ou les deux et le joker remplace n'importe quelle lettre.
 
 COMBOS
 Enchaînez les mots à moins de 4 secondes d'intervalle pour multiplier vos points par 1,5, 2 et jusqu'à 3.
@@ -183,7 +183,7 @@ CONTRO IL TEMPO
 Parti con 2 minuti e ogni parola che non esiste ti toglie 3 secondi. Il tempo si guadagna solo con le tessere orologio e salendo di livello (+20 s): tieni d'occhio ogni nuova lettera che cade.
 
 TESSERE SPECIALI
-Ogni livello ne sblocca una nuova: l'orologio ti dà tempo, la bomba fa esplodere le tessere intorno e il jolly vale qualsiasi lettera.
+Ogni livello ne sblocca una nuova: l'orologio ti dà tempo, la bomba fa esplodere la riga, la colonna o entrambe e il jolly vale qualsiasi lettera.
 
 COMBO
 Concatena parole a meno di 4 secondi l'una dall'altra per moltiplicare i punti per 1,5, 2 e fino a 3.
@@ -217,7 +217,7 @@ GEGEN DIE UHR
 Du startest mit 2 Minuten, und jedes Wort, das es nicht gibt, kostet dich 3 Sekunden. Zeit gibt es nur durch Uhr-Steine und beim Levelaufstieg (+20 s) – behalte jeden neuen Buchstaben im Blick.
 
 SPEZIALSTEINE
-Jedes Level schaltet einen neuen frei: Die Uhr bringt Zeit, die Bombe sprengt die Steine drumherum und der Joker steht für jeden Buchstaben.
+Jedes Level schaltet einen neuen frei: Die Uhr bringt Zeit, die Bombe sprengt ihre Reihe, ihre Spalte oder beides und der Joker steht für jeden Buchstaben.
 
 COMBOS
 Bilde Wörter mit weniger als 4 Sekunden Abstand und multipliziere deine Punkte mit 1,5, 2 und bis zu 3.
