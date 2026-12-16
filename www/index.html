@@ -572,7 +572,9 @@ function submit(){
   const now=performance.now();G.combo=(G.lastOk&&now-G.lastOk<COMBO_WIN)?Math.min(G.combo+1,COMBO_M.length-1):0;G.lastOk=now;
   const mult=COMBO_M[G.combo];G.maxCombo=Math.max(G.maxCombo||0,G.combo);
   const gone=new Set(G.path),bombs=G.path.filter(t=>t.sp==='bomb');let extra=0;
-  bombs.forEach(b=>{const y=Math.random();b.dir=y<.4?'h':y<.8?'v':'x';G.cols.flat().forEach(t=>{if(((b.dir!=='v'&&t.r===b.r)||(b.dir!=='h'&&t.c===b.c))&&!gone.has(t)){gone.add(t);extra+=tv(t)}})});
+  let goldHit=false;
+  for(let k=0;k<bombs.length;k++){const b=bombs[k],y=Math.random();b.dir=y<.4?'h':y<.8?'v':'x';G.cols.flat().forEach(t=>{if(((b.dir!=='v'&&t.r===b.r)||(b.dir!=='h'&&t.c===b.c))&&!gone.has(t)){gone.add(t);extra+=tv(t);if(t.gold)goldHit=true;if(t.sp==='bomb')bombs.push(t)}})}
+  if(goldHit)extra*=2;
   const pts=Math.round((scoreOf(G.path)+extra)*mult);
   const clocks=[...gone].filter(t=>t.sp==='clock').length,addT=[...gone].filter(t=>t.sp==='clock').reduce((a,t)=>a+(t.secs||CLOCK_T),0);
   const old=G.score;G.shown=G.shown??old;clearHint();G.score+=pts;G.time+=addT;G.used.set(w,Math.max(G.used.get(w)||0,pts));G.results.push(w.length);
