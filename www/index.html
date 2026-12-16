@@ -77,10 +77,10 @@ h1 span{color:var(--pink)}
 #word{position:relative}
 #board.boom{animation:boom .45s ease-in-out}
 .spin{position:absolute;inset:0;display:grid;place-items:center;z-index:6;pointer-events:none}
-.spin i{display:grid;place-items:center;width:78%;height:78%;border-radius:50%;background:#fff;color:var(--c-bomb);font:900 clamp(18px,5.5vw,26px)/1 Nunito,sans-serif;font-style:normal;box-shadow:0 3px 0 rgba(13,27,74,.35);animation:spinr .75s cubic-bezier(.2,.7,.3,1) forwards}
-.spin i.done{animation:spinp .25s ease-out}
+.spin i{position:relative;display:block;width:120%;height:120%;animation:spinr .45s cubic-bezier(.2,.7,.3,1) forwards}.spin svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;filter:drop-shadow(0 3px 0 rgba(13,27,74,.45))}.spin svg+svg{transform:rotate(90deg)}
+.spin i.done{animation:spinp .22s ease-out}
 @keyframes spinr{from{transform:rotate(0) scale(.6)}to{transform:rotate(var(--end)) scale(1)}}
-@keyframes spinp{50%{transform:scale(1.3)}}
+@keyframes spinp{50%{scale:1.25}}.t.prize span{animation:prize .6s cubic-bezier(.3,1.6,.5,1) var(--pd,0s) both}@keyframes prize{0%{transform:scale(.3) rotate(-30deg)}60%{transform:scale(1.2) rotate(6deg)}100%{transform:none}}.t.prize{z-index:5}
 .t.zap span{background:#fff8c8!important;box-shadow:0 0 0 3px #ffd23f,0 0 18px #ffd23f}@keyframes boom{0%,100%{translate:0 0}20%{translate:-6px 3px}40%{translate:5px -4px}60%{translate:-4px -2px}80%{translate:3px 3px}}
 .bonus{position:absolute;z-index:5;font:400 26px 'Lilita One',sans-serif;color:#4fc9f0;text-shadow:0 3px 0 #1b6f8f;pointer-events:none;animation:rise 1.2s cubic-bezier(.2,.6,.3,1) forwards}
 .t.s span{background:var(--pink);color:#fff;transform:scale(1.04)}
@@ -444,6 +444,13 @@ function renderLegend(){const g=L.t.legend;if(!g)return;const tl=(c,ch,x)=>`<div
   const ts=[tl('clock c10','r','<i class="secs">+10</i>'),tl('bomb','e'),tl('wild'),tl('g','z')];
   $('legend').innerHTML=ts.map((t,i)=>`<div>${t}<div><b>${g[i*2]}</b>${g[i*2+1]}</div></div>`).join('');
   $('pills').innerHTML=g.slice(8).map(x=>`<span>${x}</span>`).join('')}
+function levelPrize(){
+  if(!G||G.over)return;const u=unlocked(),kinds=['gold',...u];
+  const pool=G.cols.flat().filter(t=>t&&!t.sp&&!t.gold&&!G.path.includes(t)).sort(()=>Math.random()-.5),n=3+(Math.random()<.5?1:0);
+  pool.slice(0,n).forEach((t,i)=>{const k=kinds[(i+Math.floor(Math.random()*kinds.length))%kinds.length];
+    if(k==='gold')t.gold=true;else{t.sp=k;if(k==='wild')t.ch='*';if(k==='clock'){const y=Math.random();t.secs=y<.25?20:y<.6?10:5}}
+    setTimeout(()=>{paintTile(t);t.el.style.setProperty('--pd','0s');t.el.classList.add('prize');sfx('sel',5);setTimeout(()=>t.el.classList.remove('prize'),700)},i*220)});
+}
 function levelFx(){
   const bn=$('lvlBanner'),nt=UNLOCK[G.level];bn.style.setProperty('--lvld',nt?'3s':'2.2s');bn.innerHTML=`<div>${T('lvl')(G.level).toUpperCase()}<small>+${LEVEL_BONUS} s</small>${nt?`<small style="font-size:20px;margin-top:12px;color:var(--gold)">${T('newTile')} ${T('tile_'+nt)}</small>`:''}</div>`;
   ['hLvlBox','hTgtBox'].forEach(id=>{const e=$(id);e.classList.remove('bump');void e.offsetWidth;e.classList.add('bump');setTimeout(()=>e.classList.remove('bump'),950)});
@@ -586,11 +593,11 @@ function submit(){
   },wait);
 }
 function bombSpin(bombs,gone){
-  const ICON={h:'↔',v:'↕',x:'✛'},END={h:'720deg',v:'810deg',x:'765deg'};
-  bombs.forEach(b=>{const s=document.createElement('div');s.className='spin';const i=document.createElement('i');i.textContent='↔';i.style.setProperty('--end',END[b.dir]);s.appendChild(i);b.el.appendChild(s);
-    setTimeout(()=>{i.style.animation='none';i.style.transform='none';i.textContent=ICON[b.dir];void i.offsetWidth;i.style.animation='';i.classList.add('done');sfx('sel',4);
-      gone.forEach(t=>{if(!G.path.includes(t)&&t!==b)t.el.classList.add('zap')})},780)});
-  return 1150}
+  const AR='<svg viewBox="0 0 100 100"><path d="M6 50 L30 24 V38 H70 V24 L94 50 L70 76 V62 H30 V76 Z" fill="#fff" stroke="#0d1b4a" stroke-width="7" stroke-linejoin="round"/></svg>',END={h:'540deg',v:'630deg',x:'540deg'};
+  bombs.forEach(b=>{const s=document.createElement('div');s.className='spin';const i=document.createElement('i');i.innerHTML=AR;i.style.setProperty('--end',END[b.dir]);s.appendChild(i);b.el.appendChild(s);
+    setTimeout(()=>{if(b.dir==='x')i.innerHTML=AR+AR;i.classList.add('done');i.style.transform=`rotate(${b.dir==='v'?90:0}deg)`;sfx('sel',4);
+      gone.forEach(t=>{if(!G.path.includes(t)&&t!==b)t.el.classList.add('zap')})},470)});
+  return 780}
 function gravity(gone){
   for(let c=0;c<COLS;c++){
     const keep=G.cols[c].filter(t=>!gone.has(t)),n=ROWS-keep.length,col=[];
@@ -618,7 +625,7 @@ function fail(msg){
 function check(){
   if(G.mode==='levels'&&G.score>=G.target){
     G.level++;G.prevTarget=G.target;G.target+=100+G.level*50;G.speed=1+(G.level-1)*.1;G.shuffles++;G.time+=LEVEL_BONUS;
-    sfx('level');hud();levelFx();
+    sfx('level');hud();levelFx();setTimeout(levelPrize,1500);
   }
 }
 function end(kind){
