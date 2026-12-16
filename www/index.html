@@ -504,7 +504,7 @@ function hudTime(){
   $('hTime').textContent=Math.floor(t/60)+':'+String(t%60).padStart(2,'0');
   el.classList.toggle('low',G.time<15);el.classList.toggle('beat',G.started&&!G.over&&G.time<=10&&G.time>0);
   if(G.started&&!G.over&&!G.paused&&G.time<=10&&G.time>0&&t!==G.lastTick){G.lastTick=t;if(VOL)try{tone({f:t%2?1500:1150,d:.06,v:.05,type:'square'})}catch(e){}}
-  $('bar').firstElementChild.style.width=Math.min(100,G.time/START_T*100)+'%';
+  $('bar').classList.toggle('hidden',G.mode==='daily');$('bar').firstElementChild.style.width=Math.min(100,G.time/START_T*100)+'%';
 }
 const adj=(a,b)=>a!==b&&Math.abs(a.c-b.c)<=1&&Math.abs(a.r-b.r)<=1;
 const rawWord=()=>G.path.map(t=>t.ch).join('');
