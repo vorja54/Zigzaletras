@@ -155,7 +155,7 @@ button:active:not(:disabled){translate:0 2px;box-shadow:0 2px 0 var(--pink2)}
 @keyframes near{0%,100%{box-shadow:0 0 0 0 rgba(255,210,63,0)}50%{box-shadow:0 0 0 3px rgba(255,210,63,.55),0 0 16px rgba(255,210,63,.55)}}
 body:has(#over:not(.hidden)) .gear.l{z-index:31;background:rgba(255,255,255,.22)}
 #over.panel.modal{background:rgba(6,2,18,.86);backdrop-filter:blur(3px)}
-#bSend{background:#ff4fa3;color:#fff;box-shadow:0 4px 0 #c2186f}#bSend:active:not(:disabled){box-shadow:0 2px 0 #c2186f}
+#bSend{transition:opacity .2s,transform .2s}#bSend.off{opacity:0;transform:scale(.85);pointer-events:none}#bSend{background:#ff4fa3;color:#fff;box-shadow:0 4px 0 #c2186f}#bSend:active:not(:disabled){box-shadow:0 2px 0 #c2186f}
 #over>div{position:relative;overflow:hidden;max-height:calc(100dvh - 24px);overflow-y:auto}
 #over h2{margin-bottom:4px}
 #oHero{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:8px 0 10px}
@@ -525,6 +525,7 @@ function drawPath(){
   const W=board.clientWidth,H=board.clientHeight;
   $('svg').setAttribute('viewBox',`0 0 ${W} ${H}`);
   $('line').setAttribute('points',G.path.map(t=>`${(t.c+.5)*W/COLS},${(t.r+.5)*H/ROWS}`).join(' '));
+  $('bSend').classList.toggle('off',!(G.tapping&&G.path.length));
 }
 function tileAt(e,strict){
   const b=board.getBoundingClientRect(),cw=b.width/COLS,ch=b.height/ROWS;
@@ -554,12 +555,13 @@ board.addEventListener('pointermove',e=>{
   if(t===p[p.length-2]){p.pop();moved=true}
   else if(!p.includes(t)&&last&&adj(last,t)){p.push(t);moved=true;sfx('sel',p.length)}
   else return;
-  drawPath();
+  G.tapping=false;drawPath();
 });
 board.addEventListener('pointerup',()=>{
-  if(!drag)return;drag=false;
+  if(!drag)return;drag=false;G.tapping=!moved&&!tapSubmit;
   if((moved||tapSubmit)&&G.path.length>=3)submit();
   else if(moved){G.path=[];drawPath()}
+  else drawPath();
 });
 board.addEventListener('pointercancel',()=>{drag=false});
 function submit(){
