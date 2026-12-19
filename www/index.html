@@ -5,6 +5,16 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Zigzaletras</title>
 <meta name="claude:search" content="Zigzaletras es un juego de palabras en español: una cuadrícula de letras en la que unes letras vecinas para formar palabras; las letras usadas desaparecen y las de arriba caen como lluvia, así que el tablero cambia en cada jugada. Tiene niveles con objetivo de puntos y un reto diario igual para todos con resultado para compartir. Estilo cielo azul cobalto, gotas blancas y doradas.">
+<meta name="description" content="Une letras vecinas, forma palabras y mira cómo cae el tablero. Reto del día gratis.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Zigza">
+<meta property="og:title" content="Zigzaletras · ¿Me superas?">
+<meta property="og:description" content="Une letras vecinas, forma palabras y mira cómo cae el tablero. Reto del día gratis.">
+<meta property="og:url" content="https://www.zigza.app/">
+<meta property="og:image" content="https://www.zigza.app/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link href="fonts/fonts.css" rel="stylesheet">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icons/icon-192.webp" type="image/webp">
@@ -308,7 +318,12 @@ const LANGS={
    loading:'Cargando diccionario…',ready:n=>`${n} palabras listas.`,loadFail:'No se pudo cargar el diccionario. Recarga la página.',
    lvl:n=>'Nivel '+n,min3:'Mínimo 3 letras',usedW:'Ya la usaste',notWord:'No está en el diccionario',great:'¡Palabrón! ',lvlUp:(n,b)=>`¡Nivel ${n}! +${b} s`,
    timeUp:'¡Se acabó el tiempo!',best:(w,p)=>`Mejor palabra: ${w} (${p}) · `,words:n=>`${n} palabras · `,todayRec:n=>`récord de hoy ${n}`,lvlRec:(l,n)=>`nivel ${l} · récord ${n}`,
-   shareLv:(n,s,w)=>`Zigza${L.t.tail} · nivel ${n}\n${s} puntos · mejor: ${w}`,more:n=>`+${n} más`,share:(d,s,w)=>`Zigza${L.t.tail} · reto ${d}\n${s} puntos · mejor: ${w}`,copied:'¡Copiado!',copyHand:'Selecciona y copia el texto',
+   shareLv:(n,s,w,p)=>`🔤 Zigza${L.t.tail}
+🚀 Nivel ${n} · 🏆 ${s} puntos
+⭐ Mejor palabra: ${w}${p?` (+${p})`:''}
+¿Me superas? 👉`,more:n=>`+${n} más`,share:(d,s,w,p)=>`🔤 Zigza${L.t.tail} · Reto ${d}
+🏆 ${s} puntos
+⭐ Mejor palabra: ${w}${p?` (+${p})`:''}`,beat:'¿Me superas? 👉',copied:'¡Copiado!',copyHand:'Selecciona y copia el texto',
    dailyInfo:'Reto del día: las mismas letras para todo el mundo. 15 palabras, sin reloj: ¿cuántos puntos haces?',todayBest:n=>` Tu mejor hoy: ${n}.`}},
  en:{name:'English',file:'words-en.txt',locale:'en',
   val:{a:1,b:3,c:3,d:2,e:1,f:4,g:2,h:4,i:1,j:8,k:5,l:1,m:3,n:1,o:1,p:3,q:10,r:1,s:1,t:1,u:1,v:4,w:4,x:8,y:4,z:10},
@@ -318,7 +333,12 @@ const LANGS={
    loading:'Loading dictionary…',ready:n=>`${n} words ready.`,loadFail:'Couldn’t load the dictionary. Please reload.',
    lvl:n=>'Level '+n,min3:'At least 3 letters',usedW:'Already used',notWord:'Not in the dictionary',great:'Superb! ',lvlUp:(n,b)=>`Level ${n}! +${b} s`,
    timeUp:'Time’s up!',best:(w,p)=>`Best word: ${w} (${p}) · `,words:n=>`${n} words · `,todayRec:n=>`today’s best ${n}`,lvlRec:(l,n)=>`level ${l} · best ${n}`,
-   shareLv:(n,s,w)=>`Zigza${L.t.tail} · level ${n}\n${s} points · best: ${w}`,more:n=>`+${n} more`,share:(d,s,w)=>`Zigza${L.t.tail} · challenge ${d}\n${s} points · best: ${w}`,copied:'Copied!',copyHand:'Select and copy the text',
+   shareLv:(n,s,w,p)=>`🔤 Zigza${L.t.tail}
+🚀 Level ${n} · 🏆 ${s} points
+⭐ Best word: ${w}${p?` (+${p})`:''}
+Can you beat me? 👉`,more:n=>`+${n} more`,share:(d,s,w,p)=>`🔤 Zigza${L.t.tail} · Challenge ${d}
+🏆 ${s} points
+⭐ Best word: ${w}${p?` (+${p})`:''}`,beat:'Can you beat me? 👉',copied:'Copied!',copyHand:'Select and copy the text',
    dailyInfo:'Daily challenge: the same letters for everyone. 15 words, no clock: how many points can you score?',todayBest:n=>` Your best today: ${n}.`}},
  pt:{name:'Português',file:'words-pt.txt',locale:'pt',val:{a:1,e:1,o:1,i:1,r:1,s:1,n:2,t:2,c:2,d:2,l:2,u:2,m:2,p:3,g:4,h:4,v:4,b:4,f:4,z:5,k:8,y:8,x:8,j:8,q:8,w:10},freq:{a:14.2,e:10.3,o:9.1,i:8.5,r:8.0,s:7.1,n:5.6,t:5.0,c:4.1,d:4.0,l:3.9,u:3.8,m:3.8,p:2.2,g:1.9,h:1.6,v:1.6,b:1.5,f:1.2,z:0.6,j:0.5,x:0.4,q:0.3,k:0.03,y:0.03,w:0.03},
   t:{lvLeft:n=>`faltam ${n} hoje`,limitT:"Já jogaste as tuas 2 partidas por níveis de hoje.",avgW:"Média por palavra",left:n=>`Faltam ${n}`,dailyEnd:"Desafio concluído!",playSoon:"Em breve no Google Play",playGet:"Descarrega no Google Play",playWhy:"Joga sem limites e por níveis na app.",comeBack:"Volta amanhã para um novo desafio.",tutTip:w=>`Desliza o dedo por ${w} para formar a tua primeira palavra`,tutOk:"Muito bem!",tutGo:"Une letras vizinhas e forma palavras. Chega ao Objetivo para subir de nível e ganhar +20 s. Não deixes o relógio acabar!",helpIntro:"Forma palavras antes que o relógio acabe. Ao chegar ao Objetivo sobes de nível e ganhas +20 s, mas o relógio fica um pouco mais rápido.",helpIntroD:"Tens 15 palavras e não há relógio: pensa bem em cada uma e faz o máximo de pontos. As mesmas letras para todos.",tutBtn:"A jogar!",gotIt:"Percebido!",spNew:"Peça nova!",dShort:"📅 Desafio",updQ:"Há uma versão nova do Zigza!",upd:"Atualizar",updNo:"Agora não",updReady:"Atualização pronta. Reiniciar agora?",updGo:"Reiniciar",exitQ:"Sair? Vais perder a partida em curso.",exit:"Sair",legend:["Relógio", "Dá-te +5, +10 ou +20 segundos.", "Bomba", "Rebenta a linha, a coluna ou as duas. A partir do nível 2.", "Curinga", "Vale por qualquer letra. A partir do nível 3.", "Dourada", "Duplica os pontos e o tempo da palavra.", "✋ Une letras vizinhas", "🎯 Objetivo = +20 s", "❌ Erro −3 s", "⚡ Combo ×3"],dailyDone:n=>`Desafio de hoje feito: ${n} pontos`,newRecord:'Novo recorde!',wordsL:'Palavras',comboMax:'Combo máx.',bestWord:'Melhor palavra',yourBest:'O teu recorde',shareBtn:'Partilhar',nextDaily:(h,m)=>`Próximo desafio em ${h} h ${m} min`,newTile:'Nova peça!',tile_clock:'⏱ Relógio',tile_bomb:'💣 Bomba',tile_wild:'★ Curinga',combo:'Combo',dec:',',dontShow:'Não voltar a mostrar',play:'Jogar!',resume:'Continuar',newGame:'Novo jogo (níveis)',tapStart:'Une letras para começar',tail:'letras',settings:'Idioma',level:'Nível',points:'Pontos',target:'Objetivo',how:'Como jogar',playLevels:'Jogar por níveis',daily:'Desafio do dia',copyResult:'Copiar resultado',again:'Jogar de novo',menu:'Menu',send:'Enviar',shuffle:'Misturar',
@@ -326,7 +346,12 @@ const LANGS={
    loading:'A carregar o dicionário…',ready:n=>`${n} palavras prontas.`,loadFail:'Não foi possível carregar o dicionário. Recarregue a página.',
    lvl:n=>'Nível '+n,min3:'Mínimo 3 letras',usedW:'Já usou essa',notWord:'Não está no dicionário',great:'Palavrão! ',lvlUp:(n,b)=>`Nível ${n}! +${b} s`,
    timeUp:'Acabou o tempo!',best:(w,p)=>`Melhor palavra: ${w} (${p}) · `,words:n=>`${n} palavras · `,todayRec:n=>`recorde de hoje ${n}`,lvlRec:(l,n)=>`nível ${l} · recorde ${n}`,
-   shareLv:(n,s,w)=>`Zigza${L.t.tail} · nível ${n}\n${s} pontos · melhor: ${w}`,more:n=>`+${n} mais`,share:(d,s,w)=>`Zigza${L.t.tail} · desafio ${d}\n${s} pontos · melhor: ${w}`,copied:'Copiado!',copyHand:'Selecione e copie o texto',
+   shareLv:(n,s,w,p)=>`🔤 Zigza${L.t.tail}
+🚀 Nível ${n} · 🏆 ${s} pontos
+⭐ Melhor palavra: ${w}${p?` (+${p})`:''}
+Consegues bater-me? 👉`,more:n=>`+${n} mais`,share:(d,s,w,p)=>`🔤 Zigza${L.t.tail} · Desafio ${d}
+🏆 ${s} pontos
+⭐ Melhor palavra: ${w}${p?` (+${p})`:''}`,beat:'Consegues bater-me? 👉',copied:'Copiado!',copyHand:'Selecione e copie o texto',
    dailyInfo:'Desafio do dia: as mesmas letras para todos. 15 palavras, sem relógio: quantos pontos consegues?',todayBest:n=>` O seu melhor hoje: ${n}.`}},
  fr:{name:'Français',file:'words-fr.txt',locale:'fr',val:{e:1,a:1,s:1,i:1,r:1,t:1,n:1,o:2,u:2,l:2,c:2,m:3,p:3,d:3,g:4,b:4,f:4,v:4,z:4,h:4,q:8,y:8,x:8,j:8,k:10,w:10},freq:{e:15.4,a:10.7,s:8.9,i:8.5,r:8.5,t:6.7,n:6.0,o:5.4,u:4.3,l:4.2,c:3.5,m:2.6,p:2.5,d:2.4,g:1.9,b:1.7,f:1.6,v:1.2,z:1.2,h:1.2,q:0.5,y:0.24,x:0.18,j:0.18,k:0.06,w:0.03},
   t:{lvLeft:n=>`encore ${n} aujourd'hui`,limitT:"Vous avez joué vos 2 parties par niveaux du jour.",avgW:"Moyenne par mot",left:n=>`Encore ${n}`,dailyEnd:"Défi terminé !",playSoon:"Bientôt sur Google Play",playGet:"Disponible sur Google Play",playWhy:"Jouez sans limite et par niveaux dans l'appli.",comeBack:"Revenez demain pour un nouveau défi.",tutTip:w=>`Glissez le doigt sur ${w} pour former votre premier mot`,tutOk:"Bravo !",tutGo:"Reliez des lettres voisines pour former des mots. Atteignez l'Objectif pour monter de niveau et gagner +20 s. Ne laissez pas le chrono s'arrêter !",helpIntro:"Formez des mots avant la fin du chrono. En atteignant l'Objectif, vous montez de niveau et gagnez +20 s, mais le chrono accélère un peu.",helpIntroD:"Vous avez 15 mots et pas de chrono : réfléchissez à chacun et marquez un maximum de points. Les mêmes lettres pour tout le monde.",tutBtn:"On joue !",gotIt:"Compris !",spNew:"Nouvelle tuile !",dShort:"📅 Défi",updQ:"Une nouvelle version de Zigza est là !",upd:"Mettre à jour",updNo:"Plus tard",updReady:"Mise à jour prête. Redémarrer ?",updGo:"Redémarrer",exitQ:"Quitter ? Vous perdrez la partie en cours.",exit:"Quitter",legend:["Horloge", "Vous donne +5, +10 ou +20 secondes.", "Bombe", "Fait sauter sa ligne, sa colonne ou les deux. Dès le niveau 2.", "Joker", "Remplace n'importe quelle lettre. Dès le niveau 3.", "Dorée", "Double les points et le temps du mot.", "✋ Reliez des lettres voisines", "🎯 Objectif = +20 s", "❌ Erreur −3 s", "⚡ Combo ×3"],dailyDone:n=>`Défi du jour terminé : ${n} points`,newRecord:'Nouveau record !',wordsL:'Mots',comboMax:'Combo max',bestWord:'Meilleur mot',yourBest:'Votre record',shareBtn:'Partager',nextDaily:(h,m)=>`Prochain défi dans ${h} h ${m} min`,newTile:'Nouvelle tuile !',tile_clock:'⏱ Horloge',tile_bomb:'💣 Bombe',tile_wild:'★ Joker',combo:'Combo',dec:',',dontShow:'Ne plus afficher',play:'C’est parti !',resume:'Reprendre',newGame:'Nouvelle partie (niveaux)',tapStart:'Reliez des lettres pour commencer',tail:'mots',settings:'Langue',level:'Niveau',points:'Points',target:'Objectif',how:'Comment jouer',playLevels:'Jouer par niveaux',daily:'Défi du jour',copyResult:'Copier le résultat',again:'Rejouer',menu:'Menu',send:'Valider',shuffle:'Mélanger',
@@ -334,7 +359,12 @@ const LANGS={
    loading:'Chargement du dictionnaire…',ready:n=>`${n} mots prêts.`,loadFail:'Impossible de charger le dictionnaire. Rechargez la page.',
    lvl:n=>'Niveau '+n,min3:'3 lettres minimum',usedW:'Déjà utilisé',notWord:'Pas dans le dictionnaire',great:'Superbe ! ',lvlUp:(n,b)=>`Niveau ${n} ! +${b} s`,
    timeUp:'Temps écoulé !',best:(w,p)=>`Meilleur mot : ${w} (${p}) · `,words:n=>`${n} mots · `,todayRec:n=>`record du jour ${n}`,lvlRec:(l,n)=>`niveau ${l} · record ${n}`,
-   shareLv:(n,s,w)=>`Zigza${L.t.tail} · niveau ${n}\n${s} points · meilleur : ${w}`,more:n=>`+${n} de plus`,share:(d,s,w)=>`Zigza${L.t.tail} · défi ${d}\n${s} points · meilleur : ${w}`,copied:'Copié !',copyHand:'Sélectionnez et copiez le texte',
+   shareLv:(n,s,w,p)=>`🔤 Zigza${L.t.tail}
+🚀 Niveau ${n} · 🏆 ${s} points
+⭐ Meilleur mot: ${w}${p?` (+${p})`:''}
+Sauras-tu me battre ? 👉`,more:n=>`+${n} de plus`,share:(d,s,w,p)=>`🔤 Zigza${L.t.tail} · Défi ${d}
+🏆 ${s} points
+⭐ Meilleur mot: ${w}${p?` (+${p})`:''}`,beat:'Sauras-tu me battre ? 👉',copied:'Copié !',copyHand:'Sélectionnez et copiez le texte',
    dailyInfo:'Défi du jour : les mêmes lettres pour tout le monde. 15 mots, sans chrono : combien de points ferez-vous ?',todayBest:n=>` Votre meilleur score aujourd’hui : ${n}.`}},
  it:{name:'Italiano',file:'words-it.txt',locale:'it',val:{a:1,i:1,e:1,o:1,r:1,t:1,n:1,s:2,l:2,c:2,m:3,u:3,d:3,p:3,g:3,v:4,b:4,f:4,h:5,z:5,k:8,y:8,w:10,q:10,x:10,j:10},freq:{a:12.2,i:11.6,e:9.9,o:9.0,r:7.9,t:7.4,n:6.6,s:5.5,l:4.6,c:4.5,m:2.8,u:2.8,d:2.7,p:2.5,g:2.3,v:1.9,b:1.4,f:1.3,h:0.5,z:0.9,x:0.1,q:0.06,k:0.03,y:0.03,w:0.03,j:0.03},
   t:{lvLeft:n=>`ne restano ${n} oggi`,limitT:"Hai già giocato le tue 2 partite a livelli di oggi.",avgW:"Media a parola",left:n=>`Ne restano ${n}`,dailyEnd:"Sfida completata!",playSoon:"Presto su Google Play",playGet:"Disponibile su Google Play",playWhy:"Gioca senza limiti e a livelli nell'app.",comeBack:"Torna domani per una nuova sfida.",tutTip:w=>`Scorri il dito su ${w} per formare la tua prima parola`,tutOk:"Ben fatto!",tutGo:"Unisci lettere vicine e forma parole. Raggiungi l'Obiettivo per salire di livello e guadagnare +20 s. Non far scadere il tempo!",helpIntro:"Forma parole prima che scada il tempo. Raggiunto l'Obiettivo sali di livello e guadagni +20 s, ma l'orologio va un po' più veloce.",helpIntroD:"Hai 15 parole e nessun orologio: pensa bene a ognuna e fai più punti che puoi. Le stesse lettere per tutti.",tutBtn:"Giochiamo!",gotIt:"Capito!",spNew:"Nuova tessera!",dShort:"📅 Sfida",updQ:"È uscita una nuova versione di Zigza!",upd:"Aggiorna",updNo:"Non ora",updReady:"Aggiornamento pronto. Riavviare ora?",updGo:"Riavvia",exitQ:"Uscire? Perderai la partita in corso.",exit:"Esci",legend:["Orologio", "Ti dà +5, +10 o +20 secondi.", "Bomba", "Fa esplodere la riga, la colonna o entrambe. Dal livello 2.", "Jolly", "Vale qualsiasi lettera. Dal livello 3.", "Dorata", "Raddoppia punti e tempo della parola.", "✋ Unisci lettere vicine", "🎯 Obiettivo = +20 s", "❌ Errore −3 s", "⚡ Combo ×3"],dailyDone:n=>`Sfida di oggi fatta: ${n} punti`,newRecord:'Nuovo record!',wordsL:'Parole',comboMax:'Combo max',bestWord:'Parola migliore',yourBest:'Il tuo record',shareBtn:'Condividi',nextDaily:(h,m)=>`Prossima sfida tra ${h} h ${m} min`,newTile:'Nuova tessera!',tile_clock:'⏱ Orologio',tile_bomb:'💣 Bomba',tile_wild:'★ Jolly',combo:'Combo',dec:',',dontShow:'Non mostrare più',play:'Giochiamo!',resume:'Riprendi',newGame:'Nuova partita (livelli)',tapStart:'Unisci lettere per iniziare',tail:'parole',settings:'Lingua',level:'Livello',points:'Punti',target:'Obiettivo',how:'Come si gioca',playLevels:'Gioca a livelli',daily:'Sfida del giorno',copyResult:'Copia risultato',again:'Gioca ancora',menu:'Menu',send:'Invia',shuffle:'Mescola',
@@ -342,7 +372,12 @@ const LANGS={
    loading:'Caricamento del dizionario…',ready:n=>`${n} parole pronte.`,loadFail:'Impossibile caricare il dizionario. Ricarica la pagina.',
    lvl:n=>'Livello '+n,min3:'Minimo 3 lettere',usedW:'Già usata',notWord:'Non è nel dizionario',great:'Parolone! ',lvlUp:(n,b)=>`Livello ${n}! +${b} s`,
    timeUp:'Tempo scaduto!',best:(w,p)=>`Parola migliore: ${w} (${p}) · `,words:n=>`${n} parole · `,todayRec:n=>`record di oggi ${n}`,lvlRec:(l,n)=>`livello ${l} · record ${n}`,
-   shareLv:(n,s,w)=>`Zigza${L.t.tail} · livello ${n}\n${s} pt · migliore: ${w}`,more:n=>`+${n} altre`,share:(d,s,w)=>`Zigza${L.t.tail} · sfida ${d}\n${s} pt · migliore: ${w}`,copied:'Copiato!',copyHand:'Seleziona e copia il testo',
+   shareLv:(n,s,w,p)=>`🔤 Zigza${L.t.tail}
+🚀 Livello ${n} · 🏆 ${s} punti
+⭐ Parola migliore: ${w}${p?` (+${p})`:''}
+Riesci a battermi? 👉`,more:n=>`+${n} altre`,share:(d,s,w,p)=>`🔤 Zigza${L.t.tail} · Sfida ${d}
+🏆 ${s} punti
+⭐ Parola migliore: ${w}${p?` (+${p})`:''}`,beat:'Riesci a battermi? 👉',copied:'Copiato!',copyHand:'Seleziona e copia il testo',
    dailyInfo:'Sfida del giorno: le stesse lettere per tutti. 15 parole, senza orologio: quanti punti fai?',todayBest:n=>` Il tuo migliore oggi: ${n}.`}},
  de:{name:'Deutsch',file:'words-de.txt',locale:'de',val:{e:1,n:1,r:1,t:1,a:1,i:1,s:1,l:2,u:2,o:2,h:2,g:3,c:3,m:3,d:3,b:3,k:3,f:4,p:4,z:5,w:5,v:5,y:8,x:10,j:10,q:10},freq:{e:16.0,n:8.8,r:7.9,t:7.6,a:7.4,i:6.6,s:6.3,l:5.1,u:4.3,o:4.2,h:3.8,g:3.4,c:2.7,m:2.4,d:2.4,b:2.2,k:2.0,f:1.9,p:1.5,z:1.1,w:1.0,v:0.7,y:0.24,x:0.12,j:0.06,q:0.06},
   t:{lvLeft:n=>`heute noch ${n}`,limitT:"Du hast deine 2 Level-Spiele für heute gespielt.",avgW:"Schnitt pro Wort",left:n=>`Noch ${n}`,dailyEnd:"Challenge geschafft!",playSoon:"Bald bei Google Play",playGet:"Jetzt bei Google Play",playWhy:"Spiele unbegrenzt mit Levels in der App.",comeBack:"Komm morgen für eine neue Aufgabe wieder.",tutTip:w=>`Wische über ${w}, um dein erstes Wort zu bilden`,tutOk:"Gut gemacht!",tutGo:"Verbinde benachbarte Buchstaben zu Wörtern. Erreiche das Ziel, um aufzusteigen und +20 s zu gewinnen. Lass die Zeit nicht ablaufen!",helpIntro:"Bilde Wörter, bevor die Zeit abläuft. Erreichst du das Ziel, steigst du auf und bekommst +20 s, aber die Uhr läuft etwas schneller.",helpIntroD:"Du hast 15 Wörter und keine Uhr: überlege jedes gut und hol so viele Punkte wie möglich. Gleiche Buchstaben für alle.",tutBtn:"Los geht's!",gotIt:"Verstanden!",spNew:"Neuer Stein!",dShort:"📅 Challenge",updQ:"Eine neue Version von Zigza ist da!",upd:"Aktualisieren",updNo:"Später",updReady:"Update bereit. Jetzt neu starten?",updGo:"Neu starten",exitQ:"Beenden? Das laufende Spiel geht verloren.",exit:"Beenden",legend:["Uhr", "Gibt dir +5, +10 oder +20 Sekunden.", "Bombe", "Sprengt ihre Reihe, ihre Spalte oder beides. Ab Level 2.", "Joker", "Steht für jeden Buchstaben. Ab Level 3.", "Gold", "Verdoppelt Punkte und Zeit des Worts.", "✋ Verbinde benachbarte Buchstaben", "🎯 Ziel = +20 s", "❌ Fehler −3 s", "⚡ Combo ×3"],dailyDone:n=>`Heutige Challenge erledigt: ${n} Punkte`,newRecord:'Neuer Rekord!',wordsL:'Wörter',comboMax:'Max. Combo',bestWord:'Bestes Wort',yourBest:'Dein Rekord',shareBtn:'Teilen',nextDaily:(h,m)=>`Nächste Challenge in ${h} h ${m} min`,newTile:'Neuer Stein!',tile_clock:'⏱ Uhr',tile_bomb:'💣 Bombe',tile_wild:'★ Joker',combo:'Combo',dec:',',dontShow:'Nicht mehr anzeigen',play:'Los geht’s!',resume:'Weiterspielen',newGame:'Neues Spiel (Level)',tapStart:'Verbinde Buchstaben, um zu starten',tail:'wörter',settings:'Sprache',level:'Level',points:'Punkte',target:'Ziel',how:'So wird gespielt',playLevels:'Level spielen',daily:'Tages-Challenge',copyResult:'Ergebnis kopieren',again:'Nochmal',menu:'Menü',send:'Senden',shuffle:'Mischen',
@@ -350,7 +385,12 @@ const LANGS={
    loading:'Wörterbuch wird geladen…',ready:n=>`${n} Wörter bereit.`,loadFail:'Wörterbuch konnte nicht geladen werden. Bitte neu laden.',
    lvl:n=>'Level '+n,min3:'Mindestens 3 Buchstaben',usedW:'Schon benutzt',notWord:'Nicht im Wörterbuch',great:'Klasse! ',lvlUp:(n,b)=>`Level ${n}! +${b} s`,
    timeUp:'Zeit abgelaufen!',best:(w,p)=>`Bestes Wort: ${w} (${p}) · `,words:n=>`${n} Wörter · `,todayRec:n=>`Tagesrekord ${n}`,lvlRec:(l,n)=>`Level ${l} · Rekord ${n}`,
-   shareLv:(n,s,w)=>`Zigza${L.t.tail} · Level ${n}\n${s} Punkte · bestes: ${w}`,more:n=>`+${n} weitere`,share:(d,s,w)=>`Zigza${L.t.tail} · Challenge ${d}\n${s} Punkte · bestes: ${w}`,copied:'Kopiert!',copyHand:'Text markieren und kopieren',
+   shareLv:(n,s,w,p)=>`🔤 Zigza${L.t.tail}
+🚀 Level ${n} · 🏆 ${s} Punkte
+⭐ Bestes Wort: ${w}${p?` (+${p})`:''}
+Schlägst du mich? 👉`,more:n=>`+${n} weitere`,share:(d,s,w,p)=>`🔤 Zigza${L.t.tail} · Challenge ${d}
+🏆 ${s} Punkte
+⭐ Bestes Wort: ${w}${p?` (+${p})`:''}`,beat:'Schlägst du mich? 👉',copied:'Kopiert!',copyHand:'Text markieren und kopieren',
    dailyInfo:'Tages-Challenge: dieselben Buchstaben für alle. 15 Wörter, keine Uhr: wie viele Punkte schaffst du?',todayBest:n=>` Dein Bestwert heute: ${n}.`}}
 
 };
@@ -514,6 +554,51 @@ function levelPrize(){
     if(k==='gold')t.gold=true;else{t.sp=k;if(k==='wild')t.ch='*';if(k==='clock'){const y=Math.random();t.secs=y<.25?20:y<.6?10:5}}
     setTimeout(()=>{paintTile(t);t.el.style.setProperty('--pd','0s');t.el.classList.add('prize');sfx('sel',5);setTimeout(()=>t.el.classList.remove('prize'),700)},i*220)});
 }
+
+async function shareCard(){const S=G&&G.shareInfo;if(!S)return null;
+  try{await Promise.all([document.fonts.load('100px "Lilita One"'),document.fonts.load('800 40px Nunito')])}catch(e){}
+  const W=1080,H=1350,c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');
+  const g=x.createRadialGradient(W/2,0,50,W/2,H*.3,H);g.addColorStop(0,'#62208a');g.addColorStop(1,'#25083a');x.fillStyle=g;x.fillRect(0,0,W,H);
+  const rr=(X,Y,w,h,r)=>{x.beginPath();x.roundRect(X,Y,w,h,r)};
+  const fit=(t,max,size,font)=>{let s=size;do{x.font=font.replace('#',s);s-=4}while(x.measureText(t).width>max&&s>20);};
+  const txt=(t,X,Y,col,sh)=>{if(sh){x.fillStyle=sh;x.fillText(t,X,Y+10)}x.fillStyle=col;x.fillText(t,X,Y)};
+  x.textAlign='center';x.textBaseline='alphabetic';
+  // title
+  const name=('Zigza'+L.t.tail).toUpperCase();fit(name,940,112,'#px "Lilita One"');txt(name,W/2,165,'#fff','#c2186f');
+  // pill
+  const pill=S.d?T('daily').toUpperCase()+' · '+S.date:T('level').toUpperCase()+' '+S.level;x.font='800 44px Nunito';const pw=x.measureText(pill).width+70;
+  rr(W/2-pw/2,215,pw,78,39);x.fillStyle=S.d?'#ff4fa3':'#ffd23f';x.fill();x.fillStyle=S.d?'#fff':'#0d1b4a';x.fillText(pill,W/2,270);
+  // score
+  x.font='250px "Lilita One"';txt(String(S.score),W/2,560,'#5ec8ff','#1f5fb8');
+  x.font='800 50px Nunito';x.fillStyle='#fff';x.fillText(T('points').toUpperCase(),W/2,640);
+  // best word tiles
+  let y=730;
+  if(S.w){x.font='800 38px Nunito';x.fillStyle='rgba(255,255,255,.8)';x.fillText(T('bestWord'),W/2,y);
+    const n=S.w.length,gap=14,ts=Math.min(118,(940-gap*(n-1))/n),tw=n*ts+(n-1)*gap,x0=W/2-tw/2,ty=y+34;
+    for(let i=0;i<n;i++){const X=x0+i*(ts+gap);rr(X,ty+9,ts,ts,ts*.3);x.fillStyle='#d63c86';x.fill();rr(X,ty,ts,ts,ts*.3);x.fillStyle='#fff';x.fill();
+      x.font=Math.round(ts*.62)+'px "Lilita One"';x.fillStyle='#0d1b4a';x.fillText(S.w[i].toUpperCase(),X+ts/2,ty+ts*.72)}
+    if(S.p){const b='+'+S.p;x.font='800 40px Nunito';const bw=x.measureText(b).width+34,bx=Math.min(W-40-bw,x0+tw-bw/2),by=ty-30;rr(bx,by,bw,56,28);x.fillStyle='#ffd23f';x.fill();x.fillStyle='#0d1b4a';x.fillText(b,bx+bw/2,by+42)}
+    y=ty+ts+70}
+  // stats
+  const st=S.stats,bw2=(940-24*(st.length-1))/st.length;
+  st.forEach(([l,v],i)=>{const X=70+i*(bw2+24);rr(X,y,bw2,150,30);x.fillStyle='rgba(255,255,255,.12)';x.fill();
+    x.font='800 34px Nunito';x.fillStyle='rgba(255,255,255,.8)';x.fillText(l,X+bw2/2,y+52);x.font='70px "Lilita One"';x.fillStyle='#fff';x.fillText(String(v),X+bw2/2,y+125)});
+  y+=150;
+  // daily squares
+  if(S.d&&S.res.length){const n=S.res.length,sq=Math.min(48,(940-8*(n-1))/n),tw=n*sq+(n-1)*8,x0=W/2-tw/2;
+    S.res.forEach((v,i)=>{rr(x0+i*(sq+8),y+40,sq,sq,10);x.fillStyle=v>=6?'#ffd23f':v>=5?'#ff9a3c':v>=4?'#5ec8ff':'rgba(255,255,255,.35)';x.fill()})}
+  // footer
+  x.font='800 50px Nunito';const b1=T('beat').replace(/\s*👉\s*/,'')+'  ',b2='zigza.app',w1=x.measureText(b1).width,w2=x.measureText(b2).width,fx=W/2-(w1+w2)/2;
+  x.textAlign='left';x.fillStyle='#fff';x.fillText(b1,fx,H-70);x.fillStyle='#ffd23f';x.fillText(b2,fx+w1,H-70);x.textAlign='center';
+  return c}
+async function shareResult(){const t=$('share').textContent,P=window.Capacitor&&window.Capacitor.Plugins||{},CapShare=P.Share,FS=P.Filesystem;
+  let c=null;try{c=await shareCard()}catch(e){}
+  if(c&&CapShare&&FS){try{const b64=c.toDataURL('image/jpeg',.9).split(',')[1];const r=await FS.writeFile({path:'zigza-resultado.jpg',data:b64,directory:'CACHE'});await CapShare.share({files:[r.uri],text:t,dialogTitle:T('shareBtn')});return}catch(e){if(e&&/cancel/i.test(String(e.message||e)))return}}
+  if(CapShare){try{await CapShare.share({text:t,dialogTitle:T('shareBtn')});return}catch(e){return}}
+  if(c&&navigator.canShare){try{const bl=await new Promise(r=>c.toBlob(r,'image/jpeg',.9));const f=new File([bl],'zigza.jpg',{type:'image/jpeg'});if(navigator.canShare({files:[f]})){await navigator.share({files:[f],text:t});return}}catch(e){if(e&&e.name==='AbortError')return}}
+  if(navigator.share){try{await navigator.share({text:t});return}catch(e){if(e&&e.name==='AbortError')return}}
+  try{await navigator.clipboard.writeText(t);$('bCopy').textContent=T('copied')}catch(e){$('share').classList.remove('hidden');$('bCopy').textContent=T('copyHand')}}
+window.__card=shareCard;
 function levelFx(){
   const bn=$('lvlBanner'),nt=UNLOCK[G.level];bn.style.setProperty('--lvld',nt?'3s':'2.2s');bn.innerHTML=`<div>${T('lvl')(G.level).toUpperCase()}<small>+${LEVEL_BONUS} s</small>${nt?`<small style="font-size:20px;margin-top:12px;color:var(--gold)">${T('newTile')} ${T('tile_'+nt)}</small>`:''}</div>`;
   ['hLvlBox','hTgtBox'].forEach(id=>{const e=$(id);e.classList.remove('bump');void e.offsetWidth;e.classList.add('bump');setTimeout(()=>e.classList.remove('bump'),950)});
@@ -714,10 +799,11 @@ function end(kind){
   $('oBest').innerHTML=G.best.w?`${T('bestWord')}<b>${G.best.w.toUpperCase()}<small>+${G.best.p}</small></b>`:'';$('oBest').classList.toggle('hidden',!G.best.w);
   const ws=[...G.used].filter(([w])=>w!==G.best.w).sort((a,b)=>b[1]-a[1]),MAXW=8;
   $('oWords').innerHTML=ws.slice(0,MAXW).map(([w,p])=>`<span>${w.toUpperCase()}<b>${p}</b></span>`).join('')+(ws.length>MAXW?`<i>${T('more')(ws.length-MAXW)}</i>`:'');
+  {const dd=today().split('-');G.shareInfo={d,date:dd[2]+'/'+dd[1],level:G.level,score:G.score,w:G.best.w||'',p:G.best.p||0,res:G.results.slice(),stats:d?cards:cards.slice(0,2).concat([[T('yourBest'),Math.max(prev,G.score)]])}}
   const sh=$('share');sh.classList.add('hidden');$('bCopy').classList.remove('hidden');$('bCopy').textContent=T('shareBtn');
   if(d){const sq=G.results.map(n=>n>=6?'🟨':n>=5?'🟧':n>=4?'🟦':'⬜').join('');
-    sh.textContent=T('share')(today(),G.score,G.best.w.toUpperCase())+'\n'+sq+'\nhttps://zigza.app'}
-  else sh.textContent=T('shareLv')(G.level,G.score,(G.best.w||'—').toUpperCase())+'\nhttps://zigza.app';
+    const dd=today().split('-');sh.textContent=T('share')(dd[2]+'/'+dd[1],G.score,(G.best.w||'—').toUpperCase(),G.best.p)+'\n'+sq+'\n'+T('beat')+' https://zigza.app'}
+  else sh.textContent=T('shareLv')(G.level,G.score,(G.best.w||'—').toUpperCase(),G.best.p)+' https://zigza.app';
   const nx=$('oNext');nx.classList.toggle('hidden',!d);clearInterval(nx._t);
   if(d){const upd=()=>{const n=new Date(),m=new Date(n.getFullYear(),n.getMonth(),n.getDate()+1)-n,h=Math.floor(m/3600000),mi=Math.floor(m%3600000/60000);nx.textContent=T('nextDaily')(h,mi)};upd();nx._t=setInterval(upd,30000)}
   const cf=$('oConf');cf.innerHTML='';
@@ -832,7 +918,7 @@ $('bTutGo').onclick=()=>{$('tutDone').classList.add('hidden');last=performance.n
 $('bLevels').onclick=()=>newGame('levels');
 $('bDaily').onclick=()=>newGame('daily');
 $('bAgain').onclick=()=>newGame('levels');$('bDaily2').onclick=()=>newGame('daily');
-$('bCopy').onclick=async()=>{const t=$('share').textContent;const CapShare=window.Capacitor&&window.Capacitor.Plugins&&window.Capacitor.Plugins.Share;if(CapShare){try{await CapShare.share({text:t,dialogTitle:T('shareBtn')});return}catch(e){return}}if(navigator.share){try{await navigator.share({text:t});return}catch(e){if(e&&e.name==='AbortError')return}}try{await navigator.clipboard.writeText(t);$('bCopy').textContent=T('copied')}catch(e){$('share').classList.remove('hidden');$('bCopy').textContent=T('copyHand')}};
+$('bCopy').onclick=shareResult;
 // taller de animaciones
 const DEF={fall:.5,bo:3,sq:.06,pin:.32,bdur:.45,out:.3,puffs:10,pdur:.55,pop:1,spread:.65,stagger:45};
 const SL=[['fall','Caída (s)',.15,1.5,.05],['bo','Altura rebote',0,30,1],['sq','Aplastado',0,.3,.01],['bdur','Duración rebote (s)',.2,1.5,.05],
