@@ -802,8 +802,8 @@ function end(kind){
   {const dd=today().split('-');G.shareInfo={d,date:dd[2]+'/'+dd[1],level:G.level,score:G.score,w:G.best.w||'',p:G.best.p||0,res:G.results.slice(),stats:d?cards:cards.slice(0,2).concat([[T('yourBest'),Math.max(prev,G.score)]])}}
   const sh=$('share');sh.classList.add('hidden');$('bCopy').classList.remove('hidden');$('bCopy').textContent=T('shareBtn');
   if(d){const sq=G.results.map(n=>n>=6?'🟨':n>=5?'🟧':n>=4?'🟦':'⬜').join('');
-    const dd=today().split('-');sh.textContent=T('share')(dd[2]+'/'+dd[1],G.score,(G.best.w||'—').toUpperCase(),G.best.p)+'\n'+sq+'\n'+T('beat')+' https://zigza.app'}
-  else sh.textContent=T('shareLv')(G.level,G.score,(G.best.w||'—').toUpperCase(),G.best.p)+' https://zigza.app';
+    const dd=today().split('-');sh.textContent=T('share')(dd[2]+'/'+dd[1],G.score,(G.best.w||'—').toUpperCase(),G.best.p)+'\n'+sq+'\n'+T('beat')+' https://www.zigza.app'}
+  else sh.textContent=T('shareLv')(G.level,G.score,(G.best.w||'—').toUpperCase(),G.best.p)+' https://www.zigza.app';
   const nx=$('oNext');nx.classList.toggle('hidden',!d);clearInterval(nx._t);
   if(d){const upd=()=>{const n=new Date(),m=new Date(n.getFullYear(),n.getMonth(),n.getDate()+1)-n,h=Math.floor(m/3600000),mi=Math.floor(m%3600000/60000);nx.textContent=T('nextDaily')(h,mi)};upd();nx._t=setInterval(upd,30000)}
   const cf=$('oConf');cf.innerHTML='';
