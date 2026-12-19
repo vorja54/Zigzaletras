@@ -1,10 +1,15 @@
-[{
-  "relation": ["delegate_permission/common.handle_all_urls"],
-  "target": {
-    "namespace": "android_app",
-    "package_name": "app.zigza.game",
-    "sha256_cert_fingerprints": [
-      "6F:35:CA:ED:0F:33:E5:81:3E:7D:1A:F3:2A:C9:36:02:F2:E3:A0:BC:88:78:F2:28:02:F8:61:A6:57:39:CC:4B"
-    ]
+[
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "app.zigza.game",
+      "sha256_cert_fingerprints": [
+        "F1:8F:15:F1:F3:EA:64:CB:F6:B4:74:BB:46:7A:67:FE:F4:F5:99:FE:BB:A2:D7:71:1D:69:3F:B2:B1:9F:3B:E2",
+        "6F:35:CA:ED:0F:33:E5:81:3E:7D:1A:F3:2A:C9:36:02:F2:E3:A0:BC:88:78:F2:28:02:F8:61:A6:57:39:CC:4B"
+      ]
+    }
   }
-}]
+]
