@@ -3,17 +3,13 @@ on:
   workflow_dispatch:
   push:
     branches: ["claude/project-thread-t63236"]
-    paths: [".github/workflows/ios.yml", "ios/**", "package.json", "package-lock.json"]
+    paths: [".github/workflows/ios.yml", "ios/**", "www/**", "package.json", "package-lock.json"]
 permissions:
   contents: read
 jobs:
   build:
-    # macos-26 (Xcode 26) va de reserva: a veces no hay máquinas xcode-27 libres
-    strategy:
-      fail-fast: false
-      matrix:
-        maquina: [xcode-27, macos-26]
-    runs-on: ${{ matrix.maquina }}
+    # macos-26 (Xcode 26) vale para subir a la App Store; las máquinas xcode-27 a menudo no están libres
+    runs-on: macos-26
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@v5
@@ -41,7 +37,7 @@ jobs:
           xcrun simctl boot "$UDID"
           xcrun simctl bootstatus "$UDID" -b
           xcrun simctl install "$UDID" "$RUNNER_TEMP/sim/Build/Products/Debug-iphonesimulator/App.app"
-          xcrun simctl launch "$UDID" app.zigza.game
+          xcrun simctl launch "$UDID" app.zigza.game -AppleLanguages "(es)" -AppleLocale es_ES
           sleep 30
           mkdir -p capturas
           xcrun simctl io "$UDID" screenshot capturas/inicio.png
@@ -49,6 +45,6 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: ios-capturas-${{ matrix.maquina }}
+          name: ios-capturas
           path: capturas/
           if-no-files-found: ignore
