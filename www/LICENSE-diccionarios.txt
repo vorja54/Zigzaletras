@@ -12,12 +12,15 @@ words-pt.txt  Generada a partir de los diccionarios Hunspell de portugués
               (pt-BR de VERO/LibreOffice, licencia LGPL-3.0 o MPL-2.0; pt-PT
               de Natura/LibreOffice, licencia GPL-2.0, LGPL-2.1 o MPL-1.1).
               Usada bajo MPL. Fuente: https://github.com/wooorm/dictionaries
-words-it.txt  Generada a partir del diccionario Hunspell it_IT
-              (LibreOffice), licencia GPL-3.0.
-              Fuente: https://github.com/wooorm/dictionaries/tree/main/dictionaries/it
-words-de.txt  Generada a partir del diccionario Hunspell de_DE (igerman98,
-              Björn Jacke), licencia GPL-2.0 o GPL-3.0.
-              Fuente: https://github.com/wooorm/dictionaries/tree/main/dictionaries/de
+words-it.txt  Lista propia de Zigzaletras. Parte de las palabras que aparecen en
+              las frases italianas de Mozilla Common Voice (dominio público,
+              CC0), completadas con conjugaciones regulares y con palabras
+              escritas a mano. No usa ningún otro diccionario italiano.
+              Fuente: https://github.com/common-voice/common-voice
+              Programa y añadidos: tools/lista-it.py y tools/extra-it.txt
+words-de.txt  Lista alemana para juegos de palabras de Markus Enzenberger y
+              colaboradores (Tanglet), dominio público (CC0).
+              Fuente: https://github.com/enz/german-wordlist
 
 Proceso: expansión de afijos, minúsculas, sin acentos (ß -> ss, ç -> c),
 solo palabras de 3 a 9 letras. En portugués, las formas de pt-BR se limitan
