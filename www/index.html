@@ -146,8 +146,14 @@ button:active:not(:disabled){translate:0 2px;box-shadow:0 2px 0 var(--pink2)}
 @media(prefers-reduced-motion:reduce){#rain{animation:none}.t{transition:none}.t.pin span,.t.out span,.t.land span,.smoke i,.smoke b{animation-duration:.01s}}
 #lab{display:none!important}
 #lvlBanner{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none;z-index:8}
-#lvlBanner>div{font:400 60px/1 "Lilita One",sans-serif;color:var(--gold);text-shadow:0 5px 0 #b8901a,0 10px 22px rgba(0,0,0,.5);text-align:center;background:color-mix(in srgb,var(--ink) 82%,transparent);padding:18px 26px 16px;border-radius:28px;box-shadow:0 10px 30px rgba(0,0,0,.45);animation:lvlpop var(--lvld,2.2s) cubic-bezier(.3,1.3,.5,1) both;-webkit-text-stroke:2px var(--ink)}
-#lvlBanner small{display:block;margin-top:8px;font-size:30px;color:#fff;text-shadow:0 4px 0 var(--pink2),0 8px 16px rgba(0,0,0,.4);-webkit-text-stroke:0}
+#lvlBanner>.lcard{box-sizing:border-box;width:346px;padding:20px 16px;display:flex;flex-direction:column;align-items:center;gap:14px;border-radius:28px;background:linear-gradient(var(--w1),var(--w2));box-shadow:0 0 0 5px #fff,0 14px 30px rgba(0,0,0,.45);color:#fff;text-align:center;animation:lcin var(--lvld,2.6s) both}
+@keyframes lcin{0%{transform:scale(.3);opacity:0}12%{transform:none;opacity:1}88%{transform:none;opacity:1}100%{transform:translateY(-22px);opacity:0}}
+.lcard .ttl{font:400 50px/1 "Lilita One",sans-serif;color:var(--gold);text-shadow:0 4px 0 rgba(0,0,0,.3);white-space:nowrap}
+.lcard .path{position:relative;width:310px;height:90px}.lcard svg{position:absolute;inset:0;width:310px;height:90px;overflow:visible}.lcard .go{stroke-dasharray:100;animation:lcgo .6s ease-out .4s both}@keyframes lcgo{0%{stroke-dashoffset:60}100%{stroke-dashoffset:0}}
+.lcard .path img{position:absolute;left:276px;top:-12px;width:46px;height:46px;filter:drop-shadow(0 3px 3px rgba(0,0,0,.35))}
+.lcard .nd{position:absolute;width:44px;height:44px;border-radius:36%;display:grid;place-items:center;font:400 23px/1 "Lilita One",sans-serif;background:color-mix(in srgb,var(--w2) 70%,#000);color:rgba(255,255,255,.65)}.lcard .nd.dn{background:#fff;color:var(--ink);box-shadow:0 4px 0 rgba(13,27,74,.35)}.lcard .nd.cur{background:var(--gold);color:var(--ink);z-index:2;box-shadow:0 0 0 4px #fff,0 8px 0 3px #b8901a;scale:1.22;animation:lccur .5s cubic-bezier(.3,1.7,.5,1) .85s both}@keyframes lccur{0%{transform:scale(.6)}100%{transform:none}}
+.lcard .oplus{display:inline-flex;align-items:center;gap:7px;background:#fff;color:var(--ink);border-radius:999px;padding:5px 16px 5px 9px;font:400 24px/1.1 "Lilita One",sans-serif;box-shadow:0 4px 0 rgba(13,27,74,.28);animation:lcpop .45s cubic-bezier(.3,1.6,.5,1) .55s both}.lcard .oplus img{width:28px;height:28px}@keyframes lcpop{0%{transform:scale(0)}100%{transform:none}}
+.lcard .onew{display:flex;align-items:center;gap:12px;background:rgba(0,0,0,.26);border-radius:18px;padding:9px 18px 10px 12px;text-align:left;font:400 21px/1.1 "Lilita One",sans-serif;animation:lcpop .45s cubic-bezier(.3,1.6,.5,1) .85s both}.lcard .onew small{display:block;font:800 13px/1.2 Nunito,sans-serif;color:var(--gold);margin-bottom:2px}.lcard .onew .t{position:relative;width:44px;height:44px;padding:0;flex:none}.lcard .onew .t span{font-size:24px}
 @keyframes lvlpop{0%{transform:scale(.2) rotate(-10deg);opacity:0}16%{transform:scale(1.15) rotate(4deg);opacity:1}28%{transform:scale(.96) rotate(-1deg)}38%{transform:scale(1) rotate(0)}82%{transform:scale(1);opacity:1}100%{transform:scale(1.08) translateY(-24px);opacity:0}}
 .hud .side.bump{animation:bump .9s cubic-bezier(.3,1.4,.5,1)}
 @keyframes bump{0%{transform:scale(1)}25%{transform:scale(1.22);background:var(--gold);color:var(--ink);box-shadow:0 0 0 4px rgba(255,210,63,.35),0 0 24px rgba(255,210,63,.7)}60%{background:var(--gold);color:var(--ink)}100%{transform:none}}
@@ -658,12 +664,20 @@ function worldCard(wi,foot){const W=WORLDS[wi],n=T('wN')[wi],rule=T('wR')[wi];
 // Tarjeta del primer mundo al empezar una partida por niveles. El reloj espera y un toque en el tablero la quita.
 function worldIntro(){const bn=$('lvlBanner');G.intro=false;G.introOn=true;bn.innerHTML=worldCard(0,T('lvl')(1));clearTimeout(bn._t);bn._t=setTimeout(endIntro,3650)}
 function endIntro(){if(!G||!G.introOn)return;G.introOn=false;clearTimeout($('lvlBanner')._t);$('lvlBanner').innerHTML=''}
+// Cartel de subida de nivel: camino en zigzag por los 5 niveles del mundo, con el mundo siguiente al final.
+const PATH_X=[0,58,116,174,232],PATH_Y=[34,0,34,0,34];
+function levelCard(lv){
+  const step=(lv-1)%5,first=lv-step,wi=Math.floor((lv-1)/5)%WORLDS.length,W=WORLDS[wi],next=WORLDS[(wi+1)%WORLDS.length],nt=UNLOCK[lv];
+  const pts=PATH_X.map((x,i)=>`${x+22},${PATH_Y[i]+24}`),line='fill="none" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"';
+  const nodes=PATH_X.map((x,i)=>`<div class="nd ${i<step?'dn':i===step?'cur':''}" style="left:${x}px;top:${PATH_Y[i]}px">${first+i}</div>`).join('');
+  const tile=nt?`<div class="onew"><div class="t ${nt}"><span>${nt==='wild'?'':'A<sub>1</sub>'}</span></div><div><small>${T('newTile')}</small>${T('tile_'+nt).replace(/^[^\p{L}]+/u,'')}</div></div>`:'';
+  return `<div class="lcard" style="--w1:${W.b1||W.c1};--w2:${W.b2||W.c2};zoom:${Math.min(1,board.clientWidth/362).toFixed(3)}"><div class="ttl">${T('lvl')(lv).toUpperCase()}</div><div class="path"><svg viewBox="0 0 310 90"><polyline points="${pts.join(' ')} 288,24" ${line} stroke="rgba(255,255,255,.35)" stroke-dasharray="1 13"/><polyline class="go" pathLength="100" points="${pts.slice(0,step+1).join(' ')}" ${line} stroke="#ffd23f"/></svg>${nodes}<img src="img/w_${next.ic}.png" alt=""></div><div class="oplus"><img src="img/clock.png" alt="">+${LEVEL_BONUS} s</div>${tile}</div>`}
 function levelFx(){
-  const bn=$('lvlBanner'),nt=UNLOCK[G.level],nw=G.mode==='levels'&&(G.level-1)%5===0,wi=Math.floor((G.level-1)/5)%WORLDS.length,long=nt||nw;bn.style.setProperty('--lvld',nw?'3.6s':nt?'3s':'2.2s');bn.innerHTML=`<div>${nw?`<small style="font-size:22px;margin:0 0 10px;color:#fff">🌍 ${T('world').toUpperCase()} ${wi+1} · ${T('wN')[wi].toUpperCase()}</small>`:''}${T('lvl')(G.level).toUpperCase()}<small>+${LEVEL_BONUS} s</small>${nw&&T('wR')[wi]?`<small style="font-size:19px;margin-top:12px;color:var(--gold)">${T('wR')[wi]}</small>`:''}${nt?`<small style="font-size:20px;margin-top:12px;color:var(--gold)">${T('newTile')} ${T('tile_'+nt)}</small>`:''}</div>`;
-  if(nw)bn.innerHTML=worldCard(wi,`${T('lvl')(G.level)} · +${LEVEL_BONUS} s`);
+  const bn=$('lvlBanner'),nw=(G.level-1)%5===0,ms=nw?3600:UNLOCK[G.level]?3200:2600;bn.style.setProperty('--lvld',ms+'ms');
+  bn.innerHTML=nw?worldCard(Math.floor((G.level-1)/5)%WORLDS.length,`${T('lvl')(G.level)} · +${LEVEL_BONUS} s`):levelCard(G.level);
   ['hLvlBox','hTgtBox'].forEach(id=>{const e=$(id);e.classList.remove('bump');void e.offsetWidth;e.classList.add('bump');setTimeout(()=>e.classList.remove('bump'),950)});
   board.classList.remove('flash');void board.offsetWidth;board.classList.add('flash');
-  confetti();clearTimeout(bn._t);bn._t=setTimeout(()=>bn.innerHTML='',nw?3650:nt?3000:2250);
+  confetti();clearTimeout(bn._t);bn._t=setTimeout(()=>bn.innerHTML='',ms+50);
 }
 function fxTick(now){
   const dt=Math.min(.05,(now-fxLast)/1000);fxLast=now;
