@@ -653,9 +653,14 @@ async function shareResult(){const t=$('share').textContent,P=window.Capacitor&&
   if(navigator.share){try{await navigator.share({text:t});return}catch(e){if(e&&e.name==='AbortError')return}}
   try{await navigator.clipboard.writeText(t);$('bCopy').textContent=T('copied')}catch(e){$('share').classList.remove('hidden');$('bCopy').textContent=T('copyHand')}}
 window.__card=shareCard;
+function worldCard(wi,foot){const W=WORLDS[wi],n=T('wN')[wi],rule=T('wR')[wi];
+  return `<div class="wcard" style="--w1:${W.b1||W.c1};--w2:${W.b2||W.c2}"><img src="img/w_${W.ic}.png" alt=""><div class="k">${T('world').toUpperCase()} ${wi+1}</div><div class="w"${n.length>7?` style="font-size:${Math.max(22,Math.round(230/n.length))}px"`:''}>${n.toUpperCase()}</div>${rule?`<div class="r">${rule}</div>`:''}<div class="l">${foot}</div></div>`}
+// Tarjeta del primer mundo al empezar una partida por niveles. El reloj espera y un toque en el tablero la quita.
+function worldIntro(){const bn=$('lvlBanner');G.intro=false;G.introOn=true;bn.innerHTML=worldCard(0,T('lvl')(1));clearTimeout(bn._t);bn._t=setTimeout(endIntro,3650)}
+function endIntro(){if(!G||!G.introOn)return;G.introOn=false;clearTimeout($('lvlBanner')._t);$('lvlBanner').innerHTML=''}
 function levelFx(){
   const bn=$('lvlBanner'),nt=UNLOCK[G.level],nw=G.mode==='levels'&&(G.level-1)%5===0,wi=Math.floor((G.level-1)/5)%WORLDS.length,long=nt||nw;bn.style.setProperty('--lvld',nw?'3.6s':nt?'3s':'2.2s');bn.innerHTML=`<div>${nw?`<small style="font-size:22px;margin:0 0 10px;color:#fff">🌍 ${T('world').toUpperCase()} ${wi+1} · ${T('wN')[wi].toUpperCase()}</small>`:''}${T('lvl')(G.level).toUpperCase()}<small>+${LEVEL_BONUS} s</small>${nw&&T('wR')[wi]?`<small style="font-size:19px;margin-top:12px;color:var(--gold)">${T('wR')[wi]}</small>`:''}${nt?`<small style="font-size:20px;margin-top:12px;color:var(--gold)">${T('newTile')} ${T('tile_'+nt)}</small>`:''}</div>`;
-  if(nw){const W=WORLDS[wi];bn.innerHTML=`<div class="wcard" style="--w1:${W.b1||W.c1};--w2:${W.b2||W.c2}"><img src="img/w_${W.ic}.png" alt=""><div class="k">${T('world').toUpperCase()} ${wi+1}</div><div class="w"${T('wN')[wi].length>7?' style="font-size:'+Math.max(22,Math.round(230/T('wN')[wi].length))+'px"':''}>${T('wN')[wi].toUpperCase()}</div>${T('wR')[wi]?`<div class="r">${T('wR')[wi]}</div>`:''}<div class="l">${T('lvl')(G.level)} · +${LEVEL_BONUS} s</div></div>`}
+  if(nw)bn.innerHTML=worldCard(wi,`${T('lvl')(G.level)} · +${LEVEL_BONUS} s`);
   ['hLvlBox','hTgtBox'].forEach(id=>{const e=$(id);e.classList.remove('bump');void e.offsetWidth;e.classList.add('bump');setTimeout(()=>e.classList.remove('bump'),950)});
   board.classList.remove('flash');void board.offsetWidth;board.classList.add('flash');
   confetti();clearTimeout(bn._t);bn._t=setTimeout(()=>bn.innerHTML='',nw?3650:nt?3000:2250);
@@ -683,7 +688,7 @@ function newGame(mode,next){
   const lvl=1,score=0;
   G={mode,level:lvl,score,levelStart:score,cols:[],path:[],used:new Map(),best:{w:'',p:0},results:[],shuffles:1,
      rng:mode==='daily'?mulberry(hash('aguacero-sopa'+(LANG==='es'?'':LANG)+today())):Math.random};
-  G.left=mode==='daily'?DAILY_N:0;G.time=START_T;G.speed=1;G.target=mode==='daily'?null:100;G.prevTarget=0;G.over=false;G.started=false;G.paused=false;G.combo=0;G.lastOk=0;G.forceClock=0;G.maxCombo=0;G.wIdx=0;G.grav='down';G.freeze=0;
+  G.left=mode==='daily'?DAILY_N:0;G.time=START_T;G.speed=1;G.target=mode==='daily'?null:100;G.prevTarget=0;G.over=false;G.started=false;G.paused=false;G.combo=0;G.lastOk=0;G.forceClock=0;G.maxCombo=0;G.wIdx=0;G.grav='down';G.freeze=0;G.intro=mode==='levels';G.introOn=false;clearTimeout($('lvlBanner')._t);$('lvlBanner').innerHTML='';
   last=performance.now();cancelAnimationFrame(raf);raf=requestAnimationFrame(tick);
   if(typeof updDaily==='function'&&DICT)updDaily();
   for(let c=0;c<COLS;c++)G.cols[c]=[];G.init=true;
@@ -692,14 +697,15 @@ function newGame(mode,next){
   requestAnimationFrame(()=>G.cols.flat().forEach(place));
   ['over','pause'].forEach(p=>$(p).classList.add('hidden'));
   document.body.classList.toggle('dailyMode',mode==='daily');if(mode==='daily')setTimeout(maybeDTip,0);
-  hud();drawPath();show(mode==='daily'?T('daily'):T('lvl')(lvl));
+  hud();drawPath();if(mode==='daily')show(T('daily'));
 }
 let raf=0,last=0;
 const resetClock=()=>{last=performance.now()};
 function tick(now){
   const dt=Math.min(.1,(now-last)/1000);last=now;
   if(G.over)return;
-  if(!document.hidden&&G.started&&!G.paused&&!G.tut&&!modalOpen()){if(G.mode!=='daily'){if(G.freeze>0)G.freeze=Math.max(0,G.freeze-dt);else G.time-=dt*G.speed}if(!G.busy&&!drag){G.idle=(G.idle||0)+dt;if(G.idle>=HINT_T&&!G.hint)showHint()}}
+  if(G.intro&&DICT&&!document.hidden&&!G.tut&&!G.paused&&!modalOpen()&&(G.started||store.get('tut')))worldIntro();
+  if(!document.hidden&&G.started&&!G.paused&&!G.introOn&&!G.tut&&!modalOpen()){if(G.mode!=='daily'){if(G.freeze>0)G.freeze=Math.max(0,G.freeze-dt);else G.time-=dt*G.speed}if(!G.busy&&!drag){G.idle=(G.idle||0)+dt;if(G.idle>=HINT_T&&!G.hint)showHint()}}
   if(G.time<=0){G.time=0;hudTime();if(G.busy){raf=requestAnimationFrame(tick);return}return end(G.mode==='daily'?'daily':'lose')}
   hudTime();raf=requestAnimationFrame(tick);
 }
@@ -742,6 +748,7 @@ function tileAt(e,strict){
 let drag=false,moved=false,tapSubmit=false;
 board.addEventListener('pointerdown',e=>{
   if(!G||G.busy||G.over||!DICT||!$('over').classList.contains('hidden')||modalOpen())return;
+  endIntro();
   if(!G.started){G.started=true;resetClock();if(IS_WEB&&G.mode==='levels')store.set('webLv:'+today(),(store.get('webLv:'+today())||0)+1);if(G.mode==='daily'){store.set('dailyPlayed:'+LANG+':'+today(),1);updDaily()}}
   const t=tileAt(e);if(!t)return;
   try{board.setPointerCapture(e.pointerId)}catch(_){}
@@ -774,7 +781,7 @@ function submit(){
   if(w.length<3)return fail(T('min3'));
   if(w.includes('*'))return fail(T('notWord'));
   if(!DICT.has(w))return fail(T('notWord'));
-  if(G.tut){G.tut=null;store.set('tut',1);board.classList.remove('tut');G.cols.flat().forEach(t=>t.el.classList.remove('tg'));$('hand')&&$('hand').remove();setTimeout(()=>$('tutDone').classList.remove('hidden'),1000)}
+  if(G.tut){G.tut=null;G.intro=false;store.set('tut',1);board.classList.remove('tut');G.cols.flat().forEach(t=>t.el.classList.remove('tg'));$('hand')&&$('hand').remove();setTimeout(()=>$('tutDone').classList.remove('hidden'),1000)}
   {const k=[...new Set(G.path.map(t=>t.sp||(t.gold?'gold':null)).filter(Boolean))].filter(k=>!store.get('seen:'+k));if(k.length)setTimeout(()=>spTip(k),1100)}
   const now=performance.now();G.combo=(G.mode!=='daily'&&G.lastOk&&now-G.lastOk<COMBO_WIN)?Math.min(G.combo+1,COMBO_M.length-1):0;if(G.mode==='daily')G.left--;G.lastOk=now;
   const mult=COMBO_M[G.combo];G.maxCombo=Math.max(G.maxCombo||0,G.combo);
@@ -1025,7 +1032,7 @@ const DT_IC=["<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" s
 function showDTip(){const a=L.t.dTip;if(!a)return;$('dTipP').textContent=T('daily').toUpperCase();$('dTipH').textContent=a[0];$('dTipR').innerHTML=a.slice(1).map((t,i)=>`<div class="drow"><span class="di">${DT_IC[i]}</span><span>${t}</span></div>`).join('');$('start').classList.add('hidden');$('dTip').classList.remove('hidden')}
 function maybeDTip(){if(store.get('seen:daily')||store.get('dailyPlayed:'+LANG+':'+today())!=null)return;showDTip()}
 $('bDTip').onclick=()=>{store.set('seen:daily',1);$('dTip').classList.add('hidden');last=performance.now()};
-$('bTutGo').onclick=()=>{$('tutDone').classList.add('hidden');last=performance.now()};$('bSpOk').onclick=()=>{$('spTip').classList.add('hidden');last=performance.now()};
+$('bTutGo').onclick=()=>{$('tutDone').classList.add('hidden');last=performance.now();if(G&&!G.over)G.intro=true};$('bSpOk').onclick=()=>{$('spTip').classList.add('hidden');last=performance.now()};
 $('bLevels').onclick=()=>newGame('levels');
 $('bDaily').onclick=()=>{if(store.get('dailyPlayed:'+LANG+':'+today())!=null&&!(G&&G.mode==='daily'&&!G.over))viewDaily();else newGame('daily')};
 $('bAgain').onclick=()=>{if(VIEW&&G&&G.started&&!G.over&&!IS_WEB){closeView();return}VIEW=false;newGame('levels')};$('bDaily2').onclick=()=>newGame('daily');
