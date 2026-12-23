@@ -3,6 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>
+// iPhone: la app ocupa toda la pantalla; las variables --st/--sb apartan el contenido de la cámara y de la barra inferior
+if(window.Capacitor&&window.Capacitor.getPlatform&&window.Capacitor.getPlatform()==='ios'){document.documentElement.classList.add('ios');document.querySelector('meta[name=viewport]').content+=', viewport-fit=cover'}
+</script>
 <title>Zigzaletras</title>
 <meta name="claude:search" content="Zigzaletras es un juego de palabras en español: una cuadrícula de letras en la que unes letras vecinas para formar palabras; las letras usadas desaparecen y las de arriba caen como lluvia, así que el tablero cambia en cada jugada. Tiene niveles con objetivo de puntos y un reto diario igual para todos con resultado para compartir. Estilo cielo azul cobalto, gotas blancas y doradas.">
 <meta name="description" content="Une letras vecinas, forma palabras y mira cómo cae el tablero. Reto del día gratis.">
@@ -205,6 +209,13 @@ body:has(#over:not(.hidden)) .gear.l{z-index:31;background:rgba(255,255,255,.22)
 .dPillT{display:inline-block;background:#ff4fa3;color:#fff;font:800 14px Nunito;letter-spacing:.06em;padding:5px 14px;border-radius:999px}
 #dTip>div{text-align:center}.drows{display:flex;flex-direction:column;gap:8px;text-align:left}.drow{display:flex;gap:12px;align-items:center;background:rgba(255,255,255,.09);border-radius:16px;padding:10px 14px;font-size:16px;line-height:1.3}.drow b{color:#5ec8ff}.di{width:26px;height:26px;flex:none;color:#ff4fa3}.di svg{width:100%;height:100%}
 body.dailyMode .hud{grid-template-columns:1fr}body.dailyMode .hud .side,body.dailyMode #hTimeBox{display:none}#dProg{display:none}body.dailyMode #dProg{display:block;text-align:center;margin-top:6px}#dProg .dots{display:flex;gap:4px;justify-content:center}#dProg i{width:15px;height:15px;border-radius:5px;box-shadow:inset 0 0 0 2px rgba(255,255,255,.35)}#dProg i.on{box-shadow:none}#dProg i.nw{animation:dpop .35s ease-out}#dProg p{margin:6px 0 0;font:800 15px Nunito,sans-serif;color:rgba(255,255,255,.85)}#dProg p b{color:#fff;font:400 18px 'Lilita One',sans-serif;letter-spacing:.5px}#dProg p span{color:var(--gold)}@keyframes dpop{0%{transform:scale(.3)}70%{transform:scale(1.25)}100%{transform:scale(1)}}
+html.ios{--st:env(safe-area-inset-top,0px);--sb:env(safe-area-inset-bottom,0px)}
+html.ios .wrap{padding-top:calc(8px + var(--st));padding-bottom:max(24px,var(--sb))}
+html.ios .wrap #board{width:min(100%,calc((100dvh - 340px - var(--st) - var(--sb)) * .875))}
+@media (min-height:760px){html.ios .wrap #board{width:min(100%,calc((100dvh - 394px - var(--st) - var(--sb)) * .875))}}
+html.ios .panel.modal{padding-top:calc(12px + var(--st));padding-bottom:calc(12px + var(--sb))}
+html.ios #over>div{max-height:calc(100dvh - 24px - var(--st) - var(--sb))}
+html.ios #bExit{display:none}
 </style>
 </head>
 <body>
