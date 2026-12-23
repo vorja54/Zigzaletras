@@ -176,7 +176,9 @@ button:active:not(:disabled){translate:0 2px;box-shadow:0 2px 0 var(--pink2)}
 .t.pull{z-index:4}.t.pull span{box-shadow:0 0 0 3px #ff5a7a;animation:jig .26s linear}@keyframes jig{25%{translate:-3px 0}75%{translate:3px 0}}
 body.dailyMode #legend>div.lv{display:none}
 .t.void{pointer-events:none}.t.void span{background:rgba(0,0,0,.2);box-shadow:inset 0 4px 8px rgba(0,0,0,.35)}
-.t.stone span{background:linear-gradient(#b9b3c6,#7a7490) ;box-shadow:inset 0 0 0 3px rgba(255,255,255,.25),0 var(--tdep) 0 #4b4660}.t.stone span::after{content:"";position:absolute;inset:14%;background:url(img/rock.png) no-repeat center/contain}
+.t.stone span{background:#8a8399;border-radius:38% 44% 36% 46%/42% 36% 46% 38%;box-shadow:inset -6px -8px 0 rgba(0,0,0,.25),inset 6px 6px 0 rgba(255,255,255,.3),0 var(--tdep) 0 #4b4660}.t.stone span::after{content:"";position:absolute;inset:8%;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M18 8 L34 30 L28 46 L44 58 L40 80 M34 30 L54 26 L66 10 M44 58 L66 62 L84 50 M66 62 L72 86' fill='none' stroke='%23463f57' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat center/contain;opacity:.7}
+#lvlBanner>div.wcard{font:400 16px/1.2 Nunito,sans-serif;-webkit-text-stroke:0;text-shadow:none;width:min(260px,74%);padding:16px 14px 16px;border-radius:26px;background:linear-gradient(var(--w1),var(--w2));box-shadow:0 0 0 5px #fff,0 14px 30px rgba(0,0,0,.45);text-align:center;color:#fff;animation:lvlpop 3.6s cubic-bezier(.3,1.3,.5,1) both}
+.wcard img{width:84px;height:84px;margin-top:-58px;filter:drop-shadow(0 6px 6px rgba(0,0,0,.35))}.wcard .k{font:800 13px Nunito,sans-serif;letter-spacing:2px;opacity:.9}.wcard .w{font:400 42px/1 "Lilita One",sans-serif;text-shadow:0 4px 0 rgba(0,0,0,.25)}.wcard .r{margin-top:10px;background:#fff;color:var(--w2);border-radius:999px;padding:6px 10px;font:800 14px/1.2 Nunito,sans-serif}.wcard .l{margin-top:10px;font:400 18px "Lilita One",sans-serif;color:var(--gold);text-shadow:0 2px 0 rgba(0,0,0,.3)}
 #board{transition:background .6s}#board.wflash{animation:wflash .9s ease-out}@keyframes wflash{0%{filter:brightness(2.2) saturate(.4)}100%{filter:none}}
 @keyframes beat{0%,100%{transform:scale(1)}12%{transform:scale(1.14)}24%{transform:scale(1)}36%{transform:scale(1.09)}50%{transform:scale(1)}}
 #hTgtBox{position:relative;overflow:hidden}body.dailyMode #legend>div:first-child,body.dailyMode #pills>span:nth-child(n+2){display:none}body:not(.web) .webOnly{display:none!important}.playBox{margin-top:12px}.playBox p{margin:0 0 8px;font-size:14px;opacity:.85}.playBox a,.playBox span.pb{display:inline-flex;align-items:center;gap:10px;background:#0d0d12;color:#fff;border:2px solid rgba(255,255,255,.35);border-radius:14px;padding:8px 18px;font:800 15px Nunito,sans-serif;text-decoration:none}.playBox svg{width:24px;height:24px}#word.idle{text-align:center;padding:0 10px}#board.tut .t:not(.tg){opacity:.3}#board.tut .t.tg span{animation:tgp 1s ease-in-out infinite}@keyframes tgp{50%{transform:scale(1.1)}}#hand{position:absolute;z-index:6;font-size:46px;line-height:1;pointer-events:none;margin:-8px 0 0 -14px;animation:handmv 2.4s ease-in-out infinite;filter:drop-shadow(0 4px 4px rgba(0,0,0,.4))}@keyframes handmv{0%{left:var(--x0);opacity:0}12%{left:var(--x0);opacity:1}72%{left:var(--x1);opacity:1}90%,100%{left:var(--x1);opacity:0}}#dPill{display:none;margin:2px auto -2px;width:max-content;background:#ff4fa3;color:#fff;font:400 15px/1.3 'Lilita One',sans-serif;letter-spacing:1px;text-transform:uppercase;padding:3px 14px;border-radius:999px;box-shadow:0 3px 0 #c2186f}body.dailyMode #dPill{display:block}body.dailyMode #hRec{display:none}body.dailyMode #board{background:linear-gradient(#5ec8ff,#2a7de1)!important}#hRec{margin-top:7px;font:800 13px Nunito,sans-serif;color:rgba(255,255,255,.8);white-space:nowrap;min-height:17px}#hRec b{color:var(--pink)}#hRec i{font-style:normal;color:var(--gold)}
@@ -477,7 +479,7 @@ async function loadDict(){
 const UNLOCK={1:'clock',2:'bomb',3:'wild',4:'ice',5:'mag'},ICE_T=20,CLOCK_T=5,COMBO_WIN=4000,COMBO_M=[1,1.5,2,3];
 function unlocked(){return G.mode==='daily'?['clock','bomb','wild']:Object.entries(UNLOCK).filter(([l])=>G.level>=+l).map(([,k])=>k)}
 const tv=t=>t.sp==='wild'||t.fix?0:VAL[t.ch];
-const WORLDS=[{},{grav:'side',b1:'#22c6cc',b2:'#0b7a92'},{holes:[[0,0],[6,0],[0,7],[6,7],[3,3],[3,4]],b1:'#43c46f',b2:'#13723f'},{stones:4,b1:'#ff8a3d',b2:'#b8321a'}],STONE_P=5;
+const WORLDS=[{ic:'lolli',c1:'#ff6fb5',c2:'#c2186f'},{grav:'side',b1:'#22c6cc',b2:'#0b7a92',ic:'wave'},{holes:[[0,0],[6,0],[0,7],[6,7],[3,3],[3,4]],b1:'#43c46f',b2:'#13723f',ic:'palm'},{stones:4,b1:'#ff8a3d',b2:'#b8321a',ic:'volcano'}],STONE_P=5;
 function pickLetter(){
   const all=G.cols.flat().filter(Boolean);
   const v=all.filter(t=>VOW.includes(t.ch)).length;
@@ -599,7 +601,7 @@ function spTip(ks){ks=ks.filter(k=>['clock','bomb','wild','gold','ice','mag'].in
   $('spLeg').innerHTML=ks.map(legRow).join('');
   $('spTip').classList.remove('hidden')}
 function levelPrize(){
-  if(!G||G.over)return;const u=unlocked(),kinds=['gold',...u];
+  if(!G||G.over)return;const u=unlocked().filter(k=>k!=='ice'&&k!=='mag'),kinds=['gold',...u];
   const pool=G.cols.flat().filter(t=>t&&!t.sp&&!t.gold&&!G.path.includes(t)).sort(()=>Math.random()-.5),n=3+(Math.random()<.5?1:0);
   pool.slice(0,n).forEach((t,i)=>{const k=kinds[(i+Math.floor(Math.random()*kinds.length))%kinds.length];
     if(k==='gold')t.gold=true;else{t.sp=k;if(k==='wild')t.ch='*';if(k==='clock'){const y=Math.random();t.secs=y<.25?20:y<.6?10:5}}
@@ -653,6 +655,7 @@ async function shareResult(){const t=$('share').textContent,P=window.Capacitor&&
 window.__card=shareCard;
 function levelFx(){
   const bn=$('lvlBanner'),nt=UNLOCK[G.level],nw=G.mode==='levels'&&(G.level-1)%5===0,wi=Math.floor((G.level-1)/5)%WORLDS.length,long=nt||nw;bn.style.setProperty('--lvld',nw?'3.6s':nt?'3s':'2.2s');bn.innerHTML=`<div>${nw?`<small style="font-size:22px;margin:0 0 10px;color:#fff">🌍 ${T('world').toUpperCase()} ${wi+1} · ${T('wN')[wi].toUpperCase()}</small>`:''}${T('lvl')(G.level).toUpperCase()}<small>+${LEVEL_BONUS} s</small>${nw&&T('wR')[wi]?`<small style="font-size:19px;margin-top:12px;color:var(--gold)">${T('wR')[wi]}</small>`:''}${nt?`<small style="font-size:20px;margin-top:12px;color:var(--gold)">${T('newTile')} ${T('tile_'+nt)}</small>`:''}</div>`;
+  if(nw){const W=WORLDS[wi];bn.innerHTML=`<div class="wcard" style="--w1:${W.b1||W.c1};--w2:${W.b2||W.c2}"><img src="img/w_${W.ic}.png" alt=""><div class="k">${T('world').toUpperCase()} ${wi+1}</div><div class="w"${T('wN')[wi].length>7?' style="font-size:'+Math.max(22,Math.round(230/T('wN')[wi].length))+'px"':''}>${T('wN')[wi].toUpperCase()}</div>${T('wR')[wi]?`<div class="r">${T('wR')[wi]}</div>`:''}<div class="l">${T('lvl')(G.level)} · +${LEVEL_BONUS} s</div></div>`}
   ['hLvlBox','hTgtBox'].forEach(id=>{const e=$(id);e.classList.remove('bump');void e.offsetWidth;e.classList.add('bump');setTimeout(()=>e.classList.remove('bump'),950)});
   board.classList.remove('flash');void board.offsetWidth;board.classList.add('flash');
   confetti();clearTimeout(bn._t);bn._t=setTimeout(()=>bn.innerHTML='',nw?3650:nt?3000:2250);
