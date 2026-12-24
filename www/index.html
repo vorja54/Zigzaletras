@@ -252,7 +252,7 @@ body.dailyMode .hud{grid-template-columns:1fr}body.dailyMode .hud .side,body.dai
 #recs .r3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:44px}#recs .r3>div{border-radius:18px;padding:30px 4px 10px;position:relative;color:var(--ink)}#recs .r3 img{position:absolute;left:50%;top:-30px;width:58px;margin-left:-29px;filter:drop-shadow(0 4px 3px rgba(0,0,0,.35))}#recs .r3 b{margin:1px 0}#recs .r3 .n{font-size:13px}
 @media(max-height:740px){#recs .top{padding:10px 14px 34px}#recs .mdl{width:84px;height:84px;margin:0 auto -2px}#recs .top b{font-size:36px}#recs .top b+b{font-size:19px}#recs .rib{padding:5px 8px 6px;margin-bottom:11px}#recs .rib b{font-size:36px}#recs .bd{padding-bottom:14px}#recs .wb{padding:8px 10px 3px}#recs .r3{margin-top:36px}#recs .r3>div{padding:24px 4px 7px}#recs .r3 img{width:48px;margin-left:-24px;top:-26px}#recs .r3 b{font-size:26px}}
 #oRecord{min-height:0}#oRecord::after{content:"›";margin-left:8px}#over .lvEnd h2{margin-bottom:10px}
-#over .lvEnd #oHero{margin:12px 0 10px}#over .lvEnd :is(#oStats,#oWords){display:none}#oSub{margin:0;font:800 15px/1.3 Nunito,sans-serif;opacity:.85}
+#over .lvEnd #oHero{margin:12px 0 10px}#over .lvEnd :is(#oStats,#oWords){display:none}#oHero small{display:block;font:800 13px/1.3 Nunito,sans-serif;opacity:.85;white-space:nowrap}#oHero small:empty{display:none}#oHero>div{display:flex;flex-direction:column;justify-content:center}
 #over .lvEnd #oBest{background:none;padding:0;margin:20px 0 22px;font:800 15px/1.3 Nunito,sans-serif}#over .lvEnd #oBest .n{display:flex;justify-content:center;gap:8px}#over .lvEnd #oBest .n i{font-style:normal;color:var(--pink)}
 #over .lvEnd .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}#over .two:has(#bDaily2.hidden){grid-template-columns:1fr}#over .two{display:grid;gap:8px}#over .lvEnd .two button{font-size:16px;padding-inline:6px}
 @media(max-width:380px){#oHero b{font-size:46px}#recs .hd{gap:10px}#recs .hd h2{font-size:20px}}
@@ -341,8 +341,7 @@ html.ios #bExit{display:none}
     <div class="panel modal hidden" id="over"><div>
       <h2 id="oTitle">Fin</h2>
       <button type="button" id="oRecord" class="hidden"></button>
-      <div id="oHero"><div id="oLv"><span id="oLvL"></span><b id="oLvN"></b></div><div id="oPts"><span id="oPtsL"></span><b id="oScore">0</b></div></div>
-      <p id="oSub" class="hidden"></p>
+      <div id="oHero"><div id="oLv"><span id="oLvL"></span><b id="oLvN"></b><small id="oLvR"></small></div><div id="oPts"><span id="oPtsL"></span><b id="oScore">0</b><small id="oPtsR"></small></div></div>
       <div id="oStats"></div>
       <div id="oBest"></div>
       <div id="oWords"></div>
@@ -954,7 +953,7 @@ function end(kind){
   const key=d?'daily:'+LANG+':'+today():'best:'+LANG,prev=store.get(key)||0,rec=G.score>prev&&G.score>0;if(rec)store.set(key,G.score);const pLv=store.get('bestLv:'+LANG)||0;if(!d&&G.level>pLv)store.set('bestLv:'+LANG,G.level);
   // récords batidos; sin valor anterior no se avisa (la primera partida lo batiría todo)
   const o=G.rec0,N={};if(!d&&rec&&prev)N.pts=1;if(!d&&pLv&&G.level>pLv)N.lv=1;if(o.top&&G.best.p>o.top.p)N.top=1;if(o.long&&G.long.length>o.long.length)N.long=1;if(o.chain&&G.maxChain>o.chain)N.chain=1;
-  const R={d,done:d&&G.left<=0,score:G.score,level:G.level,results:G.results.slice(),best:{w:G.best.w||'',p:G.best.p||0},used:[...G.used],maxCombo:G.maxCombo||0,prev};
+  const R={d,done:d&&G.left<=0,score:G.score,level:G.level,results:G.results.slice(),best:{w:G.best.w||'',p:G.best.p||0},used:[...G.used],maxCombo:G.maxCombo||0,prev,prevLv:pLv};
   if(d)store.set('dailyRes:'+LANG+':'+today(),R);
   VIEW=false;renderOver(R,N);
 }
@@ -970,7 +969,7 @@ function renderOver(R,N){
   const step=now=>{const k=Math.min(1,(now-t0)/900);sc.innerHTML=Math.round(Gs.score*(1-Math.pow(1-k,3)))+lbl;if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step);
   const rb=$('oRecord'),nr=Object.keys(N).length;rb.classList.toggle('hidden',!nr);rb.textContent='🏆 '+(nr>1?T('recNew')(nr):T('newRecord'));
   $('over').firstElementChild.classList.toggle('lvEnd',!d);
-  $('oSub').classList.toggle('hidden',d||!!N.pts||!prev);$('oSub').textContent=T('yourBest')+': '+prev;
+  const mine=(on,v)=>d||on||!v?'':T('yourBest')+' '+v;$('oPtsR').textContent=mine(N.pts,prev);$('oLvR').textContent=mine(N.lv,R.prevLv);
   const cm=Gs.maxCombo?'×'+String(COMBO_M[Gs.maxCombo]).replace('.',T('dec')):'—';
   const cards=d?[[T('wordsL'),Gs.results.length],[T('avgW'),Gs.results.length?Math.round(Gs.score/Gs.results.length):0]]:[[T('wordsL'),Gs.results.length],[T('comboMax'),cm],[T('yourBest'),Math.max(prev,Gs.score)]];
   $('oStats').style.gridTemplateColumns=`repeat(${cards.length},1fr)`;$('bAgain').textContent=d?T('playLevels'):T('again');updDaily();$('bDaily2').classList.toggle('hidden',d||$('bDaily').disabled);
