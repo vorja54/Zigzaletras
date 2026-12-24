@@ -202,9 +202,9 @@ body:has(#over:not(.hidden)) .gear.l{z-index:31;background:rgba(255,255,255,.22)
 #oHero.solo{grid-template-columns:1fr}
 #oHero>div{border-radius:18px;padding:10px 6px 8px;font:800 14px/1.2 Nunito,sans-serif}
 #oHero b{display:block;font:400 58px/1 "Lilita One",sans-serif;margin-top:4px}
-#oLv{background:var(--gold);color:var(--ink);box-shadow:0 4px 0 #b8901a;animation:starin .55s cubic-bezier(.3,1.6,.5,1) both .1s;transform:scale(.4);opacity:0}
+#oLv{background:rgba(255,255,255,.1);animation:starin .55s cubic-bezier(.3,1.6,.5,1) both .1s;transform:scale(.4);opacity:0}
 #oPts{background:rgba(255,255,255,.1)}
-#oPts b{color:var(--pink)}
+#oPts b{color:var(--pink)}#oLv b{color:var(--gold)}
 #oRecord{background:#c6f36b!important;color:var(--ink)!important;box-shadow:0 3px 0 #7fae2e!important}
 #bCopy{background:#ff4fa3;box-shadow:0 4px 0 #c2186f}#bDaily2{background:transparent;color:#fff;box-shadow:inset 0 0 0 3px #ff4fa3}
 @keyframes starin{to{transform:none;opacity:1}}
@@ -253,7 +253,7 @@ body.dailyMode .hud{grid-template-columns:1fr}body.dailyMode .hud .side,body.dai
 @media(max-height:740px){#recs .top{padding:10px 14px 34px}#recs .mdl{width:84px;height:84px;margin:0 auto -2px}#recs .top b{font-size:36px}#recs .top b+b{font-size:19px}#recs .rib{padding:5px 8px 6px;margin-bottom:11px}#recs .rib b{font-size:36px}#recs .bd{padding-bottom:14px}#recs .wb{padding:8px 10px 3px}#recs .r3{margin-top:36px}#recs .r3>div{padding:24px 4px 7px}#recs .r3 img{width:48px;margin-left:-24px;top:-26px}#recs .r3 b{font-size:26px}}
 #oRecord{min-height:0}#oRecord::after{content:"›";margin-left:8px}#over .lvEnd h2{margin-bottom:10px}
 #over .lvEnd #oHero{margin:12px 0 10px}#over .lvEnd :is(#oStats,#oWords){display:none}#oSub{margin:0;font:800 15px/1.3 Nunito,sans-serif;opacity:.85}
-#over .lvEnd #oBest{background:none;padding:0;margin:20px 0 22px;font:800 15px/1.3 Nunito,sans-serif}#over .lvEnd #oBest .n{display:flex;justify-content:center;gap:8px}#over .lvEnd #oBest .n i{font-style:normal;color:var(--gold)}
+#over .lvEnd #oBest{background:none;padding:0;margin:20px 0 22px;font:800 15px/1.3 Nunito,sans-serif}#over .lvEnd #oBest .n{display:flex;justify-content:center;gap:8px}#over .lvEnd #oBest .n i{font-style:normal;color:var(--pink)}
 #over .lvEnd .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}#over .two:has(#bDaily2.hidden){grid-template-columns:1fr}#over .two{display:grid;gap:8px}#over .lvEnd .two button{font-size:16px;padding-inline:6px}
 @media(max-width:380px){#oHero b{font-size:46px}#recs .hd{gap:10px}#recs .hd h2{font-size:20px}}
 html.ios{--st:env(safe-area-inset-top,0px);--sb:env(safe-area-inset-bottom,0px)}
@@ -975,7 +975,7 @@ function renderOver(R,N){
   const cards=d?[[T('wordsL'),Gs.results.length],[T('avgW'),Gs.results.length?Math.round(Gs.score/Gs.results.length):0]]:[[T('wordsL'),Gs.results.length],[T('comboMax'),cm],[T('yourBest'),Math.max(prev,Gs.score)]];
   $('oStats').style.gridTemplateColumns=`repeat(${cards.length},1fr)`;$('bAgain').textContent=d?T('playLevels'):T('again');updDaily();$('bDaily2').classList.toggle('hidden',d||$('bDaily').disabled);
   $('oStats').innerHTML=cards.map(([l,v])=>`<div>${l}<b>${v}</b></div>`).join('');
-  $('oBest').innerHTML=Gs.best.w&&!d?`<div class="n"><span>${T('bestWord')}</span><i>+${Gs.best.p}</i></div>${wordTiles(Gs.best.w,1)}`:Gs.best.w?`${T('bestWord')}<b>${Gs.best.w.toUpperCase()}<small>+${Gs.best.p}</small></b>`:'';$('oBest').classList.toggle('hidden',!Gs.best.w);
+  $('oBest').innerHTML=Gs.best.w&&!d?`<div class="n"><span>${T('bestWord')}</span><i>+${Gs.best.p}</i></div>${wordTiles(Gs.best.w)}`:Gs.best.w?`${T('bestWord')}<b>${Gs.best.w.toUpperCase()}<small>+${Gs.best.p}</small></b>`:'';$('oBest').classList.toggle('hidden',!Gs.best.w);
 
   const ws=[...Gs.used].filter(([w])=>w!==Gs.best.w).sort((a,b)=>b[1]-a[1]),MAXW=8;
   $('oWords').innerHTML=ws.slice(0,MAXW).map(([w,p])=>`<span>${w.toUpperCase()}<b>${p}</b></span>`).join('')+(ws.length>MAXW?`<i>${T('more')(ws.length-MAXW)}</i>`:'');
