@@ -16,7 +16,7 @@ Categoría: Juegos > Palabras (Google) / Juegos > Palabras + Puzle (Apple). Clas
 Zigzaletras es una sopa de letras viva. Arrastra el dedo por letras que se tocan, también en diagonal, y forma palabras de 3 letras o más. Las letras que usas desaparecen, las de arriba caen y aparecen otras nuevas: el tablero cambia con cada jugada.
 
 CONTRARRELOJ
-Empiezas con 2 minutos y cada palabra que no existe te quita 3 segundos. El tiempo solo se gana con las fichas reloj y subiendo de nivel (+20 s): no pierdas de vista las letras nuevas que caen.
+Empiezas con 2 minutos y cada palabra que no existe te quita 3 segundos. El tiempo solo se gana con las fichas reloj y subiendo de nivel (+30 s): no pierdas de vista las letras nuevas que caen.
 
 FICHAS ESPECIALES
 Cada nivel desbloquea una nueva: el reloj te da tiempo, la bomba hace explotar su fila, su columna o las dos y el comodín vale por cualquier letra.
@@ -50,7 +50,7 @@ Si pasas un rato sin acertar, una letra se ilumina para darte una pista.
 Zigzawords is a word search that comes alive. Drag your finger across touching letters, diagonals included, to make words of 3 letters or more. The letters you use vanish, the ones above drop down and new ones appear: the board changes with every move.
 
 RACE THE CLOCK
-You start with 2 minutes, and every word that doesn't exist costs you 3 seconds. You only gain time from clock tiles and by levelling up (+20 s), so keep an eye on every new letter that drops.
+You start with 2 minutes, and every word that doesn't exist costs you 3 seconds. You only gain time from clock tiles and by levelling up (+30 s), so keep an eye on every new letter that drops.
 
 SPECIAL TILES
 Each level unlocks a new one: the clock gives you time, the bomb blasts its row, its column or both and the wildcard stands for any letter.
@@ -84,7 +84,7 @@ If you go a while without a word, a letter lights up to give you a hint.
 Zigzaletras é um caça-palavras vivo. Arrasta o dedo por letras que se tocam, também na diagonal, e forma palavras de 3 letras ou mais. As letras que usas desaparecem, as de cima caem e surgem novas: o tabuleiro muda a cada jogada.
 
 CONTRA O RELÓGIO
-Começas com 2 minutos e cada palavra que não existe tira-te 3 segundos. Só ganhas tempo com as peças relógio e ao subir de nível (+20 s): não percas de vista as letras novas que caem.
+Começas com 2 minutos e cada palavra que não existe tira-te 3 segundos. Só ganhas tempo com as peças relógio e ao subir de nível (+30 s): não percas de vista as letras novas que caem.
 
 PEÇAS ESPECIAIS
 Cada nível desbloqueia uma nova: o relógio dá-te tempo, a bomba rebenta a linha, a coluna ou as duas e o curinga vale por qualquer letra.
@@ -112,7 +112,7 @@ Se passares algum tempo sem acertar, uma letra acende-se para te dar uma pista.
 Zigzaletras é um caça-palavras vivo. Deslize o dedo por letras que se tocam, também na diagonal, e forme palavras de 3 letras ou mais. As letras usadas somem, as de cima caem e surgem novas: o tabuleiro muda a cada jogada.
 
 CONTRA O RELÓGIO
-Você começa com 2 minutos e cada palavra que não existe tira 3 segundos. Só dá para ganhar tempo com as peças relógio e subindo de nível (+20 s): fique de olho em cada letra nova que cai.
+Você começa com 2 minutos e cada palavra que não existe tira 3 segundos. Só dá para ganhar tempo com as peças relógio e subindo de nível (+30 s): fique de olho em cada letra nova que cai.
 
 PEÇAS ESPECIAIS
 Cada nível desbloqueia uma nova: o relógio dá tempo, a bomba explode a linha, a coluna ou as duas e o coringa vale qualquer letra.
@@ -146,7 +146,7 @@ Se ficar um tempo sem acertar, uma letra acende para dar uma dica.
 Zigzamots, ce sont des mots mêlés vivants. Glissez le doigt sur des lettres voisines, en diagonale aussi, pour former des mots de 3 lettres ou plus. Les lettres utilisées disparaissent, celles du dessus tombent et de nouvelles apparaissent : la grille change à chaque coup.
 
 CONTRE LA MONTRE
-Vous commencez avec 2 minutes et chaque mot inexistant vous coûte 3 secondes. Le temps ne se gagne qu'avec les tuiles horloge et en passant un niveau (+20 s) : surveillez chaque nouvelle lettre qui tombe.
+Vous commencez avec 2 minutes et chaque mot inexistant vous coûte 3 secondes. Le temps ne se gagne qu'avec les tuiles horloge et en passant un niveau (+30 s) : surveillez chaque nouvelle lettre qui tombe.
 
 TUILES SPÉCIALES
 Chaque niveau en débloque une nouvelle : l'horloge vous donne du temps, la bombe fait sauter sa ligne, sa colonne ou les deux et le joker remplace n'importe quelle lettre.
@@ -180,7 +180,7 @@ Si vous restez un moment sans trouver, une lettre s'allume pour vous aider.
 Zigzaparole è un crucipuzzle vivo. Trascina il dito su lettere vicine, anche in diagonale, per formare parole di 3 lettere o più. Le lettere usate spariscono, quelle sopra cadono e ne arrivano di nuove: la griglia cambia a ogni mossa.
 
 CONTRO IL TEMPO
-Parti con 2 minuti e ogni parola che non esiste ti toglie 3 secondi. Il tempo si guadagna solo con le tessere orologio e salendo di livello (+20 s): tieni d'occhio ogni nuova lettera che cade.
+Parti con 2 minuti e ogni parola che non esiste ti toglie 3 secondi. Il tempo si guadagna solo con le tessere orologio e salendo di livello (+30 s): tieni d'occhio ogni nuova lettera che cade.
 
 TESSERE SPECIALI
 Ogni livello ne sblocca una nuova: l'orologio ti dà tempo, la bomba fa esplodere la riga, la colonna o entrambe e il jolly vale qualsiasi lettera.
@@ -214,7 +214,7 @@ Se passi un po' di tempo senza trovare parole, una lettera si illumina per darti
 Zigzawörter ist ein lebendiges Wortsuchrätsel. Zieh den Finger über benachbarte Buchstaben, auch diagonal, und bilde Wörter mit 3 oder mehr Buchstaben. Benutzte Buchstaben verschwinden, die darüber fallen nach und neue kommen dazu: Das Feld ändert sich bei jedem Zug.
 
 GEGEN DIE UHR
-Du startest mit 2 Minuten, und jedes Wort, das es nicht gibt, kostet dich 3 Sekunden. Zeit gibt es nur durch Uhr-Steine und beim Levelaufstieg (+20 s) – behalte jeden neuen Buchstaben im Blick.
+Du startest mit 2 Minuten, und jedes Wort, das es nicht gibt, kostet dich 3 Sekunden. Zeit gibt es nur durch Uhr-Steine und beim Levelaufstieg (+30 s) – behalte jeden neuen Buchstaben im Blick.
 
 SPEZIALSTEINE
 Jedes Level schaltet einen neuen frei: Die Uhr bringt Zeit, die Bombe sprengt ihre Reihe, ihre Spalte oder beides und der Joker steht für jeden Buchstaben.
