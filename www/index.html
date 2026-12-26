@@ -263,6 +263,20 @@ html.ios .wrap #board{width:min(100%,calc((100dvh - 340px - var(--st) - var(--sb
 html.ios .panel.modal{padding-top:calc(12px + var(--st));padding-bottom:calc(12px + var(--sb))}
 html.ios #over>div{max-height:calc(100dvh - 24px - var(--st) - var(--sb))}
 html.ios #bExit{display:none}
+/* tablero a la medida de la pantalla: fit() pone --bw (ancho), --wh (hueco de la palabra) y --cell (casilla) */
+.wrap #board,html.ios .wrap #board{width:var(--bw,min(100%,calc((100dvh - 340px) * .875)))}
+.wrap>#word{height:var(--wh,52px)}
+@media (min-height:760px){.wrap>#word{font-size:calc(var(--wh,96px) * .52)}.wrap>#word.idle{font-size:16px}}
+#tiles .t{padding:calc(var(--cell,50px) * .075)}
+header,.hud,#word,#tiles,.ctrl{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+#tiles{--tdep:min(6px,calc(var(--cell,50px) * .13))}
+#tiles .t span{font-size:calc(var(--cell,50px) * .53);padding-right:calc(var(--cell,50px) * .1)}
+#tiles .t.wild span,#tiles .t.stone span,#tiles .t.void span{padding-right:0}
+#tiles .t sub{font-size:calc(var(--cell,50px) * .2);line-height:1;right:6%;bottom:12%;letter-spacing:-.04em}
+#tiles .t .secs{font-size:max(8px,calc(var(--cell,50px) * .2))}
+#tiles .t.g span::after{font-size:max(8px,calc(var(--cell,50px) * .19))}
+#hRec{margin-inline:-30px;text-align:center}.hud{grid-template-columns:minmax(max-content,1fr) auto minmax(max-content,1fr)}body.dailyMode .hud{grid-template-columns:1fr}
+@media (max-height:720px),(max-height:759px) and (min-aspect-ratio:11/20){.wrap{padding-top:8px;padding-bottom:14px}header{padding-top:0}.hud{margin:6px 0 4px}.hud .side{padding:5px 4px}.score b{font-size:36px}#hTimeBox{margin-top:2px}#hTimeBox b{font-size:26px}#hRec{margin-top:5px}.ctrl{margin-top:10px}}
 </style>
 </head>
 <body>
@@ -1166,7 +1180,19 @@ $('bTry').onclick=()=>{
   board.scrollIntoView({behavior:'smooth',block:'center'});
 };
 function demoBoard(){newGame('levels');G.started=true}
+// el tablero ocupa todo lo que dejan libre la cabecera y Enviar; lo que sobre es para la palabra
+function fit(){
+  const wrap=document.querySelector('.wrap'),cs=getComputedStyle(wrap),px=v=>parseFloat(v)||0;
+  const outer=el=>{const c=getComputedStyle(el);return c.display==='none'?0:el.offsetHeight+px(c.marginTop)+px(c.marginBottom)};
+  const H=innerHeight,W=wrap.clientWidth-px(cs.paddingLeft)-px(cs.paddingRight),tall=H>=760,word=tall?72:H<=720?44:52;
+  const free=H-px(cs.paddingTop)-px(cs.paddingBottom)-['header','#dPill','.hud','#bar','.ctrl'].reduce((a,q)=>a+outer(wrap.querySelector(q)),0);
+  const bw=Math.max(160,Math.min(W,Math.floor((free-word)*7/8))),r=document.documentElement.style;
+  r.setProperty('--bw',bw+'px');r.setProperty('--cell',bw/COLS+'px');
+  r.setProperty('--wh',Math.max(tall?64:word,Math.min(tall?96:52,Math.floor(free-bw*8/7)-(tall?8:0)))+'px');
+}
+fit();addEventListener('resize',fit);document.fonts?.ready.then(fit);
 const ro=new ResizeObserver(()=>{fxSize();if(G)drawPath()});ro.observe(board);
+{const o=new ResizeObserver(fit);['header','.hud','.ctrl'].forEach(q=>o.observe(document.querySelector('.wrap '+q)))}
 applyLangUI();loadDict();newGame(IS_WEB?'daily':'levels');if(IS_WEB||store.get('noHelp')||!store.get('tut'))$('start').classList.add('hidden');
 $('langs').addEventListener('click',e=>{const k=e.target.dataset.l;if(k)setLang(k)});
 $('bLang').onclick=()=>$('langPanel').classList.remove('hidden');
