@@ -7,9 +7,9 @@ words.txt     Español: npm an-array-of-spanish-words (MIT), más unas 260
               participio (femenino y plural, p. ej. cesada, cesadas) de
               verbos ya presentes, comprobadas con el diccionario Hunspell
               es (LibreOffice, licencia GPL-3.0, LGPL-3.0 o MPL-1.1; usado
-              bajo MPL), lista en tools/participios-es.txt. Más unas 2.100 formas de uso
-              común elegidas a mano (kilo, karate, besito, hackear...),
-              lista en tools/comunes-es.txt.
+              bajo MPL), lista en tools/participios-es.txt.
+              Más unas 2.100 formas de uso común elegidas a mano (kilo,
+              karate, besito, hackear...), lista en tools/comunes-es.txt.
 words-pt.txt  Generada a partir de los diccionarios Hunspell de portugués
               (pt-BR de VERO/LibreOffice, licencia LGPL-3.0 o MPL-2.0; pt-PT
               de Natura/LibreOffice, licencia GPL-2.0, LGPL-2.1 o MPL-1.1).
