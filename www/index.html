@@ -769,7 +769,7 @@ const resetClock=()=>{last=performance.now()};
 function tick(now){
   const dt=Math.min(.1,(now-last)/1000);last=now;
   if(G.over)return;
-  if(G.intro&&DICT&&!document.hidden&&!G.tut&&!G.paused&&!modalOpen()&&(G.started||store.get('tut')))worldIntro();
+  if(G.intro&&DICT&&!document.hidden&&!G.tut&&!G.paused&&!modalOpen())worldIntro();
   if(!document.hidden&&G.started&&!G.paused&&!G.introOn&&!G.tut&&!modalOpen()){if(G.mode!=='daily'){if(G.freeze>0)G.freeze=Math.max(0,G.freeze-dt);else G.time-=dt*G.speed}if(!G.busy&&!drag){G.idle=(G.idle||0)+dt;if(G.idle>=HINT_T&&!G.hint)showHint()}}
   if(G.time<=0){G.time=0;hudTime();if(G.busy){raf=requestAnimationFrame(tick);return}return end(G.mode==='daily'?'daily':'lose')}
   hudTime();raf=requestAnimationFrame(tick);
