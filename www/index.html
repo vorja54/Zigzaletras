@@ -798,7 +798,7 @@ function newGame(mode,next){
   const lvl=S&&S.lv?S.lv:mode==='fast'?5:1,score=S?S.score:0;
   G={mode,free,lang:LANG,level:lvl,score,levelStart:S?S.from:0,cols:[],path:[],used:new Map(),best:{w:'',p:0},results:[],shuffles:1,
      rng:mode==='daily'&&!free?mulberry(hash('aguacero-sopa'+(LANG==='es'?'':LANG)+today())):Math.random};
-  G.left=mode==='daily'?DAILY_N:0;G.time=START_T;G.speed=1;[G.prevTarget,G.target]=mode==='levels'?tgt(lvl):[0,null];G.el=0;if(S&&S.left)G.left=S.left;if(S&&S.lv){G.speed=Math.min(SPEED_MAX,1+(lvl-1)*.05);if(S.time)G.time=S.time}G.over=false;G.started=false;G.paused=false;G.combo=0;G.cLeft=0;comboOff();G.forceClock=0;G.maxCombo=0;G.chain=0;G.maxChain=0;G.long='';G.rec0=getRecs();G.wIdx=0;G.grav='down';G.freeze=0;G.intro=mode==='levels';G.introOn=false;clearTimeout($('lvlBanner')._t);$('lvlBanner').innerHTML='';if(S&&S.board){G.freeze=S.freeze||0;G.used=new Map(S.used);G.best=S.best;G.results=S.results;G.forceClock=S.fc||0}
+  G.left=mode==='daily'?DAILY_N:0;G.time=START_T;G.speed=1;G.prevTarget=G.levelStart;G.target=mode==='levels'?G.levelStart+need(lvl):null;G.el=0;if(S&&S.left)G.left=S.left;if(S&&S.lv){G.speed=lvSpeed(lvl);if(S.time)G.time=S.time}G.over=false;G.started=false;G.paused=false;G.combo=0;G.cLeft=0;comboOff();G.forceClock=0;G.maxCombo=0;G.chain=0;G.maxChain=0;G.long='';G.rec0=getRecs();G.wIdx=0;G.grav='down';G.freeze=0;G.intro=mode==='levels';G.introOn=false;clearTimeout($('lvlBanner')._t);$('lvlBanner').innerHTML='';if(S&&S.board){G.freeze=S.freeze||0;G.used=new Map(S.used);G.best=S.best;G.results=S.results;G.forceClock=S.fc||0}
   last=performance.now();cancelAnimationFrame(raf);raf=requestAnimationFrame(tick);
   if(typeof updDaily==='function'&&DICT)updDaily();
   for(let c=0;c<COLS;c++)G.cols[c]=[];G.init=true;
@@ -1005,7 +1005,7 @@ function fail(msg){
 function check(){
   if(G.mode==='levels'&&G.score>=G.target){
     if(G.level>=W.max)return allDone();
-    G.level++;G.levelStart=G.score;G.prevTarget=G.target;G.target+=100+G.level*50;G.speed=Math.min(SPEED_MAX,1+(G.level-1)*.05);G.shuffles++;G.time+=(G.level-1)%5?LEVEL_BONUS:WORLD_BONUS;
+    G.level++;G.levelStart=G.prevTarget=G.score;G.target=G.score+need(G.level);G.speed=lvSpeed(G.level);G.shuffles++;G.time+=(G.level-1)%5?LEVEL_BONUS:WORLD_BONUS;
     if(G.level>(store.get('bestLv:'+LANG)||0))store.set('bestLv:'+LANG,G.level);
     sfx('level');hud();levelFx();const nw=(G.level-1)%5===0;if(nw)setTimeout(()=>setWorld(Math.floor((G.level-1)/5)%WORLDS.length),1100);setTimeout(levelPrize,nw?2600:1500);
   }
@@ -1279,7 +1279,9 @@ const ro=new ResizeObserver(()=>{fxSize();if(G)drawPath()});ro.observe(board);
 // Se guarda la partida tal cual (tablero, reloj, puntos) y desde qué puntuación empezó el nivel, para repetirlo si se acaba el tiempo.
 const dKey=()=>'dSave:'+LANG+':'+today();
 const W={max:20,key:()=>'mundos:'+LANG,get(){return store.get(this.key())},set(v){store.set(this.key(),v)}};
-function tgt(lv){let p=0,t=100;for(let k=2;k<=lv;k++){p=t;t+=100+k*50}return [p,t]}
+// puntos de cada nivel (de 100 a 250) y velocidad del reloj: calculados para que cada nivel se pueda pasar empezando con 2:00
+const need=lv=>Math.round((100+8*(lv-1))/10)*10,lvSpeed=lv=>1+(lv-1)*.01;
+function tgt(lv){let p=0;for(let k=1;k<lv;k++)p+=need(k);return [p,p+need(lv)]}
 function saveW(){
   if(!G||G.lang!==LANG||G.over||G.busy||G.tut||!G.started||G.time<=0||!G.cols[COLS-1])return;
   const d=G.mode==='daily'&&!G.free;if(d?G.left<=0:G.mode!=='levels'||G.score>=G.target)return;
