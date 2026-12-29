@@ -86,8 +86,8 @@ h1 span{color:var(--pink)}
 .t.wild span::before{content:"";position:absolute;inset:18%;background:var(--ic-star) no-repeat center/contain}
 .t.wild sub{display:none}
 .t.s.clock span,.t.s.bomb span,.t.s.wild span,.t.s.g span{background:var(--pink);color:#fff}
-#combo{font:400 18px/1 "Lilita One",sans-serif;color:var(--ink);background:var(--gold);border-radius:999px;padding:4px 12px;box-shadow:0 3px 0 #b8901a;opacity:0;transform:scale(.6);transition:opacity .2s,transform .25s cubic-bezier(.3,1.5,.5,1);position:absolute;right:4px;top:-40px;pointer-events:none}
-#combo.on{opacity:1;transform:scale(1)}
+#combo{font:400 15px/1 "Lilita One",sans-serif;color:var(--ink);--cf:var(--gold);background:linear-gradient(var(--cf),var(--cf)) 0 0/calc(var(--k,1)*100%) 100% no-repeat #fff;border-radius:999px;padding:4px 12px 5px;white-space:nowrap;box-shadow:0 3px 0 #b8901a;opacity:0;transform:scale(.6);transition:opacity .2s,transform .25s cubic-bezier(.3,1.5,.5,1);position:absolute;left:-60px;right:-60px;margin:0 auto;width:max-content;top:7px;pointer-events:none}
+#combo.on{opacity:1;transform:scale(1)}#combo.low{--cf:#ff8cc6}.cmbw{position:relative;height:0;z-index:2}body.cmb #hRec{visibility:hidden}
 #word{position:relative}
 #board.boom{animation:boom .45s ease-in-out}
 .spin{position:absolute;inset:0;display:grid;place-items:center;z-index:6;pointer-events:none}
@@ -284,12 +284,11 @@ header,.hud,#word,#tiles,.ctrl{-webkit-text-size-adjust:100%;text-size-adjust:10
   <div id="dPill" data-i="daily">Reto del día</div>
   <div class="hud">
     <div class="side" id="hLvlBox"><span data-i="level">Nivel</span><b id="hLvl">1</b></div>
-    <div class="mid"><div class="score"><span data-i="points">Puntos</span><b id="hScore">0</b></div><div id="hTimeBox"><b id="hTime">2:00</b><i id="hFz"></i></div><div id="dProg"><div class="dots"></div><p></p></div><div id="hRec"></div></div>
+    <div class="mid"><div class="score"><span data-i="points">Puntos</span><b id="hScore">0</b></div><div id="hTimeBox"><b id="hTime">2:00</b><i id="hFz"></i></div><div class="cmbw"><span id="combo"></span></div><div id="dProg"><div class="dots"></div><p></p></div><div id="hRec"></div></div>
     <div class="side" id="hTgtBox"><span data-i="target">Objetivo</span><b id="hTarget">–</b></div>
   </div>
   <div id="bar" class="hidden"><i></i></div>
   <div id="word">&nbsp;</div>
-  <div style="position:relative;height:0"><span id="combo"></span></div>
   <div id="board">
     <div id="rain"></div>
     <svg id="svg"><polyline id="line" fill="none" stroke="#c2186f" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" opacity=".55"/></svg>
@@ -526,7 +525,7 @@ async function loadDict(){
   }catch(e){$('loading').textContent=T('loadFail')}
 }
 
-const UNLOCK={1:'clock',2:'bomb',3:'wild',4:'ice',5:'mag'},ICE_T=20,CLOCK_T=5,COMBO_WIN=6000,COMBO_MIN=4,COMBO_M=[1,1.5,2,3];
+const UNLOCK={1:'clock',2:'bomb',3:'wild',4:'ice',5:'mag'},ICE_T=20,CLOCK_T=5,COMBO_WIN=6,COMBO_MIN=4,COMBO_M=[1,1.5,2,3];
 function unlocked(){return G.mode==='daily'?['clock','bomb','wild']:Object.entries(UNLOCK).filter(([l])=>G.level>=+l).map(([,k])=>k)}
 const tv=t=>t.sp==='wild'||t.fix?0:VAL[t.ch];
 const WORLDS=[{ic:'lolli',c1:'#ff6fb5',c2:'#c2186f'},{grav:'side',b1:'#22c6cc',b2:'#0b7a92',ic:'wave'},{holes:[[0,0],[6,0],[0,7],[6,7],[3,3],[3,4]],b1:'#43c46f',b2:'#13723f',ic:'palm'},{stones:4,b1:'#ff8a3d',b2:'#b8321a',ic:'volcano'}],STONE_P=5;
@@ -753,7 +752,7 @@ function newGame(mode,next){
   const lvl=1,score=0;
   G={mode,level:lvl,score,levelStart:score,cols:[],path:[],used:new Map(),best:{w:'',p:0},results:[],shuffles:1,
      rng:mode==='daily'?mulberry(hash('aguacero-sopa'+(LANG==='es'?'':LANG)+today())):Math.random};
-  G.left=mode==='daily'?DAILY_N:0;G.time=START_T;G.speed=1;G.target=mode==='daily'?null:100;G.prevTarget=0;G.over=false;G.started=false;G.paused=false;G.combo=0;G.lastOk=0;G.forceClock=0;G.maxCombo=0;G.chain=0;G.maxChain=0;G.long='';G.rec0=getRecs();G.wIdx=0;G.grav='down';G.freeze=0;G.intro=mode==='levels';G.introOn=false;clearTimeout($('lvlBanner')._t);$('lvlBanner').innerHTML='';
+  G.left=mode==='daily'?DAILY_N:0;G.time=START_T;G.speed=1;G.target=mode==='daily'?null:100;G.prevTarget=0;G.over=false;G.started=false;G.paused=false;G.combo=0;G.cLeft=0;comboOff();G.forceClock=0;G.maxCombo=0;G.chain=0;G.maxChain=0;G.long='';G.rec0=getRecs();G.wIdx=0;G.grav='down';G.freeze=0;G.intro=mode==='levels';G.introOn=false;clearTimeout($('lvlBanner')._t);$('lvlBanner').innerHTML='';
   last=performance.now();cancelAnimationFrame(raf);raf=requestAnimationFrame(tick);
   if(typeof updDaily==='function'&&DICT)updDaily();
   for(let c=0;c<COLS;c++)G.cols[c]=[];G.init=true;
@@ -770,9 +769,17 @@ function tick(now){
   const dt=Math.min(.1,(now-last)/1000);last=now;
   if(G.over)return;
   if(G.intro&&DICT&&!document.hidden&&!G.tut&&!G.paused&&!modalOpen())worldIntro();
-  if(!document.hidden&&G.started&&!G.paused&&!G.introOn&&!G.tut&&!modalOpen()){if(G.mode!=='daily'){if(G.freeze>0)G.freeze=Math.max(0,G.freeze-dt);else G.time-=dt*G.speed}if(!G.busy&&!drag){G.idle=(G.idle||0)+dt;if(G.idle>=HINT_T&&!G.hint)showHint()}}
+  if(!document.hidden&&G.started&&!G.paused&&!G.introOn&&!G.tut&&!modalOpen()){if(G.mode!=='daily'){if(G.freeze>0)G.freeze=Math.max(0,G.freeze-dt);else G.time-=dt*G.speed;comboTick(dt)}if(!G.busy&&!drag){G.idle=(G.idle||0)+dt;if(G.idle>=HINT_T&&!G.hint)showHint()}}
   if(G.time<=0){G.time=0;hudTime();if(G.busy){raf=requestAnimationFrame(tick);return}return end(G.mode==='daily'?'daily':'lose')}
   hudTime();raf=requestAnimationFrame(tick);
+}
+// cronómetro del combo: la pastilla se vacía mientras queda margen para encadenar; se para cuando se para el reloj
+const comboOff=()=>{$('combo').classList.remove('on');document.body.classList.remove('cmb')};
+function comboTick(dt){
+  if(!(G.cLeft>0))return;
+  G.cLeft=Math.max(0,G.cLeft-dt);const cb=$('combo');
+  if(!G.cLeft){G.combo=0;comboOff();return}
+  cb.style.setProperty('--k',(G.cLeft/COMBO_WIN).toFixed(3));cb.classList.toggle('low',G.cLeft<2);
 }
 function hudTime(){
   const t=Math.ceil(G.time),el=$('hTimeBox');
@@ -850,8 +857,8 @@ function submit(){
   {const k=[...new Set(G.path.map(t=>t.sp||(t.gold?'gold':null)).filter(Boolean))].filter(k=>!store.get('seen:'+k));if(k.length)setTimeout(()=>spTip(k),1100)}
   if(G.mode==='daily')G.left--;
   // combo: solo con palabras de COMBO_MIN letras o más. Las cortas valen sus puntos sin multiplicar y no tocan el combo en marcha: ni lo suben, ni lo cortan, ni le dan más tiempo
-  const now=performance.now(),inCombo=w.length>=COMBO_MIN;
-  if(inCombo){G.combo=(G.mode!=='daily'&&G.lastOk&&now-G.lastOk<COMBO_WIN)?Math.min(G.combo+1,COMBO_M.length-1):0;G.lastOk=now;G.maxCombo=Math.max(G.maxCombo||0,G.combo);G.chain=G.combo>0?(G.chain||1)+1:1;G.maxChain=Math.max(G.maxChain||0,G.chain)}
+  const inCombo=w.length>=COMBO_MIN;
+  if(inCombo){G.combo=G.cLeft>0?Math.min(G.combo+1,COMBO_M.length-1):0;if(G.mode!=='daily')G.cLeft=COMBO_WIN;G.maxCombo=Math.max(G.maxCombo||0,G.combo);G.chain=G.combo>0?(G.chain||1)+1:1;G.maxChain=Math.max(G.maxChain||0,G.chain)}
   const mult=inCombo?COMBO_M[G.combo]:1;
   const gone=new Set(G.path),bombs=G.path.filter(t=>t.sp==='bomb');let extra=0;
   let goldHit=false;
@@ -874,7 +881,7 @@ function submit(){
   [...gone].filter(t=>t.sp==='clock').forEach((t,i)=>{const f=document.createElement('div');f.className='fly ic';f.style.backgroundImage='url(img/clock.png)';setTimeout(()=>flyTo(f,t.el,$('hTimeBox'),600,()=>{const tb=$('hTimeBox');tb.classList.remove('plus');void tb.offsetWidth;tb.classList.add('plus');setTimeout(()=>tb.classList.remove('plus'),600)}),i*120)});
   if(addT){const tb=$('hTimeBox');tb.classList.remove('plus');void tb.offsetWidth;tb.classList.add('plus');setTimeout(()=>tb.classList.remove('plus'),600);
     const pe=document.createElement('div');pe.className='bonus';pe.textContent=`+${addT} s`;pe.style.left='42%';pe.style.top='30%';board.appendChild(pe);setTimeout(()=>pe.remove(),1250)}
-  if(inCombo){const cb=$('combo');if(G.combo>0){cb.textContent=`${T('combo')} ×${String(mult).replace('.',T('dec')||'.')}`;cb.classList.remove('on');void cb.offsetWidth;cb.classList.add('on');clearTimeout(cb._t);cb._t=setTimeout(()=>cb.classList.remove('on'),COMBO_WIN)}else cb.classList.remove('on')}
+  if(inCombo&&G.mode!=='daily'){const cb=$('combo');cb.textContent=`${T('combo')} ×${String(mult).replace('.',T('dec')||'.')}`;cb.style.setProperty('--k',1);cb.classList.remove('on','low');void cb.offsetWidth;cb.classList.add('on');document.body.classList.add('cmb')}
   const path=G.path.slice();G.path=[];G.busy=true;drawPath();hud();
   const wait=Math.max(bombs.length?bombSpin(bombs,gone):0,pulled.length?magPull(mags,pulled):0);
   setTimeout(()=>{
@@ -935,7 +942,7 @@ function setWorld(w){
 }
 const PENALTY=3;
 function fail(msg){
-  if(G){G.combo=0;G.lastOk=0;$('combo').classList.remove('on')}
+  if(G){G.combo=0;G.cLeft=0;comboOff()}
   if(G&&!G.over&&!G.tut&&G.mode!=='daily'&&G.path.length>=3){
     G.time=Math.max(0,G.time-PENALTY);msg+=` · −${PENALTY} s`;
     const tb=$('hTimeBox');tb.classList.remove('minus');void tb.offsetWidth;tb.classList.add('minus');
@@ -981,7 +988,7 @@ function showRecs(){
 function closeRecs(){$('recs').classList.add('hidden');$(recFrom).classList.remove('hidden')}
 let VIEW=false;
 function end(kind){
-  const d=kind==='daily';G.over=true;G.path=[];drawPath();
+  const d=kind==='daily';G.over=true;G.path=[];G.cLeft=0;comboOff();drawPath();
   const key=d?'daily:'+LANG+':'+today():'best:'+LANG,prev=store.get(key)||0,rec=G.score>prev&&G.score>0;if(rec)store.set(key,G.score);const pLv=store.get('bestLv:'+LANG)||0;if(!d&&G.level>pLv)store.set('bestLv:'+LANG,G.level);
   // récords batidos; sin valor anterior no se avisa (la primera partida lo batiría todo)
   const o=G.rec0,N={};if(!d&&rec&&prev)N.pts=1;if(!d&&pLv&&G.level>pLv)N.lv=1;if(o.top&&G.best.p>o.top.p)N.top=1;if(o.long&&G.long.length>o.long.length)N.long=1;if(o.chain&&G.maxChain>o.chain)N.chain=1;
