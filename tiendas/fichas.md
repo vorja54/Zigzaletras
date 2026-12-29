@@ -22,7 +22,7 @@ FICHAS ESPECIALES
 Cada nivel desbloquea una nueva: el reloj te da tiempo, la bomba hace explotar su fila, su columna o las dos y el comodín vale por cualquier letra.
 
 COMBOS
-Encadena palabras en menos de 4 segundos y multiplica tus puntos por 1,5, 2 y hasta 3.
+Encadena palabras de 4 letras o más en menos de 6 segundos y multiplica tus puntos por 1,5, 2 y hasta 3.
 
 PUNTÚA A LO GRANDE
 Las palabras largas y las letras difíciles, como la Ñ, la J o la Z, valen más. Busca las fichas doradas: duplican la palabra.
@@ -56,7 +56,7 @@ SPECIAL TILES
 Each level unlocks a new one: the clock gives you time, the bomb blasts its row, its column or both and the wildcard stands for any letter.
 
 COMBOS
-Chain words less than 4 seconds apart to multiply your points by 1.5, 2 and up to 3.
+Chain words of 4 or more letters less than 6 seconds apart to multiply your points by 1.5, 2 and up to 3.
 
 SCORE BIG
 Long words and tricky letters like Q, J or Z score more. Look out for golden tiles: they double your word.
@@ -90,7 +90,7 @@ PEÇAS ESPECIAIS
 Cada nível desbloqueia uma nova: o relógio dá-te tempo, a bomba rebenta a linha, a coluna ou as duas e o curinga vale por qualquer letra.
 
 COMBOS
-Encadeia palavras com menos de 4 segundos de intervalo e multiplica os teus pontos por 1,5, 2 e até 3.
+Encadeia palavras de 4 letras ou mais com menos de 6 segundos de intervalo e multiplica os teus pontos por 1,5, 2 e até 3.
 
 PONTUA EM GRANDE
 Palavras longas e letras difíceis como K, J ou Q valem mais. Procura as peças douradas: duplicam a palavra.
@@ -118,7 +118,7 @@ PEÇAS ESPECIAIS
 Cada nível desbloqueia uma nova: o relógio dá tempo, a bomba explode a linha, a coluna ou as duas e o coringa vale qualquer letra.
 
 COMBOS
-Encadeie palavras com menos de 4 segundos de intervalo e multiplique seus pontos por 1,5, 2 e até 3.
+Encadeie palavras de 4 letras ou mais com menos de 6 segundos de intervalo e multiplique seus pontos por 1,5, 2 e até 3.
 
 PONTUE ALTO
 Palavras longas e letras difíceis como K, J ou Q valem mais. Procure as peças douradas: elas dobram a palavra.
@@ -152,7 +152,7 @@ TUILES SPÉCIALES
 Chaque niveau en débloque une nouvelle : l'horloge vous donne du temps, la bombe fait sauter sa ligne, sa colonne ou les deux et le joker remplace n'importe quelle lettre.
 
 COMBOS
-Enchaînez les mots à moins de 4 secondes d'intervalle pour multiplier vos points par 1,5, 2 et jusqu'à 3.
+Enchaînez les mots de 4 lettres ou plus à moins de 6 secondes d'intervalle pour multiplier vos points par 1,5, 2 et jusqu'à 3.
 
 MARQUEZ GROS
 Les mots longs et les lettres rares comme K, W ou X rapportent plus. Cherchez les tuiles dorées : elles doublent le mot.
@@ -186,7 +186,7 @@ TESSERE SPECIALI
 Ogni livello ne sblocca una nuova: l'orologio ti dà tempo, la bomba fa esplodere la riga, la colonna o entrambe e il jolly vale qualsiasi lettera.
 
 COMBO
-Concatena parole a meno di 4 secondi l'una dall'altra per moltiplicare i punti per 1,5, 2 e fino a 3.
+Concatena parole di 4 lettere o più a meno di 6 secondi l'una dall'altra per moltiplicare i punti per 1,5, 2 e fino a 3.
 
 PUNTEGGI ALTI
 Le parole lunghe e le lettere rare come Z, Q o H valgono di più. Cerca le tessere dorate: raddoppiano la parola.
@@ -220,7 +220,7 @@ SPEZIALSTEINE
 Jedes Level schaltet einen neuen frei: Die Uhr bringt Zeit, die Bombe sprengt ihre Reihe, ihre Spalte oder beides und der Joker steht für jeden Buchstaben.
 
 COMBOS
-Bilde Wörter mit weniger als 4 Sekunden Abstand und multipliziere deine Punkte mit 1,5, 2 und bis zu 3.
+Bilde Wörter mit 4 oder mehr Buchstaben und weniger als 6 Sekunden Abstand und multipliziere deine Punkte mit 1,5, 2 und bis zu 3.
 
 VIELE PUNKTE
 Lange Wörter und seltene Buchstaben wie Q, X oder J bringen mehr. Halte Ausschau nach goldenen Steinen: Sie verdoppeln das Wort.
