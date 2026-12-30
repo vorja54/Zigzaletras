@@ -1157,7 +1157,7 @@ function goBack(nat){
   if(vis('updAsk')){$('bUpdNo').click();return true}
   if(vis('exitAsk')){$('exitAsk').classList.add('hidden');$('pause').classList.remove('hidden');return true}
   if(vis('recs')){closeRecs();return true}
-  if(vis('langPanel')){$('langPanel').classList.add('hidden');return true}
+  if(vis('langPanel')){$('bLangOk').click();return true}
   if(vis('start')){if(!$('bPlay').disabled)$('bPlay').click();return true}
   if(vis('pause')){if(nat)return false;closePause();return true}
   if(vis('map')){closeMap();return true}
@@ -1342,7 +1342,7 @@ $('langs').addEventListener('click',e=>{const k=e.target.dataset.l;if(k)setLang(
 $('bLang').onclick=()=>$('langPanel').classList.remove('hidden');
 $('bLang2').onclick=()=>{$('pause').classList.add('hidden');$('langPanel').classList.remove('hidden')};
 $('bSnd').onclick=()=>{if(VOL){store.set('volOn',VOL);VOL=0}else{VOL=store.get('volOn')||1.5;sfx('ok',4)}store.set('vol',VOL);$('vol').value=VOL;menuPills()};
-$('bLangOk').onclick=()=>$('langPanel').classList.add('hidden');
+$('bLangOk').onclick=()=>{$('langPanel').classList.add('hidden');closePause()};
 }
 </script>
 </body>
