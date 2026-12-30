@@ -1430,7 +1430,7 @@ const ro=new ResizeObserver(()=>{fxSize();if(G)drawPath()});ro.observe(board);
 const dKey=()=>'dSave:'+LANG+':'+today();
 const W={max:WORLDS.length*PW,key:()=>'mundos:'+LANG,get(){return store.get(this.key())},set(v){store.set(this.key(),v)}};
 // puntos que pide cada nivel, un renglón por mundo; con el reloj siempre a la misma velocidad, se pueden pasar empezando con 2:00
-const NEED=[80,85,90,95,100,105,110,115,120,125, 130,133,136,139,142,145,148,151,154,157, 160,163,166,169,172,175,178,181,184,187, 190,192,194,196,198,200,202,204,206,208, 212,214,216,218,220,222,224,226,228,230, 235,237,239,241,243,245,247,249,251,253, 256,258,260,262,264,266,268,270,272,274, 285,290,295,300,305,310,315,320,325,330];
+const NEED=[80,85,90,95,100,105,110,115,120,125, 130,133,136,139,142,145,148,151,154,157, 158,160,162,164,166,168,170,172,174,176, 178,180,181,183,184,186,188,189,191,192, 195,197,198,200,201,203,204,206,207,209, 220,223,226,229,232,235,238,241,244,247, 248,250,251,253,254,256,258,259,261,262, 264,266,268,270,272,274,276,278,280,282];
 const need=lv=>NEED[lv-1]||NEED[NEED.length-1],lvSpeed=()=>1;
 function tgt(lv){let p=0;for(let k=1;k<lv;k++)p+=need(k);return [p,p+need(lv)]}
 function saveW(){
