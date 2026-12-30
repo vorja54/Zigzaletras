@@ -332,7 +332,7 @@ header,.hud,#word,#tiles,.ctrl{-webkit-text-size-adjust:100%;text-size-adjust:10
 #mIn{position:relative;width:360px;margin:0 auto}#mIn>svg{position:absolute;left:0;top:0;overflow:visible;z-index:1;pointer-events:none}
 .band{position:absolute;left:10px;width:340px;border-radius:28px;background:linear-gradient(var(--w1),var(--w2))}
 .band .n{position:absolute;top:10px;left:72px;right:14px;display:flex;gap:9px;align-items:center;text-shadow:0 2px 0 rgba(0,0,0,.22)}.band .n img{width:46px;height:46px;filter:drop-shadow(0 3px 3px rgba(0,0,0,.3))}
-.band .n>div{flex:1}.band .n b{display:block;font:400 25px/1.05 "Lilita One",sans-serif}.band .n small{display:block;font:800 13.5px/1.25 Nunito,sans-serif}.band .n em{font:400 17px/1 "Lilita One",sans-serif;background:rgba(13,27,74,.5);border-radius:999px;padding:5px 10px 6px;display:flex;gap:5px;align-items:center;text-shadow:none}
+.band .n>div{flex:1}.band .n b{display:block;font:400 25px/1.05 "Lilita One",sans-serif}.band .n small{display:block;font:800 13.5px/1.25 Nunito,sans-serif}.band .n small{white-space:nowrap;margin-top:3px}.band .n>div{min-width:0}.band .n em{align-self:flex-start;flex:none;white-space:nowrap;font:400 17px/1 "Lilita One",sans-serif;background:rgba(13,27,74,.5);border-radius:999px;padding:5px 10px 6px;display:flex;gap:5px;align-items:center;text-shadow:none}
 .band.lk{background:linear-gradient(color-mix(in srgb,var(--w1) 38%,#2a1040),color-mix(in srgb,var(--w2) 38%,#1c082c))}.band.lk .n{color:rgba(255,255,255,.82)}.band.lk .n img{opacity:.75}
 .band.on{box-shadow:0 0 0 4px #fff}
 .band.more{background:none;border:2px dashed rgba(255,255,255,.35);height:44px;box-sizing:border-box;display:grid;place-items:center;font:800 16px Nunito,sans-serif}
@@ -350,6 +350,12 @@ header,.hud,#word,#tiles,.ctrl{-webkit-text-size-adjust:100%;text-size-adjust:10
 #mIn .you::after{content:"";position:absolute;left:var(--ax,50%);top:-7px;margin-left:-8px;border:8px solid transparent;border-bottom-color:#ff4fa3;border-top:0}@keyframes you{to{transform:translateY(4px)}}
 #map .go{flex:none;width:calc(100% - 28px);max-width:420px;margin:10px auto calc(14px + var(--sb,0px));min-height:54px;font-size:19px}
 #hLvlBox.mp{cursor:pointer;position:relative}#hLvlBox.mp::after{content:"";position:absolute;right:-7px;top:-9px;width:28px;height:28px;border-radius:50%;background:#5ec8ff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230d1b4a' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 4 3.500 6.500v13L9 17l6 3 5.500-2.500v-13L15 7z M9 4v13M15 7v13'/%3E%3C/svg%3E") no-repeat center/17px;box-shadow:0 2px 0 #2a86c4}
+.cta.playBox{margin:0}.cta.playBox p{display:none}.panel .cta.playBox .pb,.panel .cta.playBox a{display:flex;width:100%;box-sizing:border-box;justify-content:center;gap:11px;min-height:56px;border:0;border-radius:14px;background:var(--gold);color:var(--ink);box-shadow:0 4px 0 #b8901a;font:800 18px Nunito,sans-serif}.cta .pb svg,.cta a svg{background:#0d0d12;border-radius:9px;padding:6px;width:19px;height:19px;box-sizing:content-box;flex:none}
+.panel .cta.playBox span.pb{background:rgba(255,255,255,.12);color:#fff;box-shadow:none}
+.wrow{display:flex;justify-content:center;gap:6px;margin:0 0 16px}.wrow img{width:35px;height:35px;filter:drop-shadow(0 3px 3px rgba(0,0,0,.35))}
+#appAsk{z-index:40;text-align:center}#appAsk>div>img{width:84px;height:84px;margin:-2px auto 4px;display:block}#appAsk p{font-size:17px;line-height:1.35;margin:0 0 14px}
+.modes .card.app{background:linear-gradient(color-mix(in srgb,var(--c1) 45%,#2a1040),color-mix(in srgb,var(--c2) 45%,#1c082c));box-shadow:0 4px 0 #170822}.appT{display:inline-flex!important;align-items:center;gap:5px;background:#5ec8ff;color:var(--ink);border-radius:999px;padding:2px 9px!important;font:800 13px/1.25 Nunito,sans-serif!important;text-shadow:none;white-space:nowrap}.appT::before{content:"";width:11px;height:13px;flex:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 11 13'%3E%3Crect y='5' width='11' height='8' rx='2' fill='%230d1b4a'/%3E%3Cpath d='M2.500 6V3.800a3 3 0 0 1 6 0V6' fill='none' stroke='%230d1b4a' stroke-width='1.800'/%3E%3C/svg%3E") center/contain no-repeat}
+#mIn .band .n .appT{background:#5ec8ff;font-size:12.5px!important}.modes .card.app .appT{padding:2px 7px 2px 6px!important;gap:4px;font-size:12px!important;margin-left:-3px}@media(max-width:340px){.panel .cta.playBox .pb,.panel .cta.playBox a{font-size:15.5px;gap:8px}.modes .card.app .appT{font-size:10.5px!important;padding:2px 5px!important;gap:3px}}#mIn .band.tap{cursor:pointer}
 #fastAsk p{font-size:17px;margin:0 0 18px}#lost>div>img{width:92px;height:92px;margin:-4px auto 2px;display:block}#lost>div>p{font-size:17px;line-height:1.35;margin:0 0 18px}#lost>div>p b{color:var(--gold)}
 @media(prefers-reduced-motion:reduce){#mIn .you{animation:none}}
 </style>
@@ -361,6 +367,7 @@ header,.hud,#word,#tiles,.ctrl{-webkit-text-size-adjust:100%;text-size-adjust:10
   <div id="map" class="modal scr hidden"><div class="mh"><button type="button" id="mBack" aria-label="Volver"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><h2>Tu mapa</h2><span id="mPill"></span></div><div id="mLeg"></div><div id="mScroll"><div id="mIn"></div></div><button type="button" id="mGo" class="gold go"></button></div>
   <div class="panel modal hidden" id="lost"><div></div></div>
   <div class="panel modal hidden" id="stTip"><div><h2 style="margin:0 0 8px">Gana estrellas</h2><p>Depende del tiempo que te quede en el reloj <b>al pasar el nivel</b>:</p><div class="drows" id="stRows"></div><p style="margin:14px 0 0">Mientras juegas, las ves junto al Objetivo. Desde el mapa puedes repetir niveles para conseguir las que te falten.</p><div class="btns col" style="margin-top:16px"><button id="bStTip" class="gold">¡Entendido!</button></div></div></div>
+  <div class="panel modal hidden" id="appAsk"><div><img id="apI" alt=""><h2 id="apT"></h2><p id="apP"></p><div class="wrow"></div><div class="btns col"><div class="playBox cta"></div><button id="bApNo" style="background:#5ec8ff;color:#0d1b4a;box-shadow:0 4px 0 #2a86c4">Volver</button></div></div></div>
   <div class="panel modal hidden" id="fastAsk"><div>
     <h2>¿Salir de Fast?</h2>
     <p>Perderás esta partida.</p>
@@ -417,12 +424,6 @@ header,.hud,#word,#tiles,.ctrl{-webkit-text-size-adjust:100%;text-size-adjust:10
       <h2 data-i="spNew">¡Nueva ficha!</h2>
       <div class="leg" id="spLeg" style="margin-bottom:16px"></div>
       <div class="btns col"><button id="bSpOk" class="gold" data-i="gotIt">¡Entendido!</button></div>
-    </div></div>
-    <div class="panel modal hidden" id="webDone"><div>
-      <h2 id="wdT"></h2>
-      <p id="wdNext" style="font-size:16px;margin:0 0 14px"></p>
-      <div class="btns col"><button id="bWdSee" class="hidden" style="background:#ff4fa3;color:#fff;box-shadow:0 4px 0 #c2186f"></button><button id="bWdLv" class="gold hidden"></button><button id="bWdDaily" class="hidden" style="background:#ff4fa3;color:#fff;box-shadow:0 4px 0 #c2186f" data-i="daily">Reto del día</button></div>
-      <div class="playBox"></div>
     </div></div>
     <div class="panel modal hidden" id="updAsk"><div>
       <h2 id="updT" style="font-size:24px"></h2>
@@ -497,7 +498,7 @@ const LANGS={
  es:{name:'Español',file:'words.txt',locale:'es',
   val:{a:1,e:1,o:1,i:1,s:1,n:1,l:1,r:1,u:1,t:1,d:2,g:2,c:3,b:3,m:3,p:3,h:4,f:4,v:4,y:4,q:5,j:8,ñ:8,x:8,z:10,k:10,w:10},
   freq:{a:12,e:13,o:9,i:7,u:4,s:7,n:6,r:7,l:5,d:5,t:5,c:5,m:3,p:3,b:2,g:2,v:1.2,y:1,q:.8,h:1,f:1,z:.6,j:.6,ñ:.7,x:.25,k:.1,w:.05},
-  t:{recs:"Mis récords",recPts:"Más puntos",recTop:"Palabra más puntuada",recLong:"Palabra más larga",recStreak:"Racha",recRow:"seguidas",recTot:"en total",recNone:"Juega y aquí saldrá tu palabra.",recLet:n=>`${n} letras`,recDays:n=>`${n} ${n===1?'día':'días'}`,recBest:n=>`mejor: ${n}`,recNew:n=>`¡${n} récords nuevos!`,secs:"segundos",min1:"+1 minuto",world:"Mundo",wN:["Chicle", "Océano", "Selva", "Volcán", "Desierto", "Espacio", "Castillo", "Diamante"],wR:["", "¡Las letras caen de lado!", "¡El tablero tiene huecos!", "¡Forma palabras junto a las piedras para romperlas!", "¡El tablero es un reloj de arena!", "¡Las letras flotan hacia arriba!", "¡El tablero tiene almenas y puerta!", "¡Salen más fichas doradas!"],ownT:"Ficha de este mundo",tile_gum:"Pegote",gumL:["Pegote", "Dos letras pegadas con chicle. Si las usas seguidas, la palabra vale ×2."],tile_sand:"Reloj de arena",sandL:["Reloj de arena", "Da 20 segundos, pero va perdiéndolos: úsalo cuanto antes."],tile_ola:"Ola",olaL:["Ola", "Barre toda su fila y suma sus puntos."],tile_lia:"Liana",liaL:["Liana", "Une las letras de los dos lados del hueco. Si la cruzas, +10 puntos."],tile_crown:"Corona",crownL:["Corona", "Multiplica ×3 las palabras de 5 letras o más."],tile_prism:"Prisma",prismL:["Prisma", "Vuelve doradas las letras de alrededor."],tile_ice:"❄️ Hielo",tile_mag:"🧲 Imán",iceL:["Hielo", "Para el reloj 20 segundos. Desde el nivel 4."],magL:["Imán", "Atrae todas las letras iguales del tablero y suma sus puntos. Desde el nivel 5."],leftW:n=>`Quedan ${n} palabras`,dTip:["¿Cuántos puntos haces?", "<b>15 palabras</b>, sin reloj: piensa bien cada una.", "<b>Las mismas letras</b> para todo el mundo.", "<b>Una vez al día.</b> Mañana, reto nuevo.", "Comparte tu resultado y <b>reta a tus amigos</b>."],sound:'Sonido',on:'Sí',off:'No',newD:'¡Nuevo!',priv:'Privacidad',contact:'Contacto',seeDaily:n=>`✓ Ver mi reto de hoy · ${n} puntos`,seeRes:'Ver mi resultado',lvLeft:n=>`quedan ${n} hoy`,limitT:"Ya has jugado tus 2 partidas por niveles de hoy.",avgW:"Media por palabra",left:n=>`Quedan ${n}`,dailyEnd:"¡Reto completado!",playSoon:"Pronto en Google Play",playGet:"Descárgala en Google Play",tsWhy:"La app de Android ya está casi lista. ¿Nos ayudas a probarla?",tsBtn:"Quiero probarla",tsT:"Prueba la app antes que nadie",ts1:"Escríbenos desde el Gmail que usas en Google Play.",ts2:"Te respondemos con el enlace para instalarla gratis.",ts3:"Juega a tu ritmo y tenla instalada al menos 14 días.",tsMail:"Escribir el correo",tsCopy:"Copiar dirección",tsCopied:"¡Copiada!",tsPriv:"Solo usaremos tu correo para la prueba.",tsNo:"Ahora no",tsSubj:"Quiero probar la app",tsBody:"Hola, quiero probar la app en mi Android. Este es el Gmail que uso en Google Play: ",playWhy:"Juega sin límite y por niveles en la app.",comeBack:"Vuelve mañana para un reto nuevo.",tutTip:w=>`Desliza el dedo por ${w} para formar tu primera palabra`,tutOk:"¡Bien hecho!",tutGo:"Une letras vecinas y forma palabras. Llega al Objetivo para subir de nivel y ganar +30 s. ¡Que no se acabe el reloj!",helpIntro:"Forma palabras antes de que se acabe el reloj. Al llegar al Objetivo subes de nivel y ganas +30 s (+1 min si entras en otro mundo), pero el reloj va un poco más rápido en cada nivel, hasta el 11.",helpIntroD:"Tienes 15 palabras y no hay reloj: piensa bien cada una y consigue el máximo de puntos. Las mismas letras para todo el mundo.",tutBtn:"¡A jugar!",gotIt:"¡Entendido!",spNew:"¡Nueva ficha!",dShort:"📅 Reto",updQ:"¡Hay una versión nueva de Zigza!",upd:"Actualizar",updNo:"Ahora no",updReady:"Actualización lista. ¿Reiniciar ahora?",updGo:"Reiniciar",exitQ:"¿Salir? Perderás la partida en curso.",exit:"Salir",legend:["Reloj", "Te da +5, +10 o +20 segundos.", "Bomba", "Explota su fila, su columna o las dos. Desde el nivel 2.", "Comodín", "Vale por cualquier letra. Desde el nivel 3.", "Dorada", "Duplica los puntos y el tiempo de la palabra.", "✋ Une letras vecinas", "🎯 Objetivo = +30 s", "❌ Fallo −3 s", "⚡ Combo ×3: 4+ letras"],dailyDone:n=>`Reto de hoy hecho: ${n} puntos`,newRecord:'¡Nuevo récord!',wordsL:'Palabras',comboMax:'Combo máx.',bestWord:'Mejor palabra',yourBest:'Tu récord',shareBtn:'Compartir',nextDaily:(h,m)=>`Próximo reto en ${h} h ${m} min`,newTile:'¡Nueva ficha!',tile_clock:'⏱ Reloj',tile_bomb:'💣 Bomba',tile_wild:'★ Comodín',combo:'Combo',dec:',',dontShow:'No volver a mostrar',play:'¡A jugar!',resume:'Seguir jugando',newGame:'Nueva partida (niveles)',tapStart:'Une letras para empezar',tail:'letras',settings:'Idioma',level:'Nivel',points:'Puntos',target:'Objetivo',how:'¿Cómo se juega?',playLevels:'Jugar por niveles',daily:'Reto del día',copyResult:'Copiar resultado',again:'Otra vez',menu:'Menú',send:'Enviar',shuffle:'Mezclar',
+  t:{recs:"Mis récords",recPts:"Más puntos",recTop:"Palabra más puntuada",recLong:"Palabra más larga",recStreak:"Racha",recRow:"seguidas",recTot:"en total",recNone:"Juega y aquí saldrá tu palabra.",recLet:n=>`${n} letras`,recDays:n=>`${n} ${n===1?'día':'días'}`,recBest:n=>`mejor: ${n}`,recNew:n=>`¡${n} récords nuevos!`,secs:"segundos",min1:"+1 minuto",world:"Mundo",wN:["Chicle", "Océano", "Selva", "Volcán", "Desierto", "Espacio", "Castillo", "Diamante"],wR:["", "¡Las letras caen de lado!", "¡El tablero tiene huecos!", "¡Forma palabras junto a las piedras para romperlas!", "¡El tablero es un reloj de arena!", "¡Las letras flotan hacia arriba!", "¡El tablero tiene almenas y puerta!", "¡Salen más fichas doradas!"],ownT:"Ficha de este mundo",tile_gum:"Pegote",gumL:["Pegote", "Dos letras pegadas con chicle. Si las usas seguidas, la palabra vale ×2."],tile_sand:"Reloj de arena",sandL:["Reloj de arena", "Da 20 segundos, pero va perdiéndolos: úsalo cuanto antes."],tile_ola:"Ola",olaL:["Ola", "Barre toda su fila y suma sus puntos."],tile_lia:"Liana",liaL:["Liana", "Une las letras de los dos lados del hueco. Si la cruzas, +10 puntos."],tile_crown:"Corona",crownL:["Corona", "Multiplica ×3 las palabras de 5 letras o más."],tile_prism:"Prisma",prismL:["Prisma", "Vuelve doradas las letras de alrededor."],tile_ice:"❄️ Hielo",tile_mag:"🧲 Imán",iceL:["Hielo", "Para el reloj 20 segundos. Desde el nivel 4."],magL:["Imán", "Atrae todas las letras iguales del tablero y suma sus puntos. Desde el nivel 5."],leftW:n=>`Quedan ${n} palabras`,dTip:["¿Cuántos puntos haces?", "<b>15 palabras</b>, sin reloj: piensa bien cada una.", "<b>Las mismas letras</b> para todo el mundo.", "<b>Una vez al día.</b> Mañana, reto nuevo.", "Comparte tu resultado y <b>reta a tus amigos</b>."],sound:'Sonido',on:'Sí',off:'No',newD:'¡Nuevo!',priv:'Privacidad',contact:'Contacto',seeDaily:n=>`✓ Ver mi reto de hoy · ${n} puntos`,seeRes:'Ver mi resultado',lvLeft:n=>`quedan ${n} hoy`,limitT:"Ya has jugado tus 2 partidas por niveles de hoy.",avgW:"Media por palabra",left:n=>`Quedan ${n}`,dailyEnd:"¡Reto completado!",playSoon:"Pronto en Google Play",playGet:"Descárgala en Google Play",tsWhy:"La app de Android ya está casi lista. ¿Nos ayudas a probarla?",tsBtn:"Quiero probarla",tsT:"Prueba la app antes que nadie",ts1:"Escríbenos desde el Gmail que usas en Google Play.",ts2:"Te respondemos con el enlace para instalarla gratis.",ts3:"Juega a tu ritmo y tenla instalada al menos 14 días.",tsMail:"Escribir el correo",tsCopy:"Copiar dirección",tsCopied:"¡Copiada!",tsPriv:"Solo usaremos tu correo para la prueba.",tsNo:"Ahora no",tsSubj:"Quiero probar la app",tsBody:"Hola, quiero probar la app en mi Android. Este es el Gmail que uso en Google Play: ",playWhy:"Los 8 mundos y Fast te esperan en la app.",comeBack:"Vuelve mañana para un reto nuevo.",tutTip:w=>`Desliza el dedo por ${w} para formar tu primera palabra`,tutOk:"¡Bien hecho!",tutGo:"Une letras vecinas y forma palabras. Llega al Objetivo para subir de nivel y ganar +30 s. ¡Que no se acabe el reloj!",helpIntro:"Forma palabras antes de que se acabe el reloj. Al llegar al Objetivo subes de nivel y ganas +30 s (+1 min si entras en otro mundo), pero el reloj va un poco más rápido en cada nivel, hasta el 11.",helpIntroD:"Tienes 15 palabras y no hay reloj: piensa bien cada una y consigue el máximo de puntos. Las mismas letras para todo el mundo.",tutBtn:"¡A jugar!",gotIt:"¡Entendido!",spNew:"¡Nueva ficha!",dShort:"📅 Reto",updQ:"¡Hay una versión nueva de Zigza!",upd:"Actualizar",updNo:"Ahora no",updReady:"Actualización lista. ¿Reiniciar ahora?",updGo:"Reiniciar",exitQ:"¿Salir? Perderás la partida en curso.",exit:"Salir",legend:["Reloj", "Te da +5, +10 o +20 segundos.", "Bomba", "Explota su fila, su columna o las dos. Desde el nivel 2.", "Comodín", "Vale por cualquier letra. Desde el nivel 3.", "Dorada", "Duplica los puntos y el tiempo de la palabra.", "✋ Une letras vecinas", "🎯 Objetivo = +30 s", "❌ Fallo −3 s", "⚡ Combo ×3: 4+ letras"],dailyDone:n=>`Reto de hoy hecho: ${n} puntos`,newRecord:'¡Nuevo récord!',wordsL:'Palabras',comboMax:'Combo máx.',bestWord:'Mejor palabra',yourBest:'Tu récord',shareBtn:'Compartir',nextDaily:(h,m)=>`Próximo reto en ${h} h ${m} min`,newTile:'¡Nueva ficha!',tile_clock:'⏱ Reloj',tile_bomb:'💣 Bomba',tile_wild:'★ Comodín',combo:'Combo',dec:',',dontShow:'No volver a mostrar',play:'¡A jugar!',resume:'Seguir jugando',newGame:'Nueva partida (niveles)',tapStart:'Une letras para empezar',tail:'letras',settings:'Idioma',level:'Nivel',points:'Puntos',target:'Objetivo',how:'¿Cómo se juega?',playLevels:'Jugar por niveles',daily:'Reto del día',copyResult:'Copiar resultado',again:'Otra vez',menu:'Menú',send:'Enviar',shuffle:'Mezclar',
    rules:['Arrastra el dedo (o toca una a una) por letras que se toquen, también en diagonal, para formar palabras de 3 letras o más.','Las letras usadas desaparecen y las de arriba caen: el tablero cambia en cada jugada.','Empiezas con <b>2 minutos</b>. Solo ganas tiempo con las fichas <b>⏱ reloj</b> (+5, +10 o +20 s) y al subir de nivel (+30 s). Una palabra de 6 letras o más hace salir un reloj.','Al llegar al objetivo subes de nivel y ganas <b>30 segundos</b>.','Desde el nivel 2 aparecen <b>💣 bombas</b> (al usarlas explotan también las fichas de alrededor) y desde el 3, <b>★ comodines</b> que valen por cualquier letra.','Cada palabra que no exista te quita <b>3 segundos</b>.','Las palabras largas y las letras raras como <b>Ñ</b>, J o Z dan más puntos. Una <b style="color:var(--gold)">ficha dorada</b> duplica la palabra.','Encadena palabras de 4 letras o más en menos de 6 segundos para hacer <b>combos</b>: ×1,5, ×2 y ×3.'],
    loading:'Cargando diccionario…',ready:n=>`${n} palabras listas.`,loadFail:'No se pudo cargar el diccionario. Recarga la página.',
    lvl:n=>'Nivel '+n,min3:'Mínimo 3 letras',usedW:'Ya la usaste',notWord:'No está en el diccionario',great:'¡Palabrón! ',lvlUp:(n,b)=>`¡Nivel ${n}! +${b} s`,
@@ -591,9 +592,8 @@ function applyLangUI(){
 function updDaily(){
   const k='dailyPlayed:'+LANG+':'+today(),pl=store.get(k),db=store.get('daily:'+LANG+':'+today())||0,b=$('bDaily');
   const done=pl!=null&&!(G&&G.mode==='daily'&&!G.over);
-  const hasR=store.get('dailyRes:'+LANG+':'+today())!=null;b.disabled=!DICT||(pl!=null&&!(done&&hasR));{const pl2=$('dPillM');pl2.textContent=done?'✓ '+db:T('newD');pl2.classList.toggle('new',!done)}b.classList.toggle('seen',done&&hasR);$('bOpts').classList.toggle('dot',!!DICT&&pl==null&&!IS_WEB);
+  const hasR=store.get('dailyRes:'+LANG+':'+today())!=null;b.disabled=!DICT||(pl!=null&&!(done&&hasR));{const pl2=$('dPillM');pl2.textContent=done?'✓ '+db:T('newD');pl2.classList.toggle('new',!done)}b.classList.toggle('seen',done&&hasR);$('bOpts').classList.toggle('dot',!!DICT&&pl==null);
   $('dailyInfo').textContent=T('dailyInfo');
-  if(typeof webLimits==='function')webLimits();
 }
 function setLang(k){if(!LANGS[k]||k===LANG&&DICT)return;saveW();LANG=k;store.set('lang',k);L=LANGS[k];VAL=L.val;FREQ=L.freq;LETTERS=Object.keys(FREQ);TOT=LETTERS.reduce((s,k)=>s+FREQ[k],0);applyLangUI();loadDict();if(G)newGame(G.free?'chill':G.mode)}
 const BONUS=[0,0,0,1,1.5,2,3,4,5,6,7];
@@ -610,7 +610,7 @@ async function loadDict(){
     const txt=new TextDecoder().decode(await new Blob(parts).arrayBuffer());
     if(want!==LANG)return;DICT=new Set(txt.split('\n'));
     $('loading').textContent=T('ready')(DICT.size.toLocaleString(L.locale));
-    $('bPlay').disabled=$('bLevels').disabled=false;updDaily();if(!store.get('tut')&&G&&!G.started&&G.mode==='levels')startTut();if(IS_WEB)webCheck();
+    $('bPlay').disabled=$('bLevels').disabled=false;updDaily();if(!store.get('tut')&&G&&!G.started&&G.mode==='levels')startTut();
   }catch(e){$('loading').textContent=T('loadFail')}
 }
 
@@ -736,6 +736,8 @@ function renderLegend(){const g=L.t.legend;if(!g)return;$('helpIntro').textConte
 // web: solo el reto del día, una vez al día; la app completa en Google Play
 const IS_WEB=!window.Capacitor;if(IS_WEB)document.body.classList.add('web');
 const PLAY_URL='';// poner aquí https://play.google.com/store/apps/details?id=app.zigza.game cuando esté en abierto
+// muestra: en la web solo se juegan el primer mundo y Chill; el resto, en la app. Con WEB_DEMO=!!PLAY_URL el recorte empezaría el día que la app salga en abierto; con false, la web tiene el juego entero
+const WEB_DEMO=true,DEMO=IS_WEB&&WEB_DEMO;
 const PLAY_SVG='<svg viewBox="0 0 24 24"><path fill="#00d27a" d="M3.6 2.3 13.4 12l-9.8 9.7c-.4-.2-.6-.6-.6-1.1V3.4c0-.5.2-.9.6-1.1z"/><path fill="#ffd23f" d="m17 8.4-3.6 3.6 3.6 3.6 4-2.3c.9-.5.9-1.8 0-2.3z"/><path fill="#ff3d5a" d="M13.4 12 3.6 21.7c.3.2.8.2 1.2 0L17 15.6z"/><path fill="#3fa9ff" d="M4.8 2.3c-.4-.2-.9-.2-1.2 0L13.4 12 17 8.4z"/></svg>';
 // reclamo de testers de la prueba cerrada: solo web y no en iPhone/iPad; se quita solo al poner PLAY_URL, o con TESTERS=false
 const TESTERS=true,TEST_MAIL='hola@zigza.app',IS_IOS=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
@@ -744,17 +746,8 @@ function openTest(){$('tsRows').innerHTML=['ts1','ts2','ts3'].map((k,i)=>`<div c
 function closeTest(){$('testAsk').classList.add('hidden')}
 $('tsNo').onclick=closeTest;$('testAsk').addEventListener('click',e=>{if(e.target.id==='testAsk')closeTest()});
 $('tsCopy').onclick=()=>{const ok=()=>$('tsCopy').textContent=T('tsCopied'),sel=()=>getSelection().selectAllChildren($('tsAddr'));try{navigator.clipboard.writeText(TEST_MAIL).then(ok,sel)}catch(e){sel()}};
-function renderPlay(){if(IS_WEB&&TESTERS&&!PLAY_URL&&!IS_IOS){document.querySelectorAll('.playBox').forEach(b=>{b.innerHTML=`<p>${T('tsWhy')}</p><button type="button" class="pb">${PLAY_SVG}${T('tsBtn')}</button>`;b.querySelector('button').onclick=openTest});return}
+function renderPlay(){if(IS_WEB&&TESTERS&&!PLAY_URL&&!IS_IOS){document.querySelectorAll('.playBox').forEach(b=>{b.innerHTML=`<p>${T('tsWhy')}</p><button type="button" class="pb">${PLAY_SVG}${T(b.classList.contains('cta')?'tsSubj':'tsBtn')}</button>`;b.querySelector('button').onclick=openTest});return}
   document.querySelectorAll('.playBox').forEach(b=>b.innerHTML=`<p>${T('playWhy')}</p>`+(PLAY_URL?`<a href="${PLAY_URL}" target="_blank" rel="noopener">${PLAY_SVG}${T('playGet')}</a>`:`<span class="pb">${PLAY_SVG}${T('playSoon')}</span>`))}
-const WEB_LV=2,webLvLeft=()=>Math.max(0,WEB_LV-(store.get('webLv:'+today())||0));
-function webLimits(){}
-$('bWdSee').onclick=()=>viewDaily();
-function webCheck(){renderPlay();if(webLvLeft()>0||(G&&G.mode!=='levels'&&G.started&&!G.over))return;showWebDone()}
-function showWebDone(){const dp=store.get('dailyPlayed:'+LANG+':'+today())!=null,nl=webLvLeft();
-  const db=store.get('daily:'+LANG+':'+today())||0;$('wdT').textContent=dp?'✓ '+T('dailyDone')(db):T('limitT');
-  $('bWdLv').classList.toggle('hidden',nl<=0);$('bWdLv').textContent=T('playLevels')+' · '+T('lvLeft')(nl);$('bWdDaily').classList.toggle('hidden',dp||!DICT);const hr=store.get('dailyRes:'+LANG+':'+today())!=null;$('bWdSee').classList.toggle('hidden',!dp||!hr);$('bWdSee').textContent=T('seeRes');
-  const n=new Date(),m=new Date(n.getFullYear(),n.getMonth(),n.getDate()+1)-n;$('wdNext').textContent=T('comeBack')+' '+T('nextDaily')(Math.floor(m/3600000),Math.floor(m%3600000/60000));
-  ['start','pause'].forEach(p=>$(p).classList.add('hidden'));$('webDone').classList.remove('hidden')}
 function startTut(){const W={es:'sol',en:'sun',pt:'sol',fr:'sol',it:'sole',de:'ohr'}[LANG]||'sol';if(!DICT||!DICT.has(W))return;
   G.tut=W;const r=3,c0=Math.floor((COLS-W.length)/2);
   [...W].forEach((ch,i)=>{const t=G.cols[c0+i][r];t.ch=ch;t.sp=null;t.gold=false;paintTile(t);t.el.classList.add('tg')});
@@ -863,7 +856,6 @@ function fxTick(now){
 }
 
 function newGame(mode,rep){
-  if(IS_WEB&&mode==='levels'&&webLvLeft()<=0&&G){showWebDone();return}
   saveW();const free=mode==='chill',S=mode==='levels'?rep?{lv:rep,from:0,score:0}:W.get():mode==='daily'?store.get(dKey()):null;if(free)mode='daily';
   tilesEl.innerHTML='';$('links').innerHTML='';board.classList.remove('tut');paintBoard({});$('hand')&&$('hand').remove();
   const lvl=S&&S.lv?S.lv:mode==='fast'?5:1,score=S?S.score:0;
@@ -1154,6 +1146,7 @@ function check(){
   if(G.mode==='levels'&&G.score>=G.target){
     const st=starsOf(G.time),sec=Math.ceil(G.time),rec=saveStars(G.level,st);
     if(G.rep)return repDone(st,sec,rec);
+    if(DEMO&&G.level>=PW){store.set('demoFin:'+LANG,1);W.set({lv:PW,from:G.levelStart,score:G.levelStart});return demoDone(true)}
     if(G.level>=W.max)return allDone(st,sec);
     G.won={st,sec};
     G.level++;G.levelStart=G.prevTarget=G.score;G.target=G.score+need(G.level);G.speed=lvSpeed(G.level);G.shuffles++;G.time+=(G.level-1)%PW?LEVEL_BONUS:WORLD_BONUS;
@@ -1197,9 +1190,9 @@ function end(kind){
   if(d&&!fr)store.set(dKey(),null);if(d&&!fr)store.set('dailyRes:'+LANG+':'+today(),R);
   VIEW=false;renderOver(R,N);
 }
-function viewDaily(){const R=store.get('dailyRes:'+LANG+':'+today());if(!R)return;VIEW=true;$('pause').classList.add('hidden');$('webDone').classList.add('hidden');if(G)G.paused=true;renderOver(R,{});
-  if(G&&G.started&&!G.over&&!IS_WEB)$('bAgain').textContent=T('resume')}
-function closeView(){VIEW=false;$('over').classList.add('hidden');if(IS_WEB){webCheck();return}if(G&&!G.over){G.paused=false;last=performance.now()}}
+function viewDaily(){const R=store.get('dailyRes:'+LANG+':'+today());if(!R)return;VIEW=true;$('pause').classList.add('hidden');if(G)G.paused=true;renderOver(R,{});
+  if(G&&G.started&&!G.over)$('bAgain').textContent=T('resume')}
+function closeView(){VIEW=false;$('over').classList.add('hidden');if(G&&!G.over){G.paused=false;last=performance.now()}}
 function renderOver(R,N){
   const d=R.d,prev=R.prev||0,Gs={score:R.score,level:R.level,results:R.results,best:R.best,used:new Map(R.used),maxCombo:R.maxCombo};
   $('oTitle').textContent=T(R.done?'dailyEnd':'timeUp');
@@ -1314,7 +1307,7 @@ function goBack(nat){
   if(vis('spTip')){$('bSpOk').click();return true}
   if(vis('dTip')){$('bDTip').click();return true}
   if(vis('testAsk')){closeTest();return true}
-  if(vis('webDone'))return true;
+  if(vis('appAsk')){$('bApNo').click();return true}
   if(vis('updAsk')){$('bUpdNo').click();return true}
   if(vis('exitAsk')){$('exitAsk').classList.add('hidden');$('pause').classList.remove('hidden');return true}
   if(vis('recs')){closeRecs();return true}
@@ -1343,7 +1336,6 @@ if(AppUpd){
     if(i.updateAvailability!==2)return;
     if((i.updatePriority||0)>=4&&i.immediateUpdateAllowed)return AppUpd.performImmediateUpdate();
     if(i.flexibleUpdateAllowed)updAsk(false)}).catch(()=>{}),2500)}
-$('bWdLv').onclick=()=>{$('webDone').classList.add('hidden');newGame('levels')};$('bWdDaily').onclick=()=>{$('webDone').classList.add('hidden');newGame('daily')};
 const DT_IC=["<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M5 20h14M7 4h10M8 4c0 5 8 5 8 10M16 4c0 5-8 5-8 10\"/><path d=\"M4 4l16 16\"/></svg>", "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"8\" cy=\"9\" r=\"3\"/><circle cx=\"16\" cy=\"9\" r=\"3\"/><path d=\"M3 19c0-3 2.5-5 5-5s5 2 5 5M11 19c0-3 2.5-5 5-5s5 2 5 5\"/></svg>", "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"3.5\" y=\"5\" width=\"17\" height=\"15\" rx=\"2.5\"/><path d=\"M3.5 10h17M8 3v4M16 3v4\"/></svg>", "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 15V4M8 8l4-4 4 4\"/><path d=\"M5 13v5a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-5\"/></svg>"];
 function showDTip(){const a=L.t.dTip;if(!a)return;$('dTipP').textContent=T('daily').toUpperCase();$('dTipH').textContent=a[0];$('dTipR').innerHTML=a.slice(1).map((t,i)=>`<div class="drow"><span class="di">${DT_IC[i]}</span><span>${t}</span></div>`).join('');$('start').classList.add('hidden');$('dTip').classList.remove('hidden')}
 function maybeDTip(){if(store.get('seen:daily')||store.get('dailyPlayed:'+LANG+':'+today())!=null)return;showDTip()}
@@ -1351,7 +1343,7 @@ $('bDTip').onclick=()=>{store.set('seen:daily',1);$('dTip').classList.add('hidde
 $('bTutGo').onclick=()=>{$('tutDone').classList.add('hidden');last=performance.now();if(G&&!G.over)G.intro=true};$('bSpOk').onclick=()=>{$('spTip').classList.add('hidden');last=performance.now()};
 $('bLevels').onclick=()=>newGame('fast');
 $('bDaily').onclick=()=>{if(store.get('dailyPlayed:'+LANG+':'+today())!=null&&!(G&&G.mode==='daily'&&!G.over))viewDaily();else newGame('daily')};
-$('bAgain').onclick=()=>{if(VIEW&&G&&G.started&&!G.over&&!IS_WEB){closeView();return}VIEW=false;newGame(G&&G.mode==='fast'?'fast':'chill')};
+$('bAgain').onclick=()=>{if(VIEW&&G&&G.started&&!G.over){closeView();return}VIEW=false;newGame(G&&G.mode==='fast'?'fast':'chill')};
 $('bCopy').onclick=shareResult;
 // taller de animaciones
 const DEF={fall:.5,bo:3,sq:.06,pin:.32,bdur:.45,out:.3,puffs:10,pdur:.55,pop:1,spread:.65,stagger:45};
@@ -1430,7 +1422,7 @@ const ro=new ResizeObserver(()=>{fxSize();if(G)drawPath()});ro.observe(board);
 // ===== tres estilos: portada, mapa y partida guardada de Mundos =====
 // Se guarda la partida tal cual (tablero, reloj, puntos) y desde qué puntuación empezó el nivel, para repetirlo si se acaba el tiempo.
 const dKey=()=>'dSave:'+LANG+':'+today();
-const W={max:WORLDS.length*PW,key:()=>'mundos:'+LANG,get(){return store.get(this.key())},set(v){store.set(this.key(),v)}};
+const W={max:WORLDS.length*PW,key:()=>'mundos:'+LANG,get(){const s=store.get(this.key());if(DEMO&&s&&s.lv>PW){const p=tgt(PW)[0];return {lv:PW,from:p,score:p}}return s},set(v){store.set(this.key(),v)}};
 // puntos que pide cada nivel, un renglón por mundo; con el reloj siempre a la misma velocidad, se pueden pasar empezando con 2:00
 const NEED=[80,85,90,95,100,105,110,115,120,125, 130,133,136,139,142,145,148,151,154,157, 158,160,162,164,166,168,170,172,174,176, 178,180,181,183,184,186,188,189,191,192, 195,197,198,200,201,203,204,206,207,209, 220,223,226,229,232,235,238,241,244,247, 248,250,251,253,254,256,258,259,261,262, 264,266,268,270,272,274,276,278,280,282];
 const need=lv=>NEED[lv-1]||NEED[NEED.length-1],lvSpeed=()=>1;
@@ -1463,8 +1455,15 @@ const stLegend=()=>[[3,'1:00 o más'],[2,'0:30 o más'],[1,'pasar']];
 function starTip(){if(!G||G.over||G.mode!=='levels'||store.get('seen:stars'))return;if(modalOpen()||drag||G.busy||G.path.length)return setTimeout(starTip,700);
   store.set('seen:stars',1);$('stRows').innerHTML=[[3,'Te queda <b>1:00 o más</b>'],[2,'Te quedan <b>30 segundos o más</b>'],[1,'Pasas el nivel, aunque sea <b>por los pelos</b>']].map(([n,t])=>`<div class="drow">${stars(n)}<span>${t}</span></div>`).join('');$('stTip').classList.remove('hidden')}
 $('bStTip').onclick=()=>{$('stTip').classList.add('hidden');resetClock()};
-const hideScr=()=>{['map','lost','over','pause','fastAsk','stTip'].forEach(k=>$(k).classList.add('hidden'));VIEW=false};
+const hideScr=()=>{['appAsk','map','lost','over','pause','fastAsk','stTip'].forEach(k=>$(k).classList.add('hidden'));VIEW=false};
+// lo que en la web es solo de la app: Fast (k='fast') o un mundo
+const appWorlds=()=>WORLDS.slice(1).map(w=>`<img src="img/w_${w.ic}.png" alt="">`).join('');
+function appOnly(k){if(G&&!vis('map')&&!vis('lost')&&!vis('over'))G.paused=true;const w=WORLDS[k],b=$('appAsk'),back=vis('pause');
+  $('apI').src=w?`img/w_${w.ic}.png`:'img/clock.png';$('apT').textContent=w?T('wN')[w.id]+' está en la app':'Fast está en la app';
+  $('apP').innerHTML=w?`${MR[w.id]} y una ficha que solo sale aquí: <b>${T('tile_'+w.own).replace(/^[^\p{L}]+/u,'')}</b>.`:'Dos minutos, sin niveles y con todas las fichas: a por tu récord.';b.querySelector('.wrow').innerHTML='';renderPlay();
+  $('bApNo').onclick=()=>{b.classList.add('hidden');resetClock()};b.classList.remove('hidden')}
 function play(mode,sure){
+  if(DEMO&&mode==='fast')return appOnly('fast');
   if(!sure&&mode!=='fast'&&G&&G.mode==='fast'&&G.started&&!G.over){hideScr();G.paused=true;$('bFaYes').onclick=()=>play(mode,true);$('fastAsk').classList.remove('hidden');return}
   // si esa misma partida sigue abierta, se vuelve a ella; si no, empieza (o se recupera la guardada)
   if(G&&G.started&&!G.over&&!G.rep&&mode===(G.free?'chill':G.mode)){hideScr();G.paused=false;resetClock();return}
@@ -1472,7 +1471,6 @@ function play(mode,sure){
 function playRep(lv){saveW();hideScr();newGame('levels',lv)}
 function lose(){
   G.over=true;G.path=[];G.cLeft=0;comboOff();drawPath();sfx('fail');
-  if(IS_WEB)store.set('webLv:'+today(),(store.get('webLv:'+today())||0)+1);
   const left=G.target-G.score,lv=G.level;if(G.rep)return lostBox(`<img src="img/clock.png" alt=""><h2>¡Se acabó el tiempo!</h2><p>Te faltaban <b>${left} puntos</b> para pasar el nivel ${lv}. Conservas las estrellas que ya tenías.</p>`,'Repetir nivel '+lv,lv);W.set({lv,from:G.levelStart,score:G.levelStart});
   const w=WORLDS[worldOf(lv)];
   lostBox(`<img src="img/clock.png" alt=""><h2>¡Se acabó el tiempo!</h2><p>Te faltaban <b>${left} puntos</b> para pasar el nivel ${lv}. No pierdes lo que llevas: sigues en ${T('wN')[w.id]}.</p>`,'Repetir nivel '+lv);
@@ -1482,17 +1480,20 @@ function repDone(st,sec,rec){
   const lv=G.level;G.over=true;G.path=[];comboOff();drawPath();hud();sfx('level');confetti();
   lostBox(`${stars(st)}<h2>${rec?'¡Has mejorado el nivel ':'Nivel '}${lv}${rec?'!':' superado'}</h2><p>Te ha sobrado <b>${mmss(sec)}</b>. ${st===3?'Ya tienes las tres estrellas.':`Para ${st===2?'la tercera':'la segunda'} estrella tiene que quedarte ${mmss(st===2?ST3:ST2)}.`}</p>`,'Repetir nivel '+lv,lv);
 }
+// web: fin de la muestra. También sale al volver otro día, con el reto a mano
+function demoDone(now){G.over=true;G.path=[];comboOff();drawPath();if(now){hud();confetti();sfx('level')}
+  lostBox(`<img src="img/w_${WORLDS[1].ic}.png" alt=""><h2>${now?'¡Chicle completado!':'Sigue en la app'}</h2><p>Tienes <b>${sumStars(1,PW)} de ${PW*3} estrellas</b>. Te esperan 7 mundos más, cada uno con su tablero y su ficha.</p><div class="wrow">${appWorlds()}</div>`,'',0,true)}
 function allDone(st=1,sec=0){G.over=true;store.set('mundosFin:'+LANG,1);W.set({lv:W.max,from:G.levelStart,score:G.levelStart});confetti();sfx('level');lostBox(`<img src="img/cup.png" alt=""><h2>¡Mapa completado!</h2><p>Has pasado los ${W.max} niveles y tienes <b>${sumStars()} de ${W.max*3} estrellas</b>. Consigue las que te faltan desde el mapa.</p>`,'Repetir nivel '+W.max)}
 const sumStars=(a=1,b=W.max)=>{const s=getStars();let n=0;for(let l=a;l<=b;l++)n+=s[l]||0;return n};
-function lostBox(html,again,rep){
+function lostBox(html,again,rep,app){
   const S=W.get(),now=S?S.lv:1;
-  const b=$('lost').firstElementChild;b.innerHTML=html+`<div class="btns col"><button class="gold" id="lAgain">${again}</button>${rep?`<button id="lBack">Volver al nivel ${now}</button>`:''}<button id="lMap" style="background:#5ec8ff;color:#0d1b4a;box-shadow:0 4px 0 #2a86c4">Ver el mapa</button><p class="mlab">Otros estilos</p><div class="modes" id="mLost"></div></div>`;
-  $('lAgain').onclick=()=>rep?playRep(rep):play('levels');if(rep)$('lBack').onclick=()=>play('levels');$('lMap').onclick=()=>showMap('lost');renderModes($('mLost'),'levels');$('lost').classList.remove('hidden')}
+  const b=$('lost').firstElementChild;b.innerHTML=html+`<div class="btns col">${app?'<div class="playBox cta"></div>':''}${again?`<button class="gold" id="lAgain">${again}</button>`:''}${rep?`<button id="lBack">Volver al nivel ${now}</button>`:''}<button id="lMap" style="background:#5ec8ff;color:#0d1b4a;box-shadow:0 4px 0 #2a86c4">Ver el mapa</button><p class="mlab">Otros estilos</p><div class="modes" id="mLost"></div></div>`;
+  if(again)$('lAgain').onclick=()=>rep?playRep(rep):play('levels');if(rep)$('lBack').onclick=()=>play('levels');$('lMap').onclick=()=>showMap('lost');if(app)renderPlay();renderModes($('mLost'),'levels');$('lost').classList.remove('hidden')}
 // tarjetas para cambiar de estilo: siempre los dos que no se están jugando
 function renderModes(box,now=G?G.mode:'levels'){
   const S=W.get(),lv=S?S.lv:1,wd=WORLDS[worldOf(lv)],bf=store.get('bestFast:'+LANG)||0,k=LANG+':'+today(),ds=store.get(dKey()),dp=!ds&&store.get('dailyPlayed:'+k)!=null,db=store.get('daily:'+k)||0;
   const all=[['levels','levels','Mundos',`Nivel ${lv}`,`w_${wd.ic}`,wd.b1||wd.c1,wd.b2||wd.c2],['fast','fast','Fast',bf?'Récord '+bf:'2 minutos','clock','#ff9a3c','#ea6a12'],['daily',dp?'chill':'daily','Chill',dp?'Hoy ✓ '+db:ds?'Quedan '+ds.left:T('newD'),'beach','#4fbcf5','#2a7de1']];
-  box.innerHTML=all.filter(m=>m[0]!==now).map(([id,go,n,s,ic,c1,c2])=>`<button type="button" class="card" data-go="${go}" style="--c1:${c1};--c2:${c2};--cd:color-mix(in srgb,${c2} 60%,#000)"><img src="img/${ic}.png" alt=""><span><b>${n}</b><small${id==='daily'&&!dp?' class="new"':''}>${s}</small></span></button>`).join('');
+  box.innerHTML=all.filter(m=>m[0]!==now).map(([id,go,n,s,ic,c1,c2])=>`<button type="button" class="card${DEMO&&id==='fast'?' app':''}" data-go="${go}" style="--c1:${c1};--c2:${c2};--cd:color-mix(in srgb,${c2} 60%,#000)"><img src="img/${ic}.png" alt=""><span><b>${n}</b><small${DEMO&&id==='fast'?' class="appT"':id==='daily'&&!dp?' class="new"':''}>${DEMO&&id==='fast'?'En la app':s}</small></span></button>`).join('');
   box.querySelectorAll('.card').forEach(b=>b.onclick=()=>play(b.dataset.go));
 }
 let mapFrom=null;
@@ -1500,20 +1501,21 @@ const MX=[48,114,180,246,312],MB=222,MG=16,MR=['Tablero de siempre','Las letras 
 // cada mundo es una banda con dos filas de 5 niveles, de ida y vuelta; se desplaza en vertical y se abre donde está el jugador
 function showMap(from){
   const again=!vis('map');if(again)saveW();mapFrom=from;if(G)G.paused=true;
-  const S=W.get(),lv=S?S.lv:(from==='game'&&G&&!G.rep?G.level:1),cw=worldOf(lv),z=Math.min(innerWidth,460)/360,ss=getStars();
+  const S=W.get(),fin=DEMO&&store.get('demoFin:'+LANG),lv=fin?PW+1:S?S.lv:(from==='game'&&G&&!G.rep?G.level:1),cw=fin?0:worldOf(lv),z=Math.min(innerWidth,460)/360,ss=getStars();
   const top=w=>8+w*(MB+MG),at=n=>{const w=Math.floor((n-1)/PW),i=(n-1)%PW,row=Math.floor(i/5),k=i%5;return [MX[row?4-k:k],top(w)+(row?178:98)+(k%2?-7:0)]};
   const all=Array.from({length:W.max},(_,i)=>at(i+1)),end=[MX[0],top(WORLDS.length)],H=end[1]+54,ln='fill="none" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"',P=a=>a.map(p=>p.join()).join(' ');
-  $('map').classList.remove('hidden');$('mPill').textContent=`Nivel ${lv} de ${W.max}`;$('mLeg').innerHTML=stLegend().map(([n,t])=>`<span>${stars(n)}${t}</span>`).join('');
+  $('map').classList.remove('hidden');$('mPill').textContent=fin?'Chicle completado':`Nivel ${lv} de ${DEMO?PW:W.max}`;$('mLeg').innerHTML=stLegend().map(([n,t])=>`<span>${stars(n)}${t}</span>`).join('');
   $('mIn').style.height=H+'px';$('mIn').style.zoom=z;
   const [cx,cy]=all[lv-1],yx=Math.max(62,Math.min(298,cx));
-  $('mIn').innerHTML=WORLDS.map((wd,i)=>`<div class="band${i>cw?' lk':''}${i===cw?' on':''}" style="top:${top(i)}px;height:${MB}px;--w1:${wd.b1||wd.c1};--w2:${wd.b2||wd.c2}"><div class="n"><img src="img/w_${wd.ic}.png" alt=""><div><b>${T('wN')[wd.id]}</b><small>${MR[wd.id]}</small></div>${i<=cw?`<em><i class="st on"></i>${sumStars(i*PW+1,i*PW+PW)}/${PW*3}</em>`:''}</div></div>`).join('')
+  $('mIn').innerHTML=WORLDS.map((wd,i)=>`<div data-w="${i}" class="band${DEMO&&i?' tap':''}${i>cw?' lk':''}${i===cw?' on':''}" style="top:${top(i)}px;height:${MB}px;--w1:${wd.b1||wd.c1};--w2:${wd.b2||wd.c2}"><div class="n"><img src="img/w_${wd.ic}.png" alt=""><div><b>${T('wN')[wd.id]}</b><small>${MR[wd.id]}</small></div>${DEMO&&i?'<em class="appT">En la app</em>':i<=cw?`<em><i class="st on"></i>${sumStars(i*PW+1,i*PW+PW)}/${PW*3}</em>`:''}</div></div>`).join('')
    +`<div class="band more" style="top:${end[1]}px">Pronto, más mundos</div>`
-   +`<svg width="360" height="${H}"><polyline points="${P(all.concat([end]))}" ${ln} stroke="rgba(255,255,255,.55)" stroke-dasharray="1 12"/><polyline points="${P(all.slice(0,lv))}" ${ln} stroke="#ffd23f"/></svg>`
-   +all.map(([x,y],i)=>{const n=i+1,ok=n<=lv,wd=WORLDS[worldOf(n)];return `<${ok?'button type="button"':'div'} data-n="${n}" class="nd${n<lv?'':n===lv?' cur':' lk'}" style="left:${x}px;top:${y}px;--w2:${wd.b2||wd.c2}">${n}${n<lv?stars(ss[n]||0):''}</${ok?'button':'div'}>`}).join('')
-   +`<div class="you" style="left:${yx}px;top:${cy+34}px;--ax:calc(50% + ${cx-yx}px)">Estás aquí</div>`;
-  const pick=n=>{$('mIn').querySelectorAll('.sel').forEach(e=>e.classList.remove('sel'));if(n!==lv)$('mIn').querySelector(`[data-n="${n}"]`).classList.add('sel');
+   +`<svg width="360" height="${H}"><polyline points="${P(all.concat([end]))}" ${ln} stroke="rgba(255,255,255,.55)" stroke-dasharray="1 12"/><polyline points="${P(all.slice(0,fin?PW:lv))}" ${ln} stroke="#ffd23f"/></svg>`
+   +all.map(([x,y],i)=>{const n=i+1,ok=fin?n<lv:n<=lv,wd=WORLDS[worldOf(n)];return `<${ok?'button type="button"':'div'} data-n="${n}" class="nd${n<lv?'':n===lv&&!fin?' cur':' lk'}" style="left:${x}px;top:${y}px;--w2:${wd.b2||wd.c2}">${n}${n<lv?stars(ss[n]||0):''}</${ok?'button':'div'}>`}).join('')
+   +(fin?'':`<div class="you" style="left:${yx}px;top:${cy+34}px;--ax:calc(50% + ${cx-yx}px)">Estás aquí</div>`);
+  const pick=n=>{$('mIn').querySelectorAll('.sel').forEach(e=>e.classList.remove('sel'));if(n!==lv||fin)$('mIn').querySelector(`[data-n="${n}"]`).classList.add('sel');
     $('mGo').textContent=n===lv?(S?'Seguir en el nivel ':'Empezar el nivel ')+lv:'Repetir el nivel '+n;$('mGo').onclick=n===lv?goMap:()=>playRep(n)};
-  $('mIn').querySelectorAll('button.nd').forEach(b=>b.onclick=()=>+b.dataset.n===lv?goMap():pick(+b.dataset.n));pick(lv);
+  $('mIn').querySelectorAll('button.nd').forEach(b=>b.onclick=()=>+b.dataset.n===lv?goMap():pick(+b.dataset.n));pick(fin?PW:lv);
+  if(DEMO)$('mIn').onclick=e=>{const y=(e.clientY-$('mIn').getBoundingClientRect().top)/z,i=Math.floor((y-8)/(MB+MG));if(i>0&&i<WORLDS.length)appOnly(i)};
   if(again){const sc=$('mScroll');sc.scrollTop=Math.max(0,cy*z-sc.clientHeight/2)}
 }
 function goMap(){if(mapFrom==='game'&&!G.rep){closeMap();return}play('levels')}
@@ -1523,7 +1525,7 @@ $('hLvlBox').onclick=()=>{if(G&&G.mode==='levels'&&!G.over&&!G.busy&&!modalOpen(
 addEventListener('resize',()=>{if(vis('map')&&mapFrom)showMap(mapFrom)});
 // los récords de la partida por niveles de antes pasan a Fast
 if(store.get('bestFast:'+LANG)==null&&store.get('best:'+LANG))store.set('bestFast:'+LANG,store.get('best:'+LANG));
-applyLangUI();loadDict();newGame('levels');if(IS_WEB||store.get('noHelp')||!store.get('tut'))$('start').classList.add('hidden');
+applyLangUI();loadDict();newGame('levels');if(DEMO&&store.get('demoFin:'+LANG))demoDone();if(IS_WEB||store.get('noHelp')||!store.get('tut'))$('start').classList.add('hidden');
 $('langs').addEventListener('click',e=>{const k=e.target.dataset.l;if(k)setLang(k)});
 $('bLang').onclick=()=>$('langPanel').classList.remove('hidden');
 $('bLang2').onclick=()=>{$('pause').classList.add('hidden');$('langPanel').classList.remove('hidden')};
