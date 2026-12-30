@@ -305,7 +305,7 @@ header,.hud,#word,#tiles,.ctrl{-webkit-text-size-adjust:100%;text-size-adjust:10
 #mIn .you::after{content:"";position:absolute;left:var(--ax,50%);top:-7px;margin-left:-8px;border:8px solid transparent;border-bottom-color:#ff4fa3;border-top:0}@keyframes you{to{transform:translateY(4px)}}
 #map .go{flex:none;width:calc(100% - 28px);max-width:420px;margin:10px auto calc(14px + var(--sb,0px));min-height:54px;font-size:19px}
 #hLvlBox.mp{cursor:pointer;position:relative}#hLvlBox.mp::after{content:"";position:absolute;right:-7px;top:-9px;width:28px;height:28px;border-radius:50%;background:#5ec8ff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230d1b4a' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 4 3.500 6.500v13L9 17l6 3 5.500-2.500v-13L15 7z M9 4v13M15 7v13'/%3E%3C/svg%3E") no-repeat center/17px;box-shadow:0 2px 0 #2a86c4}
-#lost>div>img{width:92px;height:92px;margin:-4px auto 2px;display:block}#lost>div>p{font-size:17px;line-height:1.35;margin:0 0 18px}#lost>div>p b{color:var(--gold)}
+#fastAsk p{font-size:17px;margin:0 0 18px}#lost>div>img{width:92px;height:92px;margin:-4px auto 2px;display:block}#lost>div>p{font-size:17px;line-height:1.35;margin:0 0 18px}#lost>div>p b{color:var(--gold)}
 @media(prefers-reduced-motion:reduce){#mIn .you{animation:none}}
 </style>
 </head>
@@ -315,6 +315,11 @@ header,.hud,#word,#tiles,.ctrl{-webkit-text-size-adjust:100%;text-size-adjust:10
   <div id="dPill" data-i="daily">Reto del día</div>
   <div id="map" class="modal scr hidden"><div class="mh"><button type="button" id="mBack" aria-label="Volver"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><h2>Tu mapa</h2><span id="mPill"></span></div><div id="mScroll"><div id="mIn"></div></div><button type="button" id="mGo" class="gold go"></button></div>
   <div class="panel modal hidden" id="lost"><div></div></div>
+  <div class="panel modal hidden" id="fastAsk"><div>
+    <h2>¿Salir de Fast?</h2>
+    <p>Perderás esta partida.</p>
+    <div class="btns col"><button id="bFaNo" class="gold">Seguir jugando</button><button id="bFaYes" style="background:#ff4fa3;color:#fff;box-shadow:0 4px 0 #c2186f">Salir</button></div>
+  </div></div>
   <div class="hud">
     <div class="side" id="hLvlBox"><span data-i="level">Nivel</span><b id="hLvl">1</b></div>
     <div class="mid"><div class="score"><span data-i="points">Puntos</span><b id="hScore">0</b></div><div id="hTimeBox"><b id="hTime">2:00</b><i id="hFz"></i></div><div class="cmbw"><span id="combo"></span></div><div id="dProg"><div class="dots"></div><p></p></div><div id="hRec"></div></div>
@@ -652,7 +657,7 @@ function countUp(from,to){
   const step=now=>{const k=Math.min(1,(now-t0)/d);G.shown=Math.round(from+(to-from)*(1-Math.pow(1-k,3)));el.textContent=G.shown;if(k<1)requestAnimationFrame(step);else{G.shown=null;hud()}};
   el.classList.remove('pop');void el.offsetWidth;el.classList.add('pop');requestAnimationFrame(step);
 }
-function renderLegend(){const g=L.t.legend;if(!g)return;$('helpIntro').textContent=L.t[document.body.classList.contains('web')||(typeof G!=='undefined'&&G&&G.mode==='daily')?'helpIntroD':'helpIntro']||'';const tl=(c,ch,x)=>`<div class="t ${c}"><span>${c==='wild'?'':ch.toUpperCase()+'<sub>'+(VAL[ch]||1)+'</sub>'}${x||''}</span></div>`;
+function renderLegend(){const g=L.t.legend;if(!g)return;$('helpIntro').textContent=L.t[(typeof G!=='undefined'&&G&&G.mode==='daily')?'helpIntroD':'helpIntro']||'';const tl=(c,ch,x)=>`<div class="t ${c}"><span>${c==='wild'?'':ch.toUpperCase()+'<sub>'+(VAL[ch]||1)+'</sub>'}${x||''}</span></div>`;
   const ts=[tl('clock c10','r','<i class="secs">+10</i>'),tl('bomb','e'),tl('wild'),tl('g','z')];
   $('legend').innerHTML=['clock','bomb','wild','gold','ice','mag'].map(legRow).join('');
   $('pills').innerHTML=g.slice(8).map(x=>`<span>${x}</span>`).join('')}
@@ -670,11 +675,9 @@ $('tsCopy').onclick=()=>{const ok=()=>$('tsCopy').textContent=T('tsCopied'),sel=
 function renderPlay(){if(IS_WEB&&TESTERS&&!PLAY_URL&&!IS_IOS){document.querySelectorAll('.playBox').forEach(b=>{b.innerHTML=`<p>${T('tsWhy')}</p><button type="button" class="pb">${PLAY_SVG}${T('tsBtn')}</button>`;b.querySelector('button').onclick=openTest});return}
   document.querySelectorAll('.playBox').forEach(b=>b.innerHTML=`<p>${T('playWhy')}</p>`+(PLAY_URL?`<a href="${PLAY_URL}" target="_blank" rel="noopener">${PLAY_SVG}${T('playGet')}</a>`:`<span class="pb">${PLAY_SVG}${T('playSoon')}</span>`))}
 const WEB_LV=2,webLvLeft=()=>Math.max(0,WEB_LV-(store.get('webLv:'+today())||0));
-function webLimits(){if(!IS_WEB)return;const n=webLvLeft();
-  $('lvPill').textContent=T('lvLeft')(n);$('lvPill').classList.remove('hidden');$('bLevels').disabled=!DICT||n<=0;
-  if(n<=0)$('bAgain').classList.add('hidden');else{$('bAgain').classList.remove('hidden');if(!/·/.test($('bAgain').textContent))$('bAgain').textContent+=' · '+T('lvLeft')(n)}}
+function webLimits(){}
 $('bWdSee').onclick=()=>viewDaily();
-function webCheck(){renderPlay();const k='dailyPlayed:'+LANG+':'+today();if(store.get(k)==null||(G&&G.mode==='daily'&&G.started))return;showWebDone()}
+function webCheck(){renderPlay();if(webLvLeft()>0||(G&&G.mode!=='levels'&&G.started&&!G.over))return;showWebDone()}
 function showWebDone(){const dp=store.get('dailyPlayed:'+LANG+':'+today())!=null,nl=webLvLeft();
   const db=store.get('daily:'+LANG+':'+today())||0;$('wdT').textContent=dp?'✓ '+T('dailyDone')(db):T('limitT');
   $('bWdLv').classList.toggle('hidden',nl<=0);$('bWdLv').textContent=T('playLevels')+' · '+T('lvLeft')(nl);$('bWdDaily').classList.toggle('hidden',dp||!DICT);const hr=store.get('dailyRes:'+LANG+':'+today())!=null;$('bWdSee').classList.toggle('hidden',!dp||!hr);$('bWdSee').textContent=T('seeRes');
@@ -859,7 +862,7 @@ let drag=false,moved=false,tapSubmit=false;
 board.addEventListener('pointerdown',e=>{
   if(!G||G.busy||G.over||!DICT||!$('over').classList.contains('hidden')||modalOpen())return;
   endIntro();
-  if(!G.started){G.started=true;resetClock();if(IS_WEB&&G.mode==='levels')store.set('webLv:'+today(),(store.get('webLv:'+today())||0)+1);if(G.mode==='daily'&&!G.free){store.set('dailyPlayed:'+LANG+':'+today(),1);updDaily()}}
+  if(!G.started){G.started=true;resetClock();if(G.mode==='daily'&&!G.free){store.set('dailyPlayed:'+LANG+':'+today(),1);updDaily()}}
   const t=tileAt(e);if(!t)return;
   try{board.setPointerCapture(e.pointerId)}catch(_){}
   drag=true;moved=false;tapSubmit=false;
@@ -1161,6 +1164,7 @@ function goBack(nat){
   if(vis('start')){if(!$('bPlay').disabled)$('bPlay').click();return true}
   if(vis('pause')){if(nat)return false;closePause();return true}
   if(vis('map')){closeMap();return true}
+  if(vis('fastAsk')){$('bFaNo').click();return true}
   if(vis('lost'))return false;
   if(vis('over')){if(VIEW){closeView();return true}return false}
   openPause();return true;
@@ -1289,13 +1293,15 @@ function dress(S){
 function putBoard(S){
   S.board.forEach((col,c)=>col.forEach(([ch,g,sp,secs],r)=>{const t=G.cols[c][r];t.ch=ch;t.gold=!!g;t.sp=sp;t.secs=secs;t.fix=sp==='void'||sp==='stone';const pin=t.el.classList.contains('pin');paintTile(t);if(pin)t.el.classList.add('pin')}));
 }
-const hideScr=()=>{['map','lost','over','pause'].forEach(k=>$(k).classList.add('hidden'));VIEW=false};
-function play(mode){
+const hideScr=()=>{['map','lost','over','pause','fastAsk'].forEach(k=>$(k).classList.add('hidden'));VIEW=false};
+function play(mode,sure){
+  if(!sure&&mode!=='fast'&&G&&G.mode==='fast'&&G.started&&!G.over){hideScr();G.paused=true;$('bFaYes').onclick=()=>play(mode,true);$('fastAsk').classList.remove('hidden');return}
   // si esa misma partida sigue abierta, se vuelve a ella; si no, empieza (o se recupera la guardada)
   if(G&&G.started&&!G.over&&mode===(G.free?'chill':G.mode)){hideScr();G.paused=false;resetClock();return}
   hideScr();newGame(mode)}
 function lose(){
   G.over=true;G.path=[];G.cLeft=0;comboOff();drawPath();sfx('fail');
+  if(IS_WEB)store.set('webLv:'+today(),(store.get('webLv:'+today())||0)+1);
   const left=G.target-G.score,lv=G.level;W.set({lv,from:G.levelStart,score:G.levelStart});
   const w=WORLDS[worldOf(lv)];
   lostBox(`<img src="img/clock.png" alt=""><h2>¡Se acabó el tiempo!</h2><p>Te faltaban <b>${left} puntos</b> para pasar el nivel ${lv}. No pierdes lo que llevas: sigues en ${T('wN')[worldOf(lv)]}.</p>`,'Repetir nivel '+lv);
@@ -1332,12 +1338,12 @@ function showMap(from){
 }
 function goMap(){if(mapFrom==='game'){closeMap();return}play('levels')}
 function closeMap(){$('map').classList.add('hidden');if(mapFrom==='game'&&G){G.paused=false;resetClock()}}
-$('mBack').onclick=closeMap;$('bMapM').onclick=()=>{$('pause').classList.add('hidden');showMap('game')};
+$('bFaNo').onclick=()=>{hideScr();G.paused=false;resetClock()};$('mBack').onclick=closeMap;$('bMapM').onclick=()=>{$('pause').classList.add('hidden');showMap('game')};
 $('hLvlBox').onclick=()=>{if(G&&G.mode==='levels'&&!G.over&&!G.busy&&!modalOpen())showMap('game')};
 addEventListener('resize',()=>{if(vis('map')&&mapFrom)showMap(mapFrom)});
 // los récords de la partida por niveles de antes pasan a Fast
 if(store.get('bestFast:'+LANG)==null&&store.get('best:'+LANG))store.set('bestFast:'+LANG,store.get('best:'+LANG));
-applyLangUI();loadDict();newGame(IS_WEB?'daily':'levels');if(IS_WEB||store.get('noHelp')||!store.get('tut'))$('start').classList.add('hidden');
+applyLangUI();loadDict();newGame('levels');if(IS_WEB||store.get('noHelp')||!store.get('tut'))$('start').classList.add('hidden');
 $('langs').addEventListener('click',e=>{const k=e.target.dataset.l;if(k)setLang(k)});
 $('bLang').onclick=()=>$('langPanel').classList.remove('hidden');
 $('bLang2').onclick=()=>{$('pause').classList.add('hidden');$('langPanel').classList.remove('hidden')};
