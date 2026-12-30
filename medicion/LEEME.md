@@ -9,8 +9,8 @@ El juego avisa de tres cosas: `llega` (primer intento en un nivel), `falla` (se 
 Fast y Chill no se miden.
 
 ## Para activarla (en este orden, con el visto bueno de Borja)
-1. Cloudflare: crear la base D1 `zigza-medicion` con **jurisdicción `eu`** (no se puede cambiar después) y ejecutar `schema.sql`.
-2. Crear el Worker `zigza-medicion` con `worker.js`, enlazar la base como `DB`, añadir el secreto `CLAVE` y dejar los registros (observability) apagados.
+1. HECHO (30-dic): base D1 `zigza-medicion` en la UE y Worker del mismo nombre, sin registros, en la cuenta de La Conexión del Día.
+2. El secreto `CLAVE` lo pone Borja en la configuración del Worker. Borrar la fila de prueba: `DELETE FROM conteo WHERE curva=99;`
 3. Poner la dirección del Worker en `MED_URL` y la fecha en `www/privacy.html` (`FECHA-DE-ACTIVACION`).
 4. Play Console > Seguridad de los datos, **antes de enviar la versión**:
    - ¿Recoge datos? Sí. ¿Los comparte? No (Cloudflare es proveedor).
