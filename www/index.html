@@ -1035,7 +1035,9 @@ function ownSeed(now){
 function ownPut(k){
   const pool=G.cols.flat().filter(t=>!t.fix&&!t.sp&&!t.gold&&!G.path.includes(t)).sort(()=>Math.random()-.5);
   if(k==='lia'){const s=liaSpots();if(s.length){G.lia=s[Math.floor(Math.random()*s.length)];G.liaNew=true}return}
-  if(k==='gum'){for(const a of pool){const b=pool.find(x=>x!==a&&Math.abs(x.c-a.c)+Math.abs(x.r-a.r)===1);if(b){a.sp=b.sp='gum';a.mate=b;b.mate=a;repaint(a);repaint(b);return}}return}
+  // el pegote une dos letras que ya van seguidas en alguna palabra del tablero, para que se pueda usar
+  if(k==='gum'){for(let i=0;DICT&&i<3;i++){const w=findWord()||[],j=w.findIndex((t,i)=>i&&pool.includes(t)&&pool.includes(w[i-1])&&Math.abs(t.c-w[i-1].c)+Math.abs(t.r-w[i-1].r)===1);if(j>0){const a=w[j-1],b=w[j];a.sp=b.sp='gum';a.mate=b;b.mate=a;repaint(a);repaint(b);return}}
+    for(const a of pool){const b=pool.find(x=>x!==a&&Math.abs(x.c-a.c)+Math.abs(x.r-a.r)===1);if(b){a.sp=b.sp='gum';a.mate=b;b.mate=a;repaint(a);repaint(b);return}}return}
   // lejos del borde: la ola, el imán y el prisma lucen y rinden más con letras alrededor
   const t=pool.find(t=>t.c>0&&t.c<COLS-1&&t.r>0&&t.r<ROWS-1)||pool[0];if(!t)return;t.sp=k;if(k==='sand')t.secs=SAND_T;repaint(t);
 }
