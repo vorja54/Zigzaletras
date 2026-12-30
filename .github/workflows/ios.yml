@@ -18,6 +18,7 @@ jobs:
           node-version: 24
       - run: xcodebuild -version && xcrun simctl list devices available
       - run: npm ci
+      - run: rm -f www/vercel.json # es de la web, no de la app
       - run: npx cap sync ios
       - name: Compilar para iPhone (sin firma)
         working-directory: ios/App
