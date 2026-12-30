@@ -1,0 +1,30 @@
+# Medición anónima de Mundos
+
+El juego avisa de tres cosas: `llega` (primer intento en un nivel), `falla` (se acaba el tiempo) y `pasa`. Con cada aviso van el nivel, el número de intento, los segundos jugados en el nivel, el idioma, app o web, y la versión de la dificultad (`MED_CURVA`). No hay identificador de jugador ni de dispositivo.
+
+- Juego: objeto `med` en `www/index.html`. **Apagado** mientras `MED_URL` esté vacío: ni guarda ni envía.
+- Receptor: `worker.js` (Cloudflare Worker) + `schema.sql` (D1). Solo guarda sumas por semana y nivel.
+- Interruptor para el jugador: botón en `www/privacy.html`.
+
+Fast y Chill no se miden.
+
+## Para activarla (en este orden, con el visto bueno de Borja)
+1. Cloudflare: crear la base D1 `zigza-medicion` con **jurisdicción `eu`** (no se puede cambiar después) y ejecutar `schema.sql`.
+2. Crear el Worker `zigza-medicion` con `worker.js`, enlazar la base como `DB`, añadir el secreto `CLAVE` y dejar los registros (observability) apagados.
+3. Poner la dirección del Worker en `MED_URL` y la fecha en `www/privacy.html` (`FECHA-DE-ACTIVACION`).
+4. Play Console > Seguridad de los datos, **antes de enviar la versión**:
+   - ¿Recoge datos? Sí. ¿Los comparte? No (Cloudflare es proveedor).
+   - Tipo: Actividad en la app > Otras acciones (Google incluye aquí la jugabilidad) y Actividad en la app > Interacciones en la app.
+   - Recogida opcional (se puede desactivar). Finalidad: Analítica. Tratamiento efímero: no.
+   - Cifrado en tránsito: sí. Solicitud de borrado: no (no se puede saber de quién es cada dato).
+5. Publicar la web (la política nueva) y después la versión de la app.
+6. Actualizar `tiendas/guia-play-console.md`, `tiendas/guia-cuentas.md` y `tiendas/fichas.md`, que dicen que no se recogen datos.
+
+No fusionar esta rama a `main` antes: publicaría la política nueva y los tres modos.
+
+Si cambian los puntos por nivel (`NEED`) o el tiempo inicial, subir `MED_CURVA`.
+
+## Límites
+- Quien reinstala o borra datos vuelve a contar como jugador nuevo.
+- La dirección del receptor es pública: alguien podría enviar datos falsos.
+- Si se corta la conexión justo al confirmar, un aviso puede contarse dos veces.

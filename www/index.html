@@ -806,9 +806,9 @@ function tick(now){
   const dt=Math.min(.1,(now-last)/1000);last=now;
   if(G.over)return;
   if(G.intro&&DICT&&!document.hidden&&!G.tut&&!G.paused&&!modalOpen())worldIntro();
-  if(!document.hidden&&G.started&&!G.paused&&!G.introOn&&!G.tut&&!modalOpen()){if(G.mode!=='daily'){if(G.freeze>0)G.freeze=Math.max(0,G.freeze-dt);else G.time-=dt*G.speed;if(G.mode==='fast'){G.el+=dt;G.speed=Math.min(SPEED_MAX,1+Math.floor(G.el/30)*.05)}comboTick(dt)}if(!G.busy&&!drag){G.idle=(G.idle||0)+dt;if(G.idle>=HINT_T&&!G.hint)showHint()}}
+  if(!document.hidden&&G.started&&!G.paused&&!G.introOn&&!G.tut&&!modalOpen()){if(G.mode!=='daily'){if(G.freeze>0)G.freeze=Math.max(0,G.freeze-dt);else G.time-=dt*G.speed;if(G.mode==='fast'){G.el+=dt;G.speed=Math.min(SPEED_MAX,1+Math.floor(G.el/30)*.05)}comboTick(dt)}if(G.mode==='levels')med.run(dt);if(!G.busy&&!drag){G.idle=(G.idle||0)+dt;if(G.idle>=HINT_T&&!G.hint)showHint()}}
   if(G.time<=0){G.time=0;hudTime();if(G.busy){raf=requestAnimationFrame(tick);return}return G.mode==='levels'?lose():end(G.mode==='daily'?'daily':'lose')}
-  if((G.mode==='levels'||G.mode==='daily'&&!G.free)&&G.started&&now-(G.sAt||0)>1000){G.sAt=now;saveW()}
+  if((G.mode==='levels'||G.mode==='daily'&&!G.free)&&G.started&&now-(G.sAt||0)>1000){G.sAt=now;saveW();med.save()}
   hudTime();raf=requestAnimationFrame(tick);
 }
 // cronómetro del combo: la pastilla se vacía mientras queda margen para encadenar; se para cuando se para el reloj
@@ -995,6 +995,7 @@ function fail(msg){
 }
 function check(){
   if(G.mode==='levels'&&G.score>=G.target){
+    med.end(true);
     if(G.level>=W.max)return allDone();
     G.level++;G.levelStart=G.prevTarget=G.score;G.target=G.score+need(G.level);G.speed=lvSpeed(G.level);G.shuffles++;G.time+=(G.level-1)%5?LEVEL_BONUS:WORLD_BONUS;
     if(G.level>(store.get('bestLv:'+LANG)||0))store.set('bestLv:'+LANG,G.level);
@@ -1278,6 +1279,25 @@ function saveW(){
   const d=G.mode==='daily'&&!G.free;if(d?G.left<=0:G.mode!=='levels'||G.score>=G.target)return;
   store.set(d?dKey():W.key(),{lv:d?0:G.level,left:G.left,from:G.levelStart,score:G.score,time:G.time,freeze:G.freeze,fc:G.forceClock,used:[...G.used],best:G.best,results:G.results,w:G.wIdx,board:G.cols.map(c=>c.map(t=>[t.ch,t.gold?1:0,t.sp,t.secs||0]))});
 }
+// ===== medición anónima de Mundos: a qué nivel se llega, cuántos intentos cuesta y cuánto se tarda =====
+// Sin identificador de ningún tipo. Con MED_URL vacío no se guarda ni se envía nada. Antes de rellenarlo: medicion/LEEME.md
+const MED_URL='',MED_CURVA=1;// subir MED_CURVA cada vez que cambie NEED, para no mezclar niveles distintos
+const med={
+  on:()=>!!MED_URL&&store.get('med')!==0&&!store.get('mundosFin:'+G.lang),
+  key:()=>'medLv:'+G.lang,
+  // m: nivel en curso, número de intento y segundos de reloj sumando todos los intentos
+  run(dt){if(!this.on())return;let m=G.m;
+    if(!m||m.lv!==G.level){m=store.get(this.key());if(!m||m.lv!==G.level){m={lv:G.level,k:1,t:0};this.push('llega',m);store.set(this.key(),m)}G.m=m}
+    m.t+=dt},
+  save(){if(G.m&&this.on())store.set(this.key(),G.m)},
+  end(ok){const m=G.m;if(!m||m.lv!==G.level||!this.on())return;this.push(ok?'pasa':'falla',m);if(!ok)m.k++;store.set(this.key(),m)},
+  push(e,m){const q=store.get('medQ')||[];q.push({e,n:m.lv,k:m.k,t:Math.round(m.t),l:G.lang,p:IS_WEB?'web':'app',c:MED_CURVA});store.set('medQ',q.slice(-300));this.send()},
+  // sin conexión, la cola espera en el móvil; solo se borra lo que el receptor confirma
+  async send(){if(!MED_URL||this.busy||store.get('med')===0)return;const q=(store.get('medQ')||[]).slice(0,50);if(!q.length)return;this.busy=true;let ok=false;
+    try{ok=(await fetch(MED_URL,{method:'POST',body:JSON.stringify(q),keepalive:true,credentials:'omit',referrerPolicy:'no-referrer'})).ok}catch(e){}
+    this.busy=false;if(ok){const r=(store.get('medQ')||[]).slice(q.length);store.set('medQ',r);if(r.length)this.send()}}
+};
+addEventListener('online',()=>med.send());setTimeout(()=>med.send(),3000);
 const worldOf=lv=>Math.floor((lv-1)/5)%WORLDS.length;
 // viste el tablero recién creado: con las fichas guardadas o, si se repite nivel, con el mundo que toca
 function dress(S){
@@ -1295,6 +1315,7 @@ function play(mode){
   if(G&&G.started&&!G.over&&mode===(G.free?'chill':G.mode)){hideScr();G.paused=false;resetClock();return}
   hideScr();newGame(mode)}
 function lose(){
+  med.end(false);
   G.over=true;G.path=[];G.cLeft=0;comboOff();drawPath();sfx('fail');
   const left=G.target-G.score,lv=G.level;W.set({lv,from:G.levelStart,score:G.levelStart});
   const w=WORLDS[worldOf(lv)];
