@@ -1433,7 +1433,7 @@ function dress(S){
   const w=worldOf(G.level),wd=WORLDS[w];
   if(!S||!S.board||S.w!==wd.id){if(w)setWorld(w);else ownSeed(true);return}
   G.wIdx=w;G.grav=wd.grav||'down';paintBoard(wd);
-  putBoard(S);G.lia=S.lia||null;if(S.gum){const [a,b]=S.gum.map(([c,r])=>G.cols[c][r]);a.mate=b;b.mate=a}ownSeed();
+  putBoard(S);G.lia=S.lia||null;if(S.gum){const [a,b]=S.gum.map(([c,r])=>G.cols[c][r]);a.mate=b;b.mate=a}drawLinks();
 }
 function putBoard(S){
   S.board.forEach((col,c)=>col.forEach(([ch,g,sp,secs],r)=>{const t=G.cols[c][r];t.ch=ch;t.gold=!!g;t.sp=sp;t.secs=secs;t.fix=sp==='void'||sp==='stone';t.off=sp==='void'&&!!WORLDS[G.wIdx].shape;const pin=t.el.classList.contains('pin');paintTile(t);if(pin)t.el.classList.add('pin')}));
