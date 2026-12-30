@@ -330,16 +330,22 @@ header,.hud,#word,#tiles,.ctrl{-webkit-text-size-adjust:100%;text-size-adjust:10
 #map .mh span{background:#5ec8ff;color:var(--ink);border-radius:999px;padding:3px 13px;font:800 15px/1.5 Nunito,sans-serif}
 #mScroll{flex:1;overflow:hidden auto;overscroll-behavior:contain}
 #mIn{position:relative;width:360px;margin:0 auto}#mIn>svg{position:absolute;left:0;top:0;overflow:visible;z-index:1;pointer-events:none}
-.band{position:absolute;left:10px;width:340px;border-radius:22px;background:linear-gradient(var(--w1),var(--w2))}
-.band .n{position:absolute;top:4px;left:50px;right:50px;display:flex;gap:7px;align-items:center;text-shadow:0 2px 0 rgba(0,0,0,.22)}.band .n img{width:27px;height:27px;filter:drop-shadow(0 3px 3px rgba(0,0,0,.3))}
-.band .n>div{flex:1;display:flex;justify-content:space-between;align-items:center}.band.r .n>div{flex-direction:row-reverse}.band .n b{font:400 19px/1 "Lilita One",sans-serif}.band .n small{font:800 12px/1.25 Nunito,sans-serif}
-.band.r .n{flex-direction:row-reverse;text-align:right}
+.band{position:absolute;left:10px;width:340px;border-radius:28px;background:linear-gradient(var(--w1),var(--w2))}
+.band .n{position:absolute;top:10px;left:72px;right:14px;display:flex;gap:9px;align-items:center;text-shadow:0 2px 0 rgba(0,0,0,.22)}.band .n img{width:46px;height:46px;filter:drop-shadow(0 3px 3px rgba(0,0,0,.3))}
+.band .n>div{flex:1}.band .n b{display:block;font:400 25px/1.05 "Lilita One",sans-serif}.band .n small{display:block;font:800 13.5px/1.25 Nunito,sans-serif}.band .n em{font:400 17px/1 "Lilita One",sans-serif;background:rgba(13,27,74,.5);border-radius:999px;padding:5px 10px 6px;display:flex;gap:5px;align-items:center;text-shadow:none}
 .band.lk{background:linear-gradient(color-mix(in srgb,var(--w1) 38%,#2a1040),color-mix(in srgb,var(--w2) 38%,#1c082c))}.band.lk .n{color:rgba(255,255,255,.82)}.band.lk .n img{opacity:.75}
 .band.on{box-shadow:0 0 0 4px #fff}
-.band.more{background:none;border:2px dashed rgba(255,255,255,.35);height:32px;display:grid;place-items:center;font:800 14px Nunito,sans-serif}
-#mIn .nd{position:absolute;z-index:2;width:26px;height:26px;margin:-13px;border-radius:36%;display:grid;place-items:center;font:400 14px/1 "Lilita One",sans-serif;background:#fff;color:var(--ink);box-shadow:0 4px 0 rgba(13,27,74,.4);padding:0;min-height:0}
+.band.more{background:none;border:2px dashed rgba(255,255,255,.35);height:44px;box-sizing:border-box;display:grid;place-items:center;font:800 16px Nunito,sans-serif}
+#mIn .nd{position:absolute;z-index:2;width:46px;height:46px;margin:-23px;border-radius:36%;display:grid;place-items:center;font:400 23px/1 "Lilita One",sans-serif;background:#fff;color:var(--ink);box-shadow:0 4px 0 rgba(13,27,74,.4);padding:0;min-height:0}
 #mIn .nd.lk{background:color-mix(in srgb,var(--w2) 42%,#0d0316);color:rgba(255,255,255,.85);box-shadow:none}
-#mIn .nd.cur{z-index:4;width:38px;height:38px;margin:-19px;font-size:19px;background:var(--gold);box-shadow:0 0 0 4px #fff,0 6px 0 3px #b8901a}
+#mIn .nd.cur{z-index:4;width:56px;height:56px;margin:-28px;font-size:28px;background:var(--gold);box-shadow:0 0 0 4px #fff,0 6px 0 3px #b8901a}
+#mIn .nd.sel{box-shadow:0 0 0 4px var(--pink),0 6px 0 3px var(--pink2)}
+#mIn .nd .sts{position:absolute;left:50%;top:39px;translate:-50% 0;background:#0d1b4a;border-radius:999px;padding:2px 6px 3px;--s:12px}
+.st{display:inline-block;width:var(--s,16px);height:var(--s,16px);background:rgba(255,255,255,.28);clip-path:polygon(50% 2%,64% 34%,98% 37%,72% 60%,80% 95%,50% 77%,20% 95%,28% 60%,2% 37%,36% 34%);transition:background .3s}.st.on{background:var(--gold)}.sts{display:inline-flex;gap:2px;align-items:center}
+.hud .side small{display:block;font:800 11.5px/1.2 Nunito,sans-serif;color:rgba(255,255,255,.8);height:15px;white-space:nowrap;overflow:hidden}.hud .side small:empty{display:none}.hud .side small .sts{--s:14px;height:15px}.sts.drop{animation:shake .45s ease-in-out}
+.lcard .lst{display:flex;flex-direction:column;align-items:center;gap:4px;font:800 13px/1.15 Nunito,sans-serif}.lcard .lst .sts,#lost .sts{--s:34px;gap:5px}.lcard .lst .st.on,#lost .st.on{animation:lcpop .4s cubic-bezier(.3,1.7,.5,1) calc(.25s + var(--i)*.16s) both}.lcard .lst .sts{background:rgba(13,27,74,.42);border-radius:999px;padding:5px 14px 6px}
+#mLeg{flex:none;display:flex;justify-content:center;gap:14px;padding:0 10px 9px;font:800 13px/1 Nunito,sans-serif;white-space:nowrap}#mLeg span{display:flex;gap:5px;align-items:center}#mLeg .sts{--s:14px}@media(max-width:350px){#mLeg{gap:9px;font-size:12px}#mLeg .sts{--s:12px}}
+#stTip>div{text-align:center}#stTip .drow .sts{--s:24px;width:80px;flex:none}#stTip p{margin:0 0 14px;font-size:16px;line-height:1.35}
 #mIn .you{position:absolute;z-index:5;translate:-50% 0;background:#ff4fa3;color:#fff;font:800 14px/1 Nunito,sans-serif;padding:6px 11px 7px;border-radius:999px;white-space:nowrap;box-shadow:0 3px 0 #c2186f;animation:you 1.1s ease-in-out infinite alternate;pointer-events:none}
 #mIn .you::after{content:"";position:absolute;left:var(--ax,50%);top:-7px;margin-left:-8px;border:8px solid transparent;border-bottom-color:#ff4fa3;border-top:0}@keyframes you{to{transform:translateY(4px)}}
 #map .go{flex:none;width:calc(100% - 28px);max-width:420px;margin:10px auto calc(14px + var(--sb,0px));min-height:54px;font-size:19px}
@@ -352,17 +358,18 @@ header,.hud,#word,#tiles,.ctrl{-webkit-text-size-adjust:100%;text-size-adjust:10
 <div class="wrap">
   <header><button id="bOpts" class="gear l" type="button" aria-label="Menú">☰</button><h1>Zigza<span id="tail">letras</span></h1><button id="bLang" class="gear" type="button" aria-label="Idioma"></button></header>
   <div id="dPill" data-i="daily">Reto del día</div>
-  <div id="map" class="modal scr hidden"><div class="mh"><button type="button" id="mBack" aria-label="Volver"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><h2>Tu mapa</h2><span id="mPill"></span></div><div id="mScroll"><div id="mIn"></div></div><button type="button" id="mGo" class="gold go"></button></div>
+  <div id="map" class="modal scr hidden"><div class="mh"><button type="button" id="mBack" aria-label="Volver"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><h2>Tu mapa</h2><span id="mPill"></span></div><div id="mLeg"></div><div id="mScroll"><div id="mIn"></div></div><button type="button" id="mGo" class="gold go"></button></div>
   <div class="panel modal hidden" id="lost"><div></div></div>
+  <div class="panel modal hidden" id="stTip"><div><h2 style="margin:0 0 8px">Gana estrellas</h2><p>Depende del tiempo que te quede en el reloj <b>al pasar el nivel</b>:</p><div class="drows" id="stRows"></div><p style="margin:14px 0 0">Mientras juegas, las ves junto al Objetivo. Desde el mapa puedes repetir niveles para conseguir las que te falten.</p><div class="btns col" style="margin-top:16px"><button id="bStTip" class="gold">¡Entendido!</button></div></div></div>
   <div class="panel modal hidden" id="fastAsk"><div>
     <h2>¿Salir de Fast?</h2>
     <p>Perderás esta partida.</p>
     <div class="btns col"><button id="bFaNo" class="gold">Seguir jugando</button><button id="bFaYes" style="background:#ff4fa3;color:#fff;box-shadow:0 4px 0 #c2186f">Salir</button></div>
   </div></div>
   <div class="hud">
-    <div class="side" id="hLvlBox"><span data-i="level">Nivel</span><b id="hLvl">1</b></div>
+    <div class="side" id="hLvlBox"><span data-i="level">Nivel</span><b id="hLvl">1</b><small id="hWld"></small></div>
     <div class="mid"><div class="score"><span data-i="points">Puntos</span><b id="hScore">0</b></div><div id="hTimeBox"><b id="hTime">2:00</b><i id="hFz"></i></div><div class="cmbw"><span id="combo"></span></div><div id="dProg"><div class="dots"></div><p></p></div><div id="hRec"></div></div>
-    <div class="side" id="hTgtBox"><span data-i="target">Objetivo</span><b id="hTarget">–</b></div>
+    <div class="side" id="hTgtBox"><span data-i="target">Objetivo</span><b id="hTarget">–</b><small id="hSt"></small></div>
   </div>
   <div id="bar" class="hidden"><i></i></div>
   <div id="word">&nbsp;</div>
@@ -825,14 +832,14 @@ function levelCard(lv,sit){
   const nodes=[0,1,2,3,4].map(i=>`<i class="${i<step?'dn':i===step?'cur':''}" style="--i:${i};left:${PATH_X[i]}px;top:${PATH_Y[i]}px">${first+i}</i>`).join('');
   const head=world?`<div class="mdl"><img src="img/w_${W.ic}.png" alt=""></div><div class="k">${T('world').toUpperCase()} ${wi+1}</div><div class="ttl">${T('wN')[W.id].toUpperCase()}</div>${rule?`<div class="rule">${rule}</div>`:''}`:`<div class="ttl lv">${T('lvl')(lv).toUpperCase()}</div>`;
   const tile=world?`<div class="onew own">${ownPic(W.own)}<span><small>${T('ownT')}</small> ${T('tile_'+W.own).replace(/^[^\p{L}]+/u,'')}</span></div>`:'';
-  return `<div class="lcard${world?' wd':''}${plus?' plus':''}" style="--w1:${W.b1||W.c1};--w2:${W.b2||W.c2};zoom:${Math.min(1,board.clientWidth/362).toFixed(3)}">${head}<div class="path"><svg viewBox="0 0 230 46"><polyline points="${pts.join(' ')}" ${line} stroke="rgba(255,255,255,.4)" stroke-dasharray="1 9"/><polyline class="go" pathLength="100" points="${pts.slice(0,step+1).join(' ')}" ${line} stroke="#ffd23f"/></svg>${nodes}${half?`<i style="--i:5;left:${PATH_X[5]}px;top:${PATH_Y[5]}px;scale:.8;opacity:.75">${first+5}</i>`:`<img src="img/${wi===WORLDS.length-1?'cup':'w_'+next.ic}.png" alt="">`}</div>${tile}${plus?`<div class="oplus">${world?T('min1'):`+${LEVEL_BONUS} ${T('secs')}`}</div>`:''}</div>`}
+  return `<div class="lcard${world?' wd':''}${plus?' plus':''}" style="--w1:${W.b1||W.c1};--w2:${W.b2||W.c2};zoom:${Math.min(1,board.clientWidth/362).toFixed(3)}">${head}${plus&&G.won?`<div class="lst">${stars(G.won.st)}<span>Nivel ${lv-1} con ${mmss(G.won.sec)} de sobra</span></div>`:''}<div class="path"><svg viewBox="0 0 230 46"><polyline points="${pts.join(' ')}" ${line} stroke="rgba(255,255,255,.4)" stroke-dasharray="1 9"/><polyline class="go" pathLength="100" points="${pts.slice(0,step+1).join(' ')}" ${line} stroke="#ffd23f"/></svg>${nodes}${half?`<i style="--i:5;left:${PATH_X[5]}px;top:${PATH_Y[5]}px;scale:.8;opacity:.75">${first+5}</i>`:`<img src="img/${wi===WORLDS.length-1?'cup':'w_'+next.ic}.png" alt="">`}</div>${tile}${plus?`<div class="oplus">${world?T('min1'):`+${LEVEL_BONUS} ${T('secs')}`}</div>`:''}</div>`}
 // Tarjeta del primer mundo al empezar una partida por niveles. El reloj espera y un toque en el tablero la quita.
 function worldIntro(){const bn=$('lvlBanner');G.intro=false;G.introOn=true;bn.style.setProperty('--lvld','3600ms');bn.innerHTML=levelCard(G.level,true);clearTimeout(bn._t);bn._t=setTimeout(endIntro,3650)}
 function endIntro(){if(!G||!G.introOn)return;G.introOn=false;clearTimeout($('lvlBanner')._t);$('lvlBanner').innerHTML='';ownTip(250)}
 // la primera vez que se entra en un mundo se explica su ficha
 function ownTip(ms){later(ms,()=>{if(drag||G.busy)return ownTip(400);const k=G.level&&WORLDS[worldOf(G.level)].own;if(G.mode==='levels'&&!store.get('seen:own:'+k)){store.set('seen:own:'+k,1);spTip([k])}})}
 function levelFx(){
-  const bn=$('lvlBanner'),nw=(G.level-1)%PW===0,ms=nw?3600:2600;if(nw)ownTip(ms+300);bn.style.setProperty('--lvld',ms+'ms');
+  const bn=$('lvlBanner'),nw=(G.level-1)%PW===0,ms=nw?4200:3000;if(nw)ownTip(ms+300);bn.style.setProperty('--lvld',ms+'ms');
   bn.innerHTML=levelCard(G.level);
   ['hLvlBox','hTgtBox'].forEach(id=>{const e=$(id);e.classList.remove('bump');void e.offsetWidth;e.classList.add('bump');setTimeout(()=>e.classList.remove('bump'),950)});
   board.classList.remove('flash');void board.offsetWidth;board.classList.add('flash');
@@ -855,12 +862,12 @@ function fxTick(now){
   fxRaf=parts.length?requestAnimationFrame(fxTick):0;
 }
 
-function newGame(mode,next){
+function newGame(mode,rep){
   if(IS_WEB&&mode==='levels'&&webLvLeft()<=0&&G){showWebDone();return}
-  saveW();const free=mode==='chill',S=mode==='levels'?W.get():mode==='daily'?store.get(dKey()):null;if(free)mode='daily';
+  saveW();const free=mode==='chill',S=mode==='levels'?rep?{lv:rep,from:0,score:0}:W.get():mode==='daily'?store.get(dKey()):null;if(free)mode='daily';
   tilesEl.innerHTML='';$('links').innerHTML='';board.classList.remove('tut');paintBoard({});$('hand')&&$('hand').remove();
   const lvl=S&&S.lv?S.lv:mode==='fast'?5:1,score=S?S.score:0;
-  G={mode,free,lang:LANG,level:lvl,score,levelStart:S?S.from:0,cols:[],path:[],used:new Map(),best:{w:'',p:0},results:[],shuffles:1,
+  G={mode,free,rep:!!rep,lang:LANG,level:lvl,score,levelStart:S?S.from:0,cols:[],path:[],used:new Map(),best:{w:'',p:0},results:[],shuffles:1,
      rng:mode==='daily'&&!free?mulberry(hash('aguacero-sopa'+(LANG==='es'?'':LANG)+today())):Math.random};
   G.left=mode==='daily'?DAILY_N:0;G.time=START_T;G.speed=1;G.prevTarget=G.levelStart;G.target=mode==='levels'?G.levelStart+need(lvl):null;G.el=0;if(S&&S.left)G.left=S.left;if(S&&S.lv){G.speed=lvSpeed(lvl);if(S.time)G.time=S.time}G.over=false;G.started=false;G.paused=false;G.combo=0;G.cLeft=0;comboOff();G.forceClock=0;G.maxCombo=0;G.chain=0;G.maxChain=0;G.long='';G.rec0=getRecs();G.wIdx=0;G.grav='down';G.freeze=0;G.lia=null;G.dry=0;G.intro=mode==='levels';G.introOn=false;clearTimeout($('lvlBanner')._t);$('lvlBanner').innerHTML='';if(S&&S.board){G.freeze=S.freeze||0;G.used=new Map(S.used);G.best=S.best;G.results=S.results;G.forceClock=S.fc||0}
   last=performance.now();cancelAnimationFrame(raf);raf=requestAnimationFrame(tick);
@@ -894,7 +901,7 @@ function comboTick(dt){
   cb.style.setProperty('--k',(G.cLeft/COMBO_WIN).toFixed(3));cb.classList.toggle('low',G.cLeft<2);
 }
 function hudTime(){
-  const t=Math.ceil(G.time),el=$('hTimeBox');
+  const t=Math.ceil(G.time),el=$('hTimeBox');hudStars();
   if(G.mode==='daily'){$('hTime').textContent=T('left')(G.left);el.classList.remove('low','beat');const dp=$('dProg'),r=G.results,ds=dp.firstElementChild;if(ds.children.length!==DAILY_N)ds.innerHTML='<i></i>'.repeat(DAILY_N);[...ds.children].forEach((d,i)=>{const v=r[i],on=v!=null;if(on&&!d.classList.contains('on'))d.classList.add('nw');d.classList.toggle('on',on);d.style.background=on?(v>=6?'#ffd23f':v>=5?'#ff9a3c':v>=4?'#5ec8ff':'#fff'):''});const bw=G.best&&G.best.w;dp.lastElementChild.innerHTML=bw?`⭐ ${T('bestWord')}: <b>${bw.toUpperCase()}</b> <span>+${G.best.p}</span>`:T('leftW')(G.left);return}
   $('hTime').textContent=Math.floor(t/60)+':'+String(t%60).padStart(2,'0');
   const fz=G.freeze>0;if(fz!==!!G.wasFz){el.classList.remove('frz','thaw');void el.offsetWidth;el.classList.add(fz?'frz':'thaw');clearTimeout(el._fz);el._fz=setTimeout(()=>el.classList.remove('frz','thaw'),650);if(!fz)sfx('sel',2);G.wasFz=fz}
@@ -1143,10 +1150,14 @@ function fail(msg){
 }
 function check(){
   if(G.mode==='levels'&&G.score>=G.target){
-    if(G.level>=W.max)return allDone();
+    const st=starsOf(G.time),sec=Math.ceil(G.time),rec=saveStars(G.level,st);
+    if(G.rep)return repDone(st,sec,rec);
+    if(G.level>=W.max)return allDone(st,sec);
+    G.won={st,sec};
     G.level++;G.levelStart=G.prevTarget=G.score;G.target=G.score+need(G.level);G.speed=lvSpeed(G.level);G.shuffles++;G.time+=(G.level-1)%PW?LEVEL_BONUS:WORLD_BONUS;
     if(G.level>(store.get('bestLv:'+LANG)||0))store.set('bestLv:'+LANG,G.level);
     sfx('level');hud();levelFx();const nw=(G.level-1)%PW===0;if(nw)setTimeout(()=>setWorld(worldOf(G.level)),1100);setTimeout(levelPrize,nw?2600:1500);
+    if(!store.get('seen:stars'))setTimeout(starTip,nw?4000:UNLOCK[G.level]?3500:3000);
   }
 }
 // récords: las palabras, por idioma; combo, racha y total, comunes a todos
@@ -1220,7 +1231,7 @@ function renderOver(R,N){
   $('over').classList.remove('hidden');$('over').firstElementChild.scrollTop=0;
 }
 function hud(){
-  $('hScore').textContent=G.shown??G.score;{const tb=$('hTgtBox');if(G.target){const p=Math.max(0,Math.min(1,(G.score-G.prevTarget)/(G.target-G.prevTarget)));tb.style.setProperty('--p',p);tb.classList.toggle('near',p>=.8)}else{tb.style.setProperty('--p',0);tb.classList.remove('near')}}$('hLvl').textContent=G.level;$('hLvlBox').classList.toggle('mp',G.mode==='levels');
+  $('hScore').textContent=G.shown??G.score;{const tb=$('hTgtBox');if(G.target){const p=Math.max(0,Math.min(1,(G.score-G.prevTarget)/(G.target-G.prevTarget)));tb.style.setProperty('--p',p);tb.classList.toggle('near',p>=.8)}else{tb.style.setProperty('--p',0);tb.classList.remove('near')}}$('hLvl').textContent=G.level;$('hLvlBox').classList.toggle('mp',G.mode==='levels');$('hWld').textContent=G.mode==='levels'?G.rep?'Repites':T('wN')[WORLDS[worldOf(G.level)].id]:'';
   {const d=G.mode==='daily';$('hLvlBox').firstElementChild.textContent=T(d?'dShort':'level');$('hTgtBox').firstElementChild.textContent=T(d?'wordsL':'target');
   if(d){const nd=new Date();$('dPill').textContent=T('daily')+' · '+nd.getDate()+' '+nd.toLocaleDateString(LANG,{month:'short'}).replace('.','');$('hTarget').textContent=G.results.length;$('hRec').innerHTML=''}
   else if(G.mode==='fast'){$('hLvlBox').firstElementChild.textContent=T('yourBest');$('hLvl').textContent=store.get('bestFast:'+LANG)||'—';$('hTgtBox').firstElementChild.textContent=T('wordsL');$('hTarget').textContent=G.results.length;$('hRec').innerHTML=''}
@@ -1423,7 +1434,7 @@ const NEED=[80,85,90,95,100,105,110,115,120,125, 130,133,136,139,142,145,148,151
 const need=lv=>NEED[lv-1]||NEED[NEED.length-1],lvSpeed=()=>1;
 function tgt(lv){let p=0;for(let k=1;k<lv;k++)p+=need(k);return [p,p+need(lv)]}
 function saveW(){
-  if(!G||G.lang!==LANG||G.over||G.busy||G.tut||!G.started||G.time<=0||!G.cols[COLS-1])return;
+  if(!G||G.rep||G.lang!==LANG||G.over||G.busy||G.tut||!G.started||G.time<=0||!G.cols[COLS-1])return;
   const d=G.mode==='daily'&&!G.free;if(d?G.left<=0:G.mode!=='levels'||G.score>=G.target)return;
   store.set(d?dKey():W.key(),{lv:d?0:G.level,left:G.left,from:G.levelStart,score:G.score,time:G.time,freeze:G.freeze,fc:G.forceClock,used:[...G.used],best:G.best,results:G.results,w:WORLDS[G.wIdx].id,lia:G.lia,gum:(g=>g?[[g.c,g.r],[g.mate.c,g.mate.r]]:null)(G.cols.flat().find(t=>t.sp==='gum'&&t.mate)),board:G.cols.map(c=>c.map(t=>[t.ch,t.gold?1:0,t.sp,t.secs||0]))});
 }
@@ -1438,23 +1449,43 @@ function dress(S){
 function putBoard(S){
   S.board.forEach((col,c)=>col.forEach(([ch,g,sp,secs],r)=>{const t=G.cols[c][r];t.ch=ch;t.gold=!!g;t.sp=sp;t.secs=secs;t.fix=sp==='void'||sp==='stone';t.off=sp==='void'&&!!WORLDS[G.wIdx].shape;const pin=t.el.classList.contains('pin');paintTile(t);if(pin)t.el.classList.add('pin')}));
 }
-const hideScr=()=>{['map','lost','over','pause','fastAsk'].forEach(k=>$(k).classList.add('hidden'));VIEW=false};
+// estrellas de un nivel según lo que quede en el reloj al pasarlo; se guarda la mejor de cada nivel
+const ST3=60,ST2=30,starsOf=t=>Math.ceil(t)>=ST3?3:Math.ceil(t)>=ST2?2:1,mmss=s=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
+const stars=n=>`<span class="sts" role="img" aria-label="${n} de 3 estrellas">${[0,1,2].map(i=>`<i class="st${i<n?' on':''}" style="--i:${i}"></i>`).join('')}</span>`;
+const getStars=()=>store.get('stars:'+LANG)||{};
+function saveStars(lv,n){const s=getStars(),old=s[lv]||0;if(n>old){s[lv]=n;store.set('stars:'+LANG,s)}return n>old}
+// las que ganarías si pasaras el nivel ahora mismo
+function hudStars(){const e=$('hSt');if(G.mode!=='levels'){if(e.innerHTML)e.innerHTML='';G.stN=0;return}
+  const n=starsOf(G.time);if(n===G.stN&&e.firstChild)return;const down=n<G.stN;G.stN=n;e.innerHTML=stars(n);if(down&&G.started)e.firstChild.classList.add('drop')}
+const stLegend=()=>[[3,'1:00 o más'],[2,'0:30 o más'],[1,'pasar']];
+function starTip(){if(!G||G.over||G.mode!=='levels'||store.get('seen:stars'))return;if(modalOpen()||drag||G.busy||G.path.length)return setTimeout(starTip,700);
+  store.set('seen:stars',1);$('stRows').innerHTML=[[3,'Te queda <b>1:00 o más</b>'],[2,'Te quedan <b>30 segundos o más</b>'],[1,'Pasas el nivel, aunque sea <b>por los pelos</b>']].map(([n,t])=>`<div class="drow">${stars(n)}<span>${t}</span></div>`).join('');$('stTip').classList.remove('hidden')}
+$('bStTip').onclick=()=>{$('stTip').classList.add('hidden');resetClock()};
+const hideScr=()=>{['map','lost','over','pause','fastAsk','stTip'].forEach(k=>$(k).classList.add('hidden'));VIEW=false};
 function play(mode,sure){
   if(!sure&&mode!=='fast'&&G&&G.mode==='fast'&&G.started&&!G.over){hideScr();G.paused=true;$('bFaYes').onclick=()=>play(mode,true);$('fastAsk').classList.remove('hidden');return}
   // si esa misma partida sigue abierta, se vuelve a ella; si no, empieza (o se recupera la guardada)
-  if(G&&G.started&&!G.over&&mode===(G.free?'chill':G.mode)){hideScr();G.paused=false;resetClock();return}
+  if(G&&G.started&&!G.over&&!G.rep&&mode===(G.free?'chill':G.mode)){hideScr();G.paused=false;resetClock();return}
   hideScr();newGame(mode)}
+function playRep(lv){saveW();hideScr();newGame('levels',lv)}
 function lose(){
   G.over=true;G.path=[];G.cLeft=0;comboOff();drawPath();sfx('fail');
   if(IS_WEB)store.set('webLv:'+today(),(store.get('webLv:'+today())||0)+1);
-  const left=G.target-G.score,lv=G.level;W.set({lv,from:G.levelStart,score:G.levelStart});
+  const left=G.target-G.score,lv=G.level;if(G.rep)return lostBox(`<img src="img/clock.png" alt=""><h2>¡Se acabó el tiempo!</h2><p>Te faltaban <b>${left} puntos</b> para pasar el nivel ${lv}. Conservas las estrellas que ya tenías.</p>`,'Repetir nivel '+lv,lv);W.set({lv,from:G.levelStart,score:G.levelStart});
   const w=WORLDS[worldOf(lv)];
   lostBox(`<img src="img/clock.png" alt=""><h2>¡Se acabó el tiempo!</h2><p>Te faltaban <b>${left} puntos</b> para pasar el nivel ${lv}. No pierdes lo que llevas: sigues en ${T('wN')[w.id]}.</p>`,'Repetir nivel '+lv);
 }
-function allDone(){G.over=true;store.set('mundosFin:'+LANG,1);W.set({lv:W.max,from:G.levelStart,score:G.levelStart});confetti();sfx('level');lostBox(`<img src="img/cup.png" alt=""><h2>¡Mapa completado!</h2><p>Has pasado los ${W.max} niveles. Pronto habrá más mundos.</p>`,'Repetir nivel '+W.max)}
-function lostBox(html,again){
-  const b=$('lost').firstElementChild;b.innerHTML=html+`<div class="btns col"><button class="gold" id="lAgain">${again}</button><button id="lMap" style="background:#5ec8ff;color:#0d1b4a;box-shadow:0 4px 0 #2a86c4">Ver el mapa</button><p class="mlab">Otros estilos</p><div class="modes" id="mLost"></div></div>`;
-  $('lAgain').onclick=()=>play('levels');$('lMap').onclick=()=>showMap('lost');renderModes($('mLost'),'levels');$('lost').classList.remove('hidden')}
+// fin de un nivel repetido desde el mapa: la partida guardada de Mundos no se toca
+function repDone(st,sec,rec){
+  const lv=G.level;G.over=true;G.path=[];comboOff();drawPath();hud();sfx('level');confetti();
+  lostBox(`${stars(st)}<h2>${rec?'¡Has mejorado el nivel ':'Nivel '}${lv}${rec?'!':' superado'}</h2><p>Te ha sobrado <b>${mmss(sec)}</b>. ${st===3?'Ya tienes las tres estrellas.':`Para ${st===2?'la tercera':'la segunda'} estrella tiene que quedarte ${mmss(st===2?ST3:ST2)}.`}</p>`,'Repetir nivel '+lv,lv);
+}
+function allDone(st=1,sec=0){G.over=true;store.set('mundosFin:'+LANG,1);W.set({lv:W.max,from:G.levelStart,score:G.levelStart});confetti();sfx('level');lostBox(`<img src="img/cup.png" alt=""><h2>¡Mapa completado!</h2><p>Has pasado los ${W.max} niveles y tienes <b>${sumStars()} de ${W.max*3} estrellas</b>. Consigue las que te faltan desde el mapa.</p>`,'Repetir nivel '+W.max)}
+const sumStars=(a=1,b=W.max)=>{const s=getStars();let n=0;for(let l=a;l<=b;l++)n+=s[l]||0;return n};
+function lostBox(html,again,rep){
+  const S=W.get(),now=S?S.lv:1;
+  const b=$('lost').firstElementChild;b.innerHTML=html+`<div class="btns col"><button class="gold" id="lAgain">${again}</button>${rep?`<button id="lBack">Volver al nivel ${now}</button>`:''}<button id="lMap" style="background:#5ec8ff;color:#0d1b4a;box-shadow:0 4px 0 #2a86c4">Ver el mapa</button><p class="mlab">Otros estilos</p><div class="modes" id="mLost"></div></div>`;
+  $('lAgain').onclick=()=>rep?playRep(rep):play('levels');if(rep)$('lBack').onclick=()=>play('levels');$('lMap').onclick=()=>showMap('lost');renderModes($('mLost'),'levels');$('lost').classList.remove('hidden')}
 // tarjetas para cambiar de estilo: siempre los dos que no se están jugando
 function renderModes(box,now=G?G.mode:'levels'){
   const S=W.get(),lv=S?S.lv:1,wd=WORLDS[worldOf(lv)],bf=store.get('bestFast:'+LANG)||0,k=LANG+':'+today(),ds=store.get(dKey()),dp=!ds&&store.get('dailyPlayed:'+k)!=null,db=store.get('daily:'+k)||0;
@@ -1463,27 +1494,27 @@ function renderModes(box,now=G?G.mode:'levels'){
   box.querySelectorAll('.card').forEach(b=>b.onclick=()=>play(b.dataset.go));
 }
 let mapFrom=null;
-const MX=[...Array(PW)].map((_,i)=>33+i*294/(PW-1)),MG=6,EX=34,MR=['El tablero de siempre','Las letras caen de lado','Tiene huecos','Rompe las piedras','Reloj de arena','Las letras suben','Almenas y puerta','Más fichas doradas'];
+const MX=[48,114,180,246,312],MB=222,MG=16,MR=['Tablero de siempre','Las letras caen de lado','Tiene huecos','Rompe las piedras','Reloj de arena','Las letras suben','Almenas y puerta','Más fichas doradas'];
+// cada mundo es una banda con dos filas de 5 niveles, de ida y vuelta; se desplaza en vertical y se abre donde está el jugador
 function showMap(from){
-  saveW();mapFrom=from;if(G)G.paused=true;
-  const S=W.get(),lv=S?S.lv:(from==='game'&&G?G.level:1),cw=worldOf(lv);
-  // el mapa entero cabe en la pantalla: las bandas se reparten el alto; en pantallas muy bajas no encogen más y se desplaza
-  $('map').classList.remove('hidden');const z=Math.min(innerWidth,460)/360,n8=WORLDS.length,MB=Math.max(62,Math.min(100,Math.floor(($('mScroll').clientHeight/z-6-EX-44)/n8-MG)));
-  const top=w=>6+w*(MB+MG)+(w>cw?EX:0),at=n=>{const w=Math.floor((n-1)/PW),i=(n-1)%PW;return [MX[w%2?PW-1-i:i],top(w)+MB-(i%2?24:19)]};
-  const all=Array.from({length:W.max},(_,i)=>at(i+1)),H=top(n8)+38,ln='fill="none" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"';
-  const end=[all[W.max-1][0],top(WORLDS.length)],P=a=>a.map(p=>p.join()).join(' ');
-  $('mPill').textContent=`Nivel ${lv} de ${W.max}`;
+  const again=!vis('map');if(again)saveW();mapFrom=from;if(G)G.paused=true;
+  const S=W.get(),lv=S?S.lv:(from==='game'&&G&&!G.rep?G.level:1),cw=worldOf(lv),z=Math.min(innerWidth,460)/360,ss=getStars();
+  const top=w=>8+w*(MB+MG),at=n=>{const w=Math.floor((n-1)/PW),i=(n-1)%PW,row=Math.floor(i/5),k=i%5;return [MX[row?4-k:k],top(w)+(row?178:98)+(k%2?-7:0)]};
+  const all=Array.from({length:W.max},(_,i)=>at(i+1)),end=[MX[0],top(WORLDS.length)],H=end[1]+54,ln='fill="none" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"',P=a=>a.map(p=>p.join()).join(' ');
+  $('map').classList.remove('hidden');$('mPill').textContent=`Nivel ${lv} de ${W.max}`;$('mLeg').innerHTML=stLegend().map(([n,t])=>`<span>${stars(n)}${t}</span>`).join('');
   $('mIn').style.height=H+'px';$('mIn').style.zoom=z;
-  const [cx,cy]=all[lv-1],yx=Math.max(56,Math.min(304,cx));
-  $('mIn').innerHTML=WORLDS.map((wd,i)=>`<div class="band${i%2?'':' r'}${i>cw?' lk':''}${i===cw?' on':''}" style="top:${top(i)}px;height:${MB+(i===cw?EX:0)}px;--w1:${wd.b1||wd.c1};--w2:${wd.b2||wd.c2}"><div class="n"><img src="img/w_${wd.ic}.png" alt=""><div><b>${T('wN')[wd.id]}</b><small>${MR[wd.id]}</small></div></div></div>`).join('')
+  const [cx,cy]=all[lv-1],yx=Math.max(62,Math.min(298,cx));
+  $('mIn').innerHTML=WORLDS.map((wd,i)=>`<div class="band${i>cw?' lk':''}${i===cw?' on':''}" style="top:${top(i)}px;height:${MB}px;--w1:${wd.b1||wd.c1};--w2:${wd.b2||wd.c2}"><div class="n"><img src="img/w_${wd.ic}.png" alt=""><div><b>${T('wN')[wd.id]}</b><small>${MR[wd.id]}</small></div>${i<=cw?`<em><i class="st on"></i>${sumStars(i*PW+1,i*PW+PW)}/${PW*3}</em>`:''}</div></div>`).join('')
    +`<div class="band more" style="top:${end[1]}px">Pronto, más mundos</div>`
-   +`<svg width="360" height="${H}"><polyline points="${P(all.concat([end]))}" ${ln} stroke="rgba(255,255,255,.55)" stroke-dasharray="1 9"/><polyline points="${P(all.slice(0,lv))}" ${ln} stroke="#ffd23f"/></svg>`
-   +all.map(([x,y],i)=>`<${i+1===lv?'button type="button"':'div'} class="nd${i+1<lv?'':i+1===lv?' cur':' lk'}" style="left:${x}px;top:${y}px;--w2:${(WORLDS[Math.floor(i/PW)].b2||WORLDS[Math.floor(i/PW)].c2)}">${i+1}</${i+1===lv?'button':'div'}>`).join('')
-   +`<div class="you" style="left:${yx}px;top:${cy+25}px;--ax:calc(50% + ${cx-yx}px)">Estás aquí</div>`;
-  $('mIn').querySelector('.cur').onclick=$('mGo').onclick=goMap;$('mGo').textContent=(S?'Seguir en el nivel ':'Empezar el nivel ')+lv;
-  const sc=$('mScroll');sc.scrollTop=Math.max(0,cy*z-sc.clientHeight/2);
+   +`<svg width="360" height="${H}"><polyline points="${P(all.concat([end]))}" ${ln} stroke="rgba(255,255,255,.55)" stroke-dasharray="1 12"/><polyline points="${P(all.slice(0,lv))}" ${ln} stroke="#ffd23f"/></svg>`
+   +all.map(([x,y],i)=>{const n=i+1,ok=n<=lv,wd=WORLDS[worldOf(n)];return `<${ok?'button type="button"':'div'} data-n="${n}" class="nd${n<lv?'':n===lv?' cur':' lk'}" style="left:${x}px;top:${y}px;--w2:${wd.b2||wd.c2}">${n}${n<lv?stars(ss[n]||0):''}</${ok?'button':'div'}>`}).join('')
+   +`<div class="you" style="left:${yx}px;top:${cy+34}px;--ax:calc(50% + ${cx-yx}px)">Estás aquí</div>`;
+  const pick=n=>{$('mIn').querySelectorAll('.sel').forEach(e=>e.classList.remove('sel'));if(n!==lv)$('mIn').querySelector(`[data-n="${n}"]`).classList.add('sel');
+    $('mGo').textContent=n===lv?(S?'Seguir en el nivel ':'Empezar el nivel ')+lv:'Repetir el nivel '+n;$('mGo').onclick=n===lv?goMap:()=>playRep(n)};
+  $('mIn').querySelectorAll('button.nd').forEach(b=>b.onclick=()=>+b.dataset.n===lv?goMap():pick(+b.dataset.n));pick(lv);
+  if(again){const sc=$('mScroll');sc.scrollTop=Math.max(0,cy*z-sc.clientHeight/2)}
 }
-function goMap(){if(mapFrom==='game'){closeMap();return}play('levels')}
+function goMap(){if(mapFrom==='game'&&!G.rep){closeMap();return}play('levels')}
 function closeMap(){$('map').classList.add('hidden');if(mapFrom==='game'&&G){G.paused=false;resetClock()}}
 $('bFaNo').onclick=()=>{hideScr();G.paused=false;resetClock()};$('mBack').onclick=closeMap;$('bMapM').onclick=()=>{$('pause').classList.add('hidden');showMap('game')};
 $('hLvlBox').onclick=()=>{if(G&&G.mode==='levels'&&!G.over&&!G.busy&&!modalOpen())showMap('game')};
