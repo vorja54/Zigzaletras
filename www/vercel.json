@@ -1,0 +1,5 @@
+{
+  "rewrites": [
+    { "source": "/medicion", "destination": "https://zigza-medicion.borja-arcocha.workers.dev/" }
+  ]
+}

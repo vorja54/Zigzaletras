@@ -11,9 +11,9 @@ Fast y Chill no se miden.
 ## Para activarla (en este orden, con el visto bueno de Borja)
 1. HECHO (30-dic): base D1 `zigza-medicion` en la UE y Worker del mismo nombre, sin registros, en la cuenta de La Conexión del Día.
 2. El secreto `CLAVE` lo pone Borja en la configuración del Worker. Borrar la fila de prueba: `DELETE FROM conteo WHERE curva=99;`
-3. Poner la dirección del Worker en `MED_URL` y la fecha en `www/privacy.html` (`FECHA-DE-ACTIVACION`).
+3. Poner `https://www.zigza.app/medicion` en `MED_URL` (con www: sin www redirige y falla; `www/vercel.json` lo reenvía al Worker, así que la web se publica antes que la app) y la fecha en `www/privacy.html` (`FECHA-DE-ACTIVACION`).
 4. Play Console > Seguridad de los datos, **antes de enviar la versión**:
-   - ¿Recoge datos? Sí. ¿Los comparte? No (Cloudflare es proveedor).
+   - ¿Recoge datos? Sí. ¿Los comparte? No (Cloudflare y Vercel son proveedores).
    - Tipo: Actividad en la app > Otras acciones (Google incluye aquí la jugabilidad) y Actividad en la app > Interacciones en la app.
    - Recogida opcional (se puede desactivar). Finalidad: Analítica. Tratamiento efímero: no.
    - Cifrado en tránsito: sí. Solicitud de borrado: no (no se puede saber de quién es cada dato).
