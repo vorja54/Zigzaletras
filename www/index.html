@@ -837,7 +837,7 @@ function legRow(k){const g=L.t.legend,j={clock:0,bomb:1,wild:2,gold:3}[k],tl=(c,
   const a=L.t[k+'L'];return `<div class="lv">${['gum','sand','ola','lia','crown','prism'].includes(k)?ownPic(k):tl(k,k==='ice'?'i':'a')}<div><b>${a[0]}</b>${a[1]}</div></div>`}
 function spTip(ks){ks=ks.filter(k=>SPK.includes(k));if(!ks.length)return;
   if(modalOpen()||G.over||$('lvlBanner').innerHTML)return setTimeout(()=>spTip(ks),800);if(ks.length>1){const r=ks.slice(1);ks=ks.slice(0,1);setTimeout(()=>spTip(r),900)}
-  topArea();clearTimeout($('spTip')._t);$('spTip')._t=setTimeout(tipOff,6000);
+  topArea();clearTimeout($('spTip')._t);$('spTip')._t=setTimeout(tipOff,6000);$('spTip')._ks=ks;
   ks.forEach(k=>store.set('seen:'+k,1));
   $('spLeg').innerHTML=ks.map(legRow).join('');
   $('spTip').classList.remove('hidden')}
@@ -923,7 +923,8 @@ function levelCard(lv,sit){
   return `<div class="lcard lbar${world?' wd':''}" style="--w1:${W.b1||W.c1};--w2:${W.b2||W.c2}">${body}</div>`}
 // los carteles ocupan el hueco entre el título y el tablero (lo pisan un poco) y se ajustan a él
 function topArea(){const a=document.querySelector('header h1').getBoundingClientRect().bottom+5,b=board.getBoundingClientRect().top+10,s=document.documentElement.style;s.setProperty('--ct',a+'px');s.setProperty('--ch',b-a+'px');return b-a}
-function fitCard(){const H=topArea(),e=$('lvlBanner').firstElementChild;if(!e)return;e.style.zoom=1;e.style.zoom=Math.min(1.12,(Math.min(innerWidth,520)-20)/e.offsetWidth,(H-6)/e.offsetHeight).toFixed(3);G.cardAt=performance.now()}
+// si sale un cartel de nivel con una ficha nueva a la vista, la ficha espera y vuelve después
+function fitCard(){if(!$('spTip').classList.contains('hidden')){tipOff();const k=$('spTip')._ks;setTimeout(()=>spTip(k),800)}const H=topArea(),e=$('lvlBanner').firstElementChild;if(!e)return;e.style.zoom=1;e.style.zoom=Math.min(1.12,(Math.min(innerWidth,520)-20)/e.offsetWidth,(H-6)/e.offsetHeight).toFixed(3);G.cardAt=performance.now()}
 // al empezar una palabra se quitan, para que se vea en su hueco
 function topOff(){toast.classList.remove('on');const bn=$('lvlBanner');if(!bn.innerHTML||bn._o)return;bn._o=setTimeout(()=>{bn._o=0;bn.innerHTML=''},Math.max(0,700-(performance.now()-(G.cardAt||0))))}
 // Tarjeta del primer mundo al empezar una partida por niveles. El reloj espera y un toque en el tablero la quita.
