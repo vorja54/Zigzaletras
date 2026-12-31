@@ -3,7 +3,7 @@
 // Una sentencia por línea a propósito: así se puede pegar en el editor web de Cloudflare.
 const IDIOMAS=['es','en','pt','fr','it','de'],CORS={'Access-Control-Allow-Origin':'*'};
 const ent=(v,a,b)=>Number.isInteger(v)&&v>=a&&v<=b;
-const cuenta=x=>ent(x.n,1,60)&&ent(x.k,1,9999)&&ent(x.t,0,360000)&&ent(x.c,1,99);
+const cuenta=x=>ent(x.n,1,80)&&ent(x.k,1,9999)&&ent(x.t,0,360000)&&ent(x.c,1,99);
 const valido=x=>!!x&&['llega','falla','pasa'].includes(x.e)&&cuenta(x)&&IDIOMAS.includes(x.l)&&['app','web'].includes(x.p);
 const lunes=f=>{const d=new Date(f);d.setUTCDate(d.getUTCDate()-(d.getUTCDay()+6)%7);return d.toISOString().slice(0,10)};
 const hace2=()=>{const d=new Date();d.setUTCMonth(d.getUTCMonth()-24);return lunes(d)};
