@@ -1000,7 +1000,7 @@ function tick(now){
   const dt=Math.min(.1,(now-last)/1000);last=now;
   if(G.over)return;
   if(G.intro&&DICT&&!document.hidden&&!G.tut&&!G.paused&&!modalOpen())worldIntro();
-  if(!document.hidden&&G.started&&!G.paused&&!G.introOn&&!$('lvlBanner').innerHTML&&!G.tut&&!modalOpen()){if(G.mode!=='daily'){if(G.freeze>0)G.freeze=Math.max(0,G.freeze-dt);else G.time-=dt*G.speed;if(!(G.freeze>0)&&ownNow()==='sand')sandTick(dt);if(G.mode==='fast'){G.el+=dt;G.speed=Math.min(SPEED_MAX,1+Math.floor(G.el/30)*.05)}comboTick(dt)}if(G.mode==='levels')med.run(dt);if(!G.busy&&!drag){G.idle=(G.idle||0)+dt;if(G.idle>=HINT_T&&!G.hint)showHint()}}
+  if(!document.hidden&&G.started&&!G.paused&&!G.introOn&&!$('lvlBanner').innerHTML&&!G.tut&&!modalOpen()&&!(G.hold>0&&(G.hold-=dt,true))){if(G.mode!=='daily'){if(G.freeze>0)G.freeze=Math.max(0,G.freeze-dt);else G.time-=dt*G.speed;if(!(G.freeze>0)&&ownNow()==='sand')sandTick(dt);if(G.mode==='fast'){G.el+=dt;G.speed=Math.min(SPEED_MAX,1+Math.floor(G.el/30)*.05)}comboTick(dt)}if(G.mode==='levels')med.run(dt);if(!G.busy&&!drag){G.idle=(G.idle||0)+dt;if(G.idle>=HINT_T&&!G.hint)showHint()}}
   if(G.time<=0){G.time=0;hudTime();if(G.busy){raf=requestAnimationFrame(tick);return}return G.mode==='levels'?lose():end(G.mode==='daily'?'daily':'lose')}
   if((G.mode==='levels'||G.mode==='daily'&&!G.free)&&G.started&&now-(G.sAt||0)>1000){G.sAt=now;saveW();med.save()}
   hudTime();raf=requestAnimationFrame(tick);
@@ -1124,6 +1124,8 @@ function submit(){
   if(inCombo&&G.mode!=='daily'){const cb=$('combo');cb.textContent=`${T('combo')} ×${String(mult).replace('.',T('dec')||'.')}`;cb.style.setProperty('--k',1);cb.classList.remove('on','low');void cb.offsetWidth;cb.classList.add('on');document.body.classList.add('cmb')}
   const path=G.path.slice();G.path=[];G.busy=true;drawPath();hud();
   const wait=Math.max(bombs.length?(ownNow()==='bomb'?lavaFx:bombSpin)(bombs,gone):0,pulled.length?magPull(mags,pulled):0,olas.length?waveFx(olas):0,pair?gumFx(pair):0,king?crownFx(king,path):0,vine?vineFx():0,prisms.length?prismFx(prisms,gone):0);
+  // la lava corre despacio: lo que tarda de más que una bomba no se descuenta del reloj
+  G.hold=bombs.length&&ownNow()==='bomb'?Math.max(0,wait/1000-.8):0;
   setTimeout(()=>{
     if(bombs.length&&ownNow()!=='bomb'){board.classList.remove('boom');void board.offsetWidth;board.classList.add('boom');sfx('level')}
     const b0=bombs[0],order=[...path,...[...gone].filter(t=>!path.includes(t)).sort((a,b)=>b0?(Math.abs(a.c-b0.c)+Math.abs(a.r-b0.r))-(Math.abs(b.c-b0.c)+Math.abs(b.r-b0.r)):0)];
