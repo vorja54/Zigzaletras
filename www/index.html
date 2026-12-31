@@ -375,6 +375,8 @@ h1 .md img{position:relative;width:29px;height:29px;object-fit:contain}
 .wrap .hud .side{background-color:rgba(15,4,40,.42)}.hud span,#dProg p{text-shadow:0 1px 3px rgba(0,0,0,.55)}#hWld:empty{display:none}
 .wrap>#word{background:rgba(15,4,40,.38);border-radius:14px}@media (min-height:760px){.wrap>#word{border-color:rgba(255,255,255,.35);border-radius:22px}}
 @media (max-height:759px){header h1{height:32px}header .gear{width:36px;height:36px}.hud{margin-top:4px!important}.wrap>#word.idle{font-size:14px;line-height:1.15}}
+/* Fast y Chill enseñan más el fondo, que lleva los elementos de su portada */
+body.sc2 #scene{-webkit-mask:linear-gradient(#000 84%,transparent);mask:linear-gradient(#000 84%,transparent)}body.sc2 .wrap>#word{background:rgba(15,4,40,.62);transition:background .2s}body.sc2 .wrap>#word.idle{background:rgba(15,4,40,.26);text-shadow:0 2px 5px rgba(0,0,0,.6)}body.dailyMode #dProg .dots i{background-color:rgba(15,4,40,.4)}body.dailyMode #dProg p{width:max-content;margin:7px auto 0;padding:1px 12px;border-radius:99px;background:rgba(15,4,40,.45)}
 #dPill{background:rgba(15,4,40,.45);box-shadow:none;font-size:13px;margin-top:6px}
 /* ===== primera pantalla: paisaje de los mundos y tres pestañas, una por modo. Todo se mide con --u, que sale del ancho y el alto del móvil ===== */
 #home{position:fixed;inset:0;z-index:29;overflow:hidden;container-type:size;background:#2a0a4a;color:#fff}
@@ -1477,14 +1479,14 @@ function renderOver(R,N){
 }
 const IC_MAP='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4 3.5 6.5v13L9 17l6 3 5.5-2.5v-13L15 7zM9 4v13M15 7v13"/></svg>',IC_HOME='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11.5 12 4.5l8 7M6 10v9.5h12V10"/></svg>';
 // color de arriba de cada paisaje (img/bg_*.svg)
-const SKY={gum:'#4b1668',camel:'#3b1452',wave:'#0b2457',planet:'#080726',palm:'#07302f',castle:'#1a2350',volcano:'#260c2c',gem:'#240a52',clock:'#43104a',sloth:'#0f2f70'};
+const SKY={gum:'#4b1668',camel:'#3b1452',wave:'#0b2457',planet:'#080726',palm:'#07302f',castle:'#1a2350',volcano:'#260c2c',gem:'#240a52',clock:'#6a1240',sloth:'#0f2f70'};
 // rótulo y paisaje: el mundo en Mundos; Fast y Chill llevan los suyos
 function renderHead(){const lv=G.mode==='levels',w=lv?WORLDS[worldOf(G.level)]:null,k=lv?w.ic:G.mode==='fast'?'clock':'sloth',id=k+LANG,h=document.querySelector('header h1');if(h._k===id)return;h._k=id;
   const [c1,c2]=lv?[w.b1||w.c1,w.b2||w.c2]:G.mode==='fast'?['#ff9a3c','#ea6a12']:['#4fbcf5','#2a7de1'];
   h.innerHTML=`<span class="rt" style="--c1:${c1};--c2:${c2}"><span class="md"><img src="img/${lv?'w_':''}${k}.png" alt=""></span><b>${lv?T('wN')[w.id]:G.mode==='fast'?'Fast':'Chill'}</b></span>`;
   const n=$('bNav');n.innerHTML=lv?IC_MAP:IC_HOME;n.setAttribute('aria-label',T(lv?'mapSee':'home'));
   const im=$('scene').firstElementChild,src=`img/bg_${k}.svg`;if(im.getAttribute('src')!==src){im.setAttribute('src',src);im.animate([{opacity:0},{opacity:1}],{duration:500})}
-  document.body.classList.add('sc');document.body.style.setProperty('--sky',SKY[k]);fitHead()}
+  document.body.classList.add('sc');document.body.classList.toggle('sc2',!lv);document.body.style.setProperty('--sky',SKY[k]);fitHead()}
 // si el nombre no cabe, el rótulo se encoge; el paisaje llega hasta el principio del tablero
 function fitHead(){const h=document.querySelector('header h1'),r=h.firstElementChild;if(r){r.style.zoom=1;const z=(h.clientWidth-34)/r.offsetWidth;if(z<1)r.style.zoom=z.toFixed(3)}
   $('scene').style.height=Math.round(board.getBoundingClientRect().top+scrollY+60)+'px'}
