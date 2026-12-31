@@ -187,10 +187,7 @@ button:active:not(:disabled){translate:0 2px;box-shadow:0 2px 0 var(--pink2)}
 #links{position:absolute;inset:0;pointer-events:none;z-index:3}
 .t.gum span{background:#ffc1e2;box-shadow:0 var(--tdep) 0 #d95a9f}.t.gum{z-index:2}.t.s.gum span{background:var(--pink)}
 .gumj{position:absolute;width:0;height:0;transition:left .3s ease,top var(--fall,.6s) cubic-bezier(.4,0,.2,1)}.gumj i{position:absolute;--w:calc(var(--cell,50px)*var(--ln,.5));--h:calc(var(--cell,50px)*var(--th,.3));width:var(--w);height:var(--h);left:calc(var(--w)/-2);top:calc(var(--h)/-2);transform:rotate(var(--an,0deg));transition:width .3s,height .3s,transform .3s;border-radius:calc(var(--cell,50px)*.12);background:linear-gradient(#ffa9d7,#ff6ab6);box-shadow:inset 0 2px 0 rgba(255,255,255,.75),0 2px 0 #c93b88;animation:gumw 2.2s ease-in-out infinite}@keyframes gumw{50%{scale:1.1 .86}}
-#links.gon .gumj i{animation-duration:.45s;filter:brightness(1.1)}.gumj.use i{animation:gumu .3s ease-in both}@keyframes gumu{to{scale:1.7 .3;opacity:0}}
-.t.chew span{animation:chew .28s ease-in-out 3}@keyframes chew{25%{transform:scale(1.12,.86)}75%{transform:scale(.88,1.12)}}
-.bubble{position:absolute;z-index:7;width:calc(var(--cell,50px)*2.7);height:calc(var(--cell,50px)*2.7);margin:calc(var(--cell,50px)*-1.35);border-radius:50%;background:radial-gradient(circle at 35% 28%,#ffe9f5 0 8%,#ffb3da 30%,#ff6fb9 74%,#dd3f93);display:grid;place-items:center;animation:bub .86s cubic-bezier(.35,.1,.4,1) both;pointer-events:none}.bubble::before{content:"";position:absolute;left:19%;top:14%;width:24%;height:14%;border-radius:50%;background:#fff;opacity:.9;transform:rotate(-35deg)}.bubble b{font:400 calc(var(--cell,50px)*1.05)/1 "Lilita One",sans-serif;color:#fff;text-shadow:0 4px 0 #b32873}
-@keyframes bub{0%{transform:scale(0)}30%{transform:scale(.5,.46)}45%{transform:scale(.46,.5)}70%{transform:scale(.96,.92)}84%{transform:scale(1,1.03)}95%{transform:scale(1.13);opacity:1}100%{transform:scale(1.4);opacity:0}}
+#links.gon .gumj i{animation-duration:.45s;filter:brightness(1.1)}
 .t.sand,.t.ola,.t.crown,.t.prism{z-index:2}
 .t.sand span{background:linear-gradient(0deg,#f5b52e calc(var(--f,1)*100%),#fff1cc calc(var(--f,1)*100% + 2%));box-shadow:0 var(--tdep) 0 #a96f22}.t.sand .secs{background:var(--gold)}
 .t.sand span::before,.t.ola span::before{content:"";position:absolute;left:-12%;top:-12%;width:42%;height:42%;background:#fff url(img/sand.png) no-repeat center/76%;border-radius:50%;box-shadow:0 2px 0 rgba(13,27,74,.3)}.t.sand span::before{animation:sflip 3s ease-in-out infinite}@keyframes sflip{0%,72%{transform:none}92%,100%{transform:rotate(180deg)}}
@@ -1132,11 +1129,43 @@ function bits(c,r,n,cols,pow=1){ // trocitos de color que saltan desde una casil
   if(fx.width!==Math.round(board.clientWidth*(devicePixelRatio||1)))fxSize();const w=board.clientWidth/COLS,h=board.clientHeight/ROWS;
   for(let i=0;i<n;i++){const a=Math.random()*6.283,sp=w*(3+Math.random()*6)*pow;parts.push({x:(c+.5)*w,y:(r+.5)*h,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp-w*3,r:w*(.05+Math.random()*.07),age:0,life:.7+Math.random()*.4,rot:Math.random()*6,spin:(Math.random()-.5)*14,c:cols[i%cols.length]})}
   if(!fxRaf){fxLast=performance.now();fxRaf=requestAnimationFrame(fxTick)}}
-// Pegote: la pareja se estira, sale un globo de chicle y explota con el ×2
-function gumFx(t){const b=t.mate,c=(t.c+b.c)/2,r=(t.r+b.r)/2,[x,y]=cellXY(c,r),g=$('links').querySelector('.gumj');if(g)g.classList.add('use');
-  [t,b].forEach(q=>q.el.classList.add('chew'));sfx('sel',2);fxDiv('bubble',900,`left:clamp(21%,${x}%,79%);top:clamp(18%,${y}%,82%)`).innerHTML='<b>×2</b>';
-  later(330,()=>sfx('sel',4));later(840,()=>{bits(Math.max(1,Math.min(COLS-2,c)),Math.max(1,Math.min(ROWS-2,r)),26,['#ff9dd0','#ff5cae','#ffd3ea','#fff'],1.5);board.classList.remove('boom');void board.offsetWidth;board.classList.add('boom');sfx('level')});
-  return 860}
+// Pegote: las dos letras entran en la máquina de chicles, gira la palanca y suelta bolas de colores que rebotan y la bola del ×2
+// lienzo sobre el tablero: fn(x,s,dt,c,w,h) pinta cada fotograma; s y dt en segundos, c = lado de una casilla
+function gumCv(ms,z,fn){const w=board.clientWidth,h=board.clientHeight,k=Math.min(2,devicePixelRatio||1),cv=document.createElement('canvas');cv.width=w*k;cv.height=h*k;cv.className='agua';cv.style.zIndex=z;board.appendChild(cv);
+  const x=cv.getContext('2d'),t0=performance.now();x.scale(k,k);let last=0;
+  (function step(){const s=(performance.now()-t0)/1000,dt=Math.min(.05,s-last);last=s;if(s*1000>ms){cv.remove();return}x.clearRect(0,0,w,h);fn(x,s,dt,w/COLS,w,h);x.globalAlpha=1;requestAnimationFrame(step)})()}
+const seg=(s,a,b)=>Math.max(0,Math.min(1,(s-a)/(b-a))),outB=p=>{const q=p-1;return 1+2.9*q*q*q+1.9*q*q},outC=p=>1-Math.pow(1-p,3),mix=(a,b,p)=>a+(b-a)*p,rnd=(a,b)=>a+Math.random()*(b-a);
+const GUM={hi:'#ffd9ee',lt:'#ff9fd2',md:'#ff63b3',dk:'#d63a8f',ln:'#a81f68'};
+const shine=(x,cx,cy,rx,ry,a,o=.9)=>{x.save();x.globalAlpha*=o;x.fillStyle='#fff';x.beginPath();x.ellipse(cx,cy,rx,ry,a,0,7);x.fill();x.restore()};
+// gota lisa de chicle con brillo
+function glob(x,cx,cy,r,sx=1,sy=1,rot=0){if(r<.4)return;x.save();x.translate(cx,cy);x.rotate(rot);x.scale(sx,sy);const g=x.createRadialGradient(-r*.35,-r*.4,r*.1,0,0,r*1.05);g.addColorStop(0,GUM.hi);g.addColorStop(.35,GUM.lt);g.addColorStop(.8,GUM.md);g.addColorStop(1,GUM.dk);x.fillStyle=g;x.beginPath();x.arc(0,0,r,0,7);x.fill();shine(x,-r*.38,-r*.45,r*.24,r*.13,-.6);x.restore()}
+function gumX2(x,cx,cy,sz,o=1,rot=0,sx=1,sy=1){if(sz<2||o<=0)return;x.save();x.globalAlpha=o;x.translate(cx,cy);x.rotate(rot);x.scale(sx,sy);x.font=`400 ${sz}px "Lilita One",sans-serif`;x.textAlign='center';x.textBaseline='middle';x.lineJoin='round';x.strokeStyle=GUM.ln;x.lineWidth=sz*.17;x.strokeText('×2',0,sz*.09);x.strokeText('×2',0,sz*.02);x.fillStyle='#fff';x.fillText('×2',0,0);x.restore()}
+const gumXY=t=>[(t.c+.5)*board.clientWidth/COLS,(t.r+.5)*board.clientHeight/ROWS];
+// las letras de alrededor se apartan; steps=[[ms,fuerza]…]
+function shove(cx,cy,c,reach,steps,ms,skip){G.cols.flat().forEach(t=>{if(skip.includes(t))return;const [x,y]=gumXY(t),d=Math.hypot(x-cx,y-cy)||1,k=1-d/(reach*c);if(k<=0)return;const ux=(x-cx)/d,uy=(y-cy)/d;t.el.animate([{transform:'none',offset:0},...steps.map(([m,f])=>({transform:`translate(${ux*k*f*c}px,${uy*k*f*c}px) rotate(${ux*k*f*16}deg)`,offset:m/ms,easing:'ease-out'})),{transform:'none',offset:1}],{duration:ms})})}
+const gumPuff=(f,d=.16)=>noise({d,v:.05*(VOL?1:0),f});
+const gumBoom=()=>{board.classList.remove('boom');void board.offsetWidth;board.classList.add('boom');sfx('level');noise({d:.18,v:.09*(VOL?1:0),f:2200})};
+function gumPair(t){const b=t.mate,p=gumXY(t),q=gumXY(b),g=$('links').querySelector('.gumj');if(g)g.style.opacity=0;[t,b].forEach(o=>{o.pulled=true;o.el.style.zIndex=7});return{b,p,q,mx:(p[0]+q[0])/2,my:(p[1]+q[1])/2}}
+const gmImg=s=>{const i=new Image();i.src='img/'+s;return i},GM1=gmImg('gum_back.svg'),GM2=gmImg('gum_front.svg');
+function gumFx(t){const {b,p,q,mx,my}=gumPair(t),W=board.clientWidth,H=board.clientHeight,c0=W/COLS,cx=Math.max(c0*1.7,Math.min(W-c0*1.7,mx)),cy=Math.max(c0*1.8,Math.min(H-c0*2,my)),T=1.02,balls=[],COL=[['#ff9aa8','#f5385a','#b3123a'],['#fff0a0','#ffc928','#e08a00'],['#b0ecff','#36b4f5','#1767c4'],['#ffc4e6','#ff5cb0','#c61f7d'],['#d2ffb0','#6fd44a','#2b8f2f']];
+  const IN=[[38,69],[54,71],[70,70],[86,69],[31,56],[46,56],[62,57],[78,56],[93,56],[39,42],[55,42],[71,42],[86,43],[63,29],[48,30],[78,30]];
+  [[t,p],[b,q]].forEach(([o,[x,y]],i)=>o.el.animate([{transform:'none'},{transform:`translate(${(cx-x)*-.15}px,${(cy-y)*-.15-c0*.45}px) scale(1.12) rotate(${i?14:-14}deg)`,offset:.45,easing:'ease-in'},{transform:`translate(${cx-x}px,${cy-y-c0*.6}px) scale(.3) rotate(${i?90:-90}deg)`,opacity:1,offset:.9},{transform:`translate(${cx-x}px,${cy-y-c0*.5}px) scale(.1)`,opacity:0}],{duration:360,delay:i*50,fill:'forwards',easing:'ease-out'}));
+  const ball=(x,cx,cy,r,k,sx=1,sy=1)=>{x.save();x.translate(cx,cy);x.scale(sx,sy);const g=x.createRadialGradient(-r*.35,-r*.4,r*.05,0,0,r*1.05);g.addColorStop(0,COL[k][0]);g.addColorStop(.45,COL[k][1]);g.addColorStop(1,COL[k][2]);x.fillStyle=g;x.beginPath();x.arc(0,0,r,0,7);x.fill();shine(x,-r*.38,-r*.42,r*.22,r*.13,-.6);x.restore()};
+  shove(cx,cy,c0,2.9,[[100,0],[250,.55],[330,.4],[T*1000,.4],[T*1000+140,0]],T*1000+200,[t,b]);let n=0;
+  gumCv(2350,8,(x,s,dt,c)=>{const sc=c*3.1/128,up=outB(seg(s,.08,.3)),out=seg(s,T,T+.16),shk=s>.36&&s<T?Math.sin(s*62)*.055:0,sq=.16*Math.exp(-Math.max(0,s-.24)*9)*Math.cos((s-.24)*34)*(s>.24?1:0)+(s>.58&&s<T?.05*Math.sin(s*70):0);
+    const Z=up*(1-out*out)*(1+.12*Math.sin(out*3.14)),bx=cx,by=cy+c*1.5,left=Math.round(IN.length*(1-seg(s,.56,.98)));
+    // bolas sueltas: rebotan en el suelo y en las paredes del tablero
+    while(s>.56&&s<T&&n<30*seg(s,.56,.98)){n++;const d=n%2?1:-1;balls.push({x:bx+d*c*.12,y:by-c*.25,vx:d*c*rnd(1.2,7.5),vy:-c*rnd(5,12.5),r:c*rnd(.15,.24),k:n%5,q:0,e:rnd(1.5,2.2)});if(n%3===0)sfx('sel',1+n%6)}
+    const drawB=()=>balls.forEach(o=>{o.vy+=c*30*dt;o.x+=o.vx*dt;o.y+=o.vy*dt;o.q*=Math.exp(-dt*12);if(o.x<o.r||o.x>W-o.r){o.vx*=-.8;o.x=Math.max(o.r,Math.min(W-o.r,o.x))}if(o.y>H-o.r&&o.vy>0){o.y=H-o.r;o.q=Math.min(.35,o.vy/c*.03);o.vy*=-.62}
+      const l=s-o.e;if(l>.13)return;x.save();if(l>0){x.globalAlpha=1-l/.13;x.strokeStyle=COL[o.k][0];x.lineWidth=c*.05;for(let i=0;i<7;i++){const a=i*.9,r1=o.r*(1+l*6),r2=o.r*(1.4+l*11);x.beginPath();x.moveTo(o.x+Math.cos(a)*r1,o.y+Math.sin(a)*r1);x.lineTo(o.x+Math.cos(a)*r2,o.y+Math.sin(a)*r2);x.stroke()}}else ball(x,o.x,o.y+o.r*o.q,o.r,o.k,1+o.q,1-o.q);x.restore()});
+    if(Z>.01&&s<T+.16){x.save();x.translate(bx,by);x.rotate(shk);x.scale(sc*Z*(1+sq),sc*Z*(1-sq));x.translate(-62,-126);x.shadowColor='rgba(30,0,30,.45)';x.shadowBlur=c*.2;x.shadowOffsetY=c*.1;GM1.naturalWidth&&x.drawImage(GM1,0,0,124,128);x.shadowColor='transparent';
+      x.save();x.beginPath();x.arc(62,44,40,0,7);x.clip();IN.slice(0,left).forEach(([u,v],i)=>{const j=s>.36?1:.2;ball(x,u+Math.sin(s*48+i*2.3)*2.4*j,v+Math.abs(Math.sin(s*39+i*1.7))*-5*j+1,8.7,i%5)});x.restore();
+      GM2.naturalWidth&&x.drawImage(GM2,0,0,124,128);x.save();x.translate(62,99);x.rotate(ease(seg(s,.34,.58))*6.2832);x.strokeStyle='#6f7a99';x.lineWidth=4.8;x.lineCap='round';x.beginPath();x.moveTo(0,-6);x.lineTo(0,6);x.stroke();x.restore();x.restore()}
+    drawB();
+    if(s>T-.1){const l=s-T+.1,u=outC(seg(l,0,.34)),X=cx,Y=mix(by-c*.3,cy-c*.1,u)-Math.sin(u*3.14)*c*.7,R=c*mix(.2,1.12,outB(seg(l,.02,.36))),j=.12*Math.exp(-Math.max(0,l-.3)*8)*Math.cos((l-.3)*36)*(l>.3?1:0),pop=seg(l,.78,.92);
+      if(pop<=0){x.save();x.shadowColor='rgba(60,0,40,.45)';x.shadowBlur=c*.25;x.shadowOffsetY=c*.1;glob(x,X,Y,R,1+j,1-j);x.restore();gumX2(x,X,Y,R*1.02,1,Math.sin(l*16)*.1*Math.exp(-l*3))}
+      else if(pop<1){x.save();x.globalAlpha=1-pop;x.strokeStyle=GUM.lt;x.lineWidth=c*.16*(1-pop);x.beginPath();x.arc(X,Y,R*(1+pop*.6),0,7);x.stroke();x.restore();gumX2(x,X,Y,R*1.02*(1+pop*.4),1-pop)}}});
+  sfx('sel',2);later(120,()=>sfx('sel',4));later(340,()=>gumPuff(1800,.05));later(420,()=>gumPuff(2100,.05));later(500,()=>gumPuff(2400,.05));later(T*1000,gumBoom);return 1480}
 // Reloj de arena: los granos vuelan hasta el reloj
 function grains(t){const n=Math.round(6+t.secs*.7);for(let i=0;i<n;i++)setTimeout(()=>{const d=document.createElement('div');d.className='grain';flyTo(d,t.el,$('hTimeBox'),480+Math.random()*260,()=>{})},i*32)}
 // Ola: la ficha revienta y el agua sale hacia los dos lados de su fila, llevándose las letras.
