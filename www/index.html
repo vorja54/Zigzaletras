@@ -1709,7 +1709,7 @@ function saveW(){
 }
 // ===== medición anónima de Mundos: a qué nivel se llega, cuántos intentos cuesta y cuánto se tarda =====
 // Los niveles repetidos desde el mapa no cuentan. Sin identificador de ningún tipo. Con MED_URL vacío no se guarda ni se envía nada. Antes de rellenarlo: medicion/LEEME.md
-const MED_URL='',MED_CURVA=2;// subir MED_CURVA cada vez que cambie NEED, para no mezclar niveles distintos
+const MED_URL='https://www.zigza.app/medicion',MED_CURVA=2;// subir MED_CURVA cada vez que cambie NEED, para no mezclar niveles distintos
 const med={
   on:()=>!!MED_URL&&!G.rep&&store.get('med')!==0&&!store.get('mundosFin:'+G.lang),
   key:()=>'medLv:'+G.lang,
