@@ -292,6 +292,13 @@ html.ios .wrap #board{width:min(100%,calc((100dvh - 340px - var(--st) - var(--sb
 html.ios .panel.modal{padding-top:calc(12px + var(--st));padding-bottom:calc(12px + var(--sb))}
 html.ios #over>div{max-height:calc(100dvh - 24px - var(--st) - var(--sb))}
 html.ios #bExit{display:none}
+html.ios #scene{height:calc(406px + var(--st))}html.ios .wrap .hud .side{background-color:rgba(15,4,40,.68)}
+html.ios #start .btns{bottom:calc(-19px - var(--sb));padding-bottom:calc(14px + var(--sb))}
+/* app: la privacidad se abre encima, sin salir del juego (en iPhone no se puede abrir otra ventana ni volver atrás) */
+#privP{position:fixed;inset:0;z-index:40;display:flex;flex-direction:column;background:#3d104c}#privP.hidden{display:none}
+#privP .ph{flex:none;display:flex;align-items:center;gap:12px;padding:calc(10px + var(--st,0px)) 14px 10px}#privP h2{margin:0;font:400 24px/1 "Lilita One",sans-serif}
+#privP .ph button{width:44px;min-height:44px;padding:0;display:grid;place-items:center;background:rgba(255,255,255,.12);box-shadow:none}#privP .ph svg{width:22px;height:22px}
+#privP iframe{flex:1;width:100%;border:0;background:#3d104c}
 /* tablero a la medida de la pantalla: fit() pone --bw (ancho), --wh (hueco de la palabra) y --cell (casilla) */
 .wrap #board,html.ios .wrap #board{width:var(--bw,min(100%,calc((100dvh - 340px) * .875)))}
 .wrap>#word{height:var(--wh,52px)}
@@ -403,6 +410,7 @@ body.sc2 #scene{-webkit-mask:linear-gradient(#000 84%,transparent);mask:linear-g
   <div id="dPill" data-i="daily">Reto del día</div>
   <div id="map" class="modal scr hidden"><div class="mh"><button type="button" id="mBack" aria-label="Volver" data-a="back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><h2 data-i="mapT">Tu mapa</h2><span id="mPill"></span></div><div id="mLeg"></div><div id="mScroll"><div id="mIn"></div></div><div class="mb"><button type="button" id="mGo" class="gold go"></button><button type="button" id="mShare" aria-label="Compartir" data-a="shareBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V4M8 8l4-4 4 4"/><path d="M5 13v5a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-5"/></svg></button></div></div>
   <div class="panel modal hidden" id="lost"><div></div></div>
+  <div id="privP" class="modal hidden"><div class="ph"><button type="button" id="pvBack" aria-label="Volver" data-a="back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><h2 data-i="priv">Privacidad</h2></div></div>
   <div class="panel modal hidden" id="stTip"><div><h2 style="margin:0 0 8px" data-i="stT"></h2><p data-h="stP"></p><div class="drows" id="stRows"></div><p style="margin:14px 0 0" data-i="stP2"></p><div class="btns col" style="margin-top:16px"><button id="bStTip" class="gold" data-i="gotIt"></button></div></div></div>
   <div class="panel modal hidden" id="appAsk"><div><img id="apI" alt=""><h2 id="apT"></h2><p id="apP"></p><div class="wrow"></div><div class="btns col"><div class="playBox cta"></div><button id="bApNo" style="background:#5ec8ff;color:#0d1b4a;box-shadow:0 4px 0 #2a86c4" data-i="back"></button></div></div></div>
   <div class="panel modal hidden" id="fastAsk"><div>
@@ -1572,6 +1580,7 @@ $('bPlay').onclick=()=>{store.set('noHelp',$('noHelp').checked);$('start').class
 const vis=id=>!$(id).classList.contains('hidden');
 function goBack(nat){
   if(vis('tutDone')){$('bTutGo').click();return true}
+  if(vis('privP')){closePriv();return true}
   if(vis('spTip')){tipOff();return true}
   if(vis('dTip')){$('bDTip').click();return true}
   if(vis('testAsk')){closeTest();return true}
@@ -1593,8 +1602,12 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')goBack()});
 document.addEventListener('visibilitychange',()=>{if(document.hidden)saveW();if(document.hidden&&G&&G.started&&!G.over&&!modalOpen())openPause()});
 const CapApp=window.Capacitor&&window.Capacitor.Plugins&&window.Capacitor.Plugins.App;
 if(CapApp){CapApp.addListener('backButton',()=>{if(!goBack(true))CapApp.minimizeApp()});$('bExit').classList.remove('hidden');$('bExit').onclick=()=>{if(G&&G.started&&!G.over){$('pause').classList.add('hidden');$('exitAsk').classList.remove('hidden')}else CapApp.exitApp()};$('bExitYes').onclick=()=>CapApp.exitApp();$('bExitNo').onclick=()=>{$('exitAsk').classList.add('hidden');closePause()}}
+// en la app, la política (con el interruptor de las estadísticas) se abre en un marco encima del menú
+function closePriv(){$('privP').classList.add('hidden');$('privP').querySelector('iframe')?.remove();last=performance.now()}
+if(!IS_WEB)$('lPriv').onclick=e=>{e.preventDefault();const f=document.createElement('iframe');f.title=T('priv');f.src='privacy.html#'+LANG;$('privP').append(f);$('privP').classList.remove('hidden')};
+$('pvBack').onclick=closePriv;
 // actualización desde Google Play (pregunta; forzada si la prioridad es 4-5)
-const AppUpd=window.Capacitor&&window.Capacitor.Plugins&&window.Capacitor.Plugins.AppUpdate;
+const AppUpd=window.Capacitor&&window.Capacitor.getPlatform()!=='ios'&&window.Capacitor.Plugins&&window.Capacitor.Plugins.AppUpdate;
 function updAsk(ready){$('updT').textContent=T(ready?'updReady':'updQ');$('bUpdYes').textContent=T(ready?'updGo':'upd');$('bUpdNo').textContent=T('updNo');
   $('bUpdYes').onclick=()=>{$('updAsk').classList.add('hidden');if(ready)AppUpd.completeFlexibleUpdate();else AppUpd.startFlexibleUpdate().catch(()=>{})};
   $('bUpdNo').onclick=()=>{$('updAsk').classList.add('hidden');last=performance.now()};
@@ -1831,7 +1844,7 @@ function showMap(from){
    +`<svg width="360" height="${H}"><polyline points="${P(all.concat([end]))}" ${ln} stroke="rgba(255,255,255,.55)" stroke-dasharray="1 12"/><polyline points="${P(all.slice(0,fin?PW:lv))}" ${ln} stroke="#ffd23f"/></svg>`
    +all.map(([x,y],i)=>{const n=i+1,ok=fin?n<lv:n<=lv,wd=WORLDS[worldOf(n)];return `<${ok?'button type="button"':'div'} data-n="${n}" class="nd${n<lv?'':n===lv&&!fin?' cur':' lk'}" style="left:${x}px;top:${y}px;--w2:${wd.b2||wd.c2}">${n}${n<lv?stars(ss[n]||0):''}</${ok?'button':'div'}>`}).join('')
    +(fin?'':`<div class="you" style="left:${yx}px;top:${cy+34}px;--ax:calc(50% + ${cx-yx}px)">${T('here')}</div>`);
-  $('mIn').querySelectorAll('.band .n b').forEach(b=>{for(let f=25;b.scrollWidth>b.clientWidth&&f>14;)b.style.fontSize=--f+'px'});// nombres largos, junto a sus estrellas
+  $('mIn').querySelectorAll('.band .n b').forEach(b=>{for(let f=25;b.scrollWidth>b.clientWidth+1&&f>14;)b.style.fontSize=--f+'px'});// nombres largos, junto a sus estrellas
   const pick=n=>{$('mIn').querySelectorAll('.sel').forEach(e=>e.classList.remove('sel'));if(n!==lv||fin)$('mIn').querySelector(`[data-n="${n}"]`).classList.add('sel');
     $('mShare').classList.toggle('hidden',lv<2);$('mGo').textContent=T(n===lv?S?'goOn':'goNew':'repN')(n);$('mGo').onclick=n===lv?goMap:()=>playRep(n)};
   $('mIn').querySelectorAll('button.nd').forEach(b=>b.onclick=()=>+b.dataset.n===lv?goMap():pick(+b.dataset.n));pick(fin?PW:lv);

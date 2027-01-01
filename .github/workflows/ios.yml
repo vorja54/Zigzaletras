@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
   push:
     branches: ["claude/project-thread-t63236"]
-    paths: [".github/workflows/ios.yml", "ios/**", "www/**", "package.json", "package-lock.json"]
+    paths: [".github/workflows/ios.yml", "ios/**", "www/**", "tools/ios/**", "package.json", "package-lock.json"]
 permissions:
   contents: read
 jobs:
@@ -20,29 +20,46 @@ jobs:
       - run: npm ci
       - run: rm -f www/vercel.json # es de la web, no de la app
       - run: npx cap sync ios
-      - name: Compilar para iPhone (sin firma)
+      - name: Archivar para iPhone (sin firma)
         working-directory: ios/App
-        run: >
-          xcodebuild -project App.xcodeproj -scheme App -configuration Release
-          -destination 'generic/platform=iOS' -derivedDataPath "$RUNNER_TEMP/device"
-          CODE_SIGNING_ALLOWED=NO build
+        run: |
+          xcodebuild -project App.xcodeproj -scheme App -configuration Release \
+            -destination 'generic/platform=iOS' -archivePath "$RUNNER_TEMP/Zigza.xcarchive" \
+            CODE_SIGNING_ALLOWED=NO archive | tail -40
+          APP="$RUNNER_TEMP/Zigza.xcarchive/Products/Applications/App.app"
+          plutil -p "$APP/Info.plist"
+          ls "$APP" && find "$APP" -name PrivacyInfo.xcprivacy
       - name: Compilar para el simulador
         working-directory: ios/App
         run: >
           xcodebuild -project App.xcodeproj -scheme App -configuration Debug
           -destination 'generic/platform=iOS Simulator' -derivedDataPath "$RUNNER_TEMP/sim"
           CODE_SIGNING_ALLOWED=NO build
-      - name: Abrir en un iPhone simulado y capturar
+      - name: Recorrer el juego en un iPhone simulado y capturar
         run: |
+          APP="$RUNNER_TEMP/sim/Build/Products/Debug-iphonesimulator/App.app"
+          cp tools/ios/prueba.js "$APP/public/" && sed -i '' 's#</body>#<script src="prueba.js"></script></body>#' "$APP/public/index.html"
           UDID=$(xcrun simctl list devices available -j | jq -r '[.devices[][] | select(.name | startswith("iPhone"))][0].udid')
           xcrun simctl boot "$UDID"
           xcrun simctl bootstatus "$UDID" -b
-          xcrun simctl install "$UDID" "$RUNNER_TEMP/sim/Build/Products/Debug-iphonesimulator/App.app"
-          xcrun simctl launch "$UDID" app.zigza.game -AppleLanguages "(es)" -AppleLocale es_ES
-          sleep 30
-          mkdir -p capturas
-          xcrun simctl io "$UDID" screenshot capturas/inicio.png
-          xcrun simctl spawn "$UDID" launchctl list | grep app.zigza.game
+          xcrun simctl install "$UDID" "$APP"
+          mkdir -p capturas; touch salida.txt
+          xcrun simctl launch --console-pty "$UDID" app.zigza.game -AppleLanguages "(es)" -AppleLocale es_ES > salida.txt 2>&1 &
+          HECHAS=" "
+          for _ in $(seq 1 420); do
+            for P in $(grep -ao 'PASO [a-z]*' salida.txt | cut -c6-); do
+              case "$HECHAS" in *" $P "*) ;; *) xcrun simctl io "$UDID" screenshot "capturas/$P.png" >/dev/null 2>&1; HECHAS="$HECHAS$P " ;; esac
+            done
+            grep -aq 'FIN' salida.txt && break
+            sleep 1
+          done
+          grep -ao 'DATO .*' salida.txt || tail -50 salida.txt
+          # las capturas también van al registro, en pequeño, para poder verlas sin descargar nada
+          for F in capturas/*.png; do
+            sips -Z 900 -s format jpeg -s formatOptions 45 "$F" --out /tmp/c.jpg >/dev/null
+            echo "CAPTURA $(basename "$F" .png) $(base64 -i /tmp/c.jpg | tr -d '\n')"
+          done
+          grep -aq 'FIN' salida.txt && ! grep -aq 'DATO ERROR' salida.txt
       - uses: actions/upload-artifact@v4
         if: always()
         with:
