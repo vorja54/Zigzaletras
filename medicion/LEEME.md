@@ -25,7 +25,7 @@ Los niveles repetidos desde el mapa no se miden.
 Si cambian los puntos por nivel (`NEED`) o el tiempo inicial, subir `MED_CURVA`.
 
 ## Límites
-- El receptor aceptaba niveles del 1 al 60; `worker.js` ya admite 80, pero hay que pegarlo en Cloudflare para que cuente los niveles 61 a 80.
+- El receptor admite niveles del 1 al 80 (en Cloudflare desde el 31-12-2026). Si algún día hay más, subir el límite en `worker.js` y en Cloudflare.
 - Quien reinstala o borra datos vuelve a contar como jugador nuevo.
 - La dirección del receptor es pública: alguien podría enviar datos falsos.
 - Si se corta la conexión justo al confirmar, un aviso puede contarse dos veces.
