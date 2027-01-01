@@ -46,7 +46,7 @@ jobs:
           mkdir -p capturas; touch salida.txt
           xcrun simctl launch --console-pty "$UDID" app.zigza.game -AppleLanguages "(es)" -AppleLocale es_ES > salida.txt 2>&1 &
           HECHAS=" "
-          for _ in $(seq 1 240); do
+          for _ in $(seq 1 420); do
             for P in $(grep -ao 'PASO [a-z]*' salida.txt | cut -c6-); do
               case "$HECHAS" in *" $P "*) ;; *) xcrun simctl io "$UDID" screenshot "capturas/$P.png" >/dev/null 2>&1; HECHAS="$HECHAS$P " ;; esac
             done
