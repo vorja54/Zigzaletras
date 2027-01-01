@@ -10,14 +10,24 @@
     await paso('inicio');
     $('#home .hc.main').click();await w(4500);await paso('partida');
     $('#bOpts').click();await paso('menu');
-    $('#lPriv').click();await w(2500);
-    const f=$('#privP iframe'),b=f&&f.contentDocument&&f.contentDocument.querySelector('#es .med'),lee=()=>localStorage.getItem(K+'med');
+    // se abre tres veces y se mide cuánto tarda en verse
+    let f,b;const tardan=[];
+    for(let i=0;i<3;i++){
+      if(i){$('#pvBack').click();await w(500)}
+      const t=Date.now();$('#lPriv').click();f=$('#privP iframe');b=null;
+      while(!b&&Date.now()-t<45000){await w(100);b=f.contentDocument&&f.contentDocument.querySelector('#de .med')&&f.contentDocument.querySelector('#es .med')}
+      tardan.push(b?Date.now()-t:[f.contentDocument&&f.contentDocument.readyState,f.contentDocument&&f.contentDocument.URL]);
+    }
+    di('privacidad tarda',tardan);if(!b)di('ERROR','la privacidad no se abre');await w(500);
+    const lee=()=>localStorage.getItem(K+'med');
     const antes=lee();b&&b.click();const medio=lee();b&&b.click();di('privacidad',{abre:!!b,antes,medio,despues:lee()});
     await paso('privacidad');$('#pvBack').click();await w(500);
     di('vuelve',!$('#pause').classList.contains('hidden')&&$('#privP').classList.contains('hidden'));
     // lista vacía: el receptor la acepta y no guarda nada
     try{const r=await fetch('https://www.zigza.app/medicion',{method:'POST',body:'[]',keepalive:true,credentials:'omit',referrerPolicy:'no-referrer'});di('medicion',r.status)}catch(e){di('medicion',String(e))}
-    $('#pause').classList.add('hidden');$('#bNav').click();await w(1500);await paso('mapa');
+    $('#pause').classList.add('hidden');$('#bNav').click();await w(1500);
+    di('rotulo del mapa',[...document.querySelectorAll('#mIn .band .n')].slice(0,2).map(n=>{const x=n.querySelector('b'),e=n.querySelector('em'),z=x.style.fontSize,m=[];for(const f of [25,20,14]){x.style.fontSize=f+'px';m.push([f,x.clientWidth,x.scrollWidth])}x.style.fontSize=z;return {z,m,em:e&&e.offsetWidth}}));
+    await paso('mapa');
     const P=window.Capacitor.Plugins,w0=P.Filesystem.writeFile;
     const u=await w0.call(P.Filesystem,{path:'prueba.txt',data:btoa('hola'),directory:'CACHE'});di('archivo',/^file:/.test(u.uri));
     di('boton compartir',!!$('#mShare').offsetWidth);$('#mShare').click();await w(4000);await paso('compartir');
