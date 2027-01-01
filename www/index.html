@@ -1844,7 +1844,7 @@ function showMap(from){
    +`<svg width="360" height="${H}"><polyline points="${P(all.concat([end]))}" ${ln} stroke="rgba(255,255,255,.55)" stroke-dasharray="1 12"/><polyline points="${P(all.slice(0,fin?PW:lv))}" ${ln} stroke="#ffd23f"/></svg>`
    +all.map(([x,y],i)=>{const n=i+1,ok=fin?n<lv:n<=lv,wd=WORLDS[worldOf(n)];return `<${ok?'button type="button"':'div'} data-n="${n}" class="nd${n<lv?'':n===lv&&!fin?' cur':' lk'}" style="left:${x}px;top:${y}px;--w2:${wd.b2||wd.c2}">${n}${n<lv?stars(ss[n]||0):''}</${ok?'button':'div'}>`}).join('')
    +(fin?'':`<div class="you" style="left:${yx}px;top:${cy+34}px;--ax:calc(50% + ${cx-yx}px)">${T('here')}</div>`);
-  $('mIn').querySelectorAll('.band .n b').forEach(b=>{for(let f=25;b.scrollWidth>b.clientWidth&&f>14;)b.style.fontSize=--f+'px'});// nombres largos, junto a sus estrellas
+  $('mIn').querySelectorAll('.band .n b').forEach(b=>{for(let f=25;b.scrollWidth>b.clientWidth+1&&f>14;)b.style.fontSize=--f+'px'});// nombres largos, junto a sus estrellas
   const pick=n=>{$('mIn').querySelectorAll('.sel').forEach(e=>e.classList.remove('sel'));if(n!==lv||fin)$('mIn').querySelector(`[data-n="${n}"]`).classList.add('sel');
     $('mShare').classList.toggle('hidden',lv<2);$('mGo').textContent=T(n===lv?S?'goOn':'goNew':'repN')(n);$('mGo').onclick=n===lv?goMap:()=>playRep(n)};
   $('mIn').querySelectorAll('button.nd').forEach(b=>b.onclick=()=>+b.dataset.n===lv?goMap():pick(+b.dataset.n));pick(fin?PW:lv);
